@@ -1,0 +1,42 @@
+UnitedHealthcare Commercial and Individual Exchange
+Reimbursement Policy
+CMS 1500
+Policy Number 2025R5032A
+
+Age-Based Codes Policy, Professional
+
+Application
+
+This reimbursement policy applies to services reported using the 1500 Health Insurance Claim Form (CMS-1500) or its electronic equivalent or its successor form. This policy applies to all products, all network and non-network physicians and other qualified health care professionals.
+
+United Healthcare Commercial - This Reimbursement Policy applies to all UnitedHealthcare Commercial benefit plans.
+UnitedHealthcare Individual Exchange - This Reimbursement Policy applies to all Individual Exchange benefit plans.
+
+Policy Overview
+
+This policy addresses certain Current Procedural Terminology (CPT) and Healthcare Common Procedure Coding System (HCPCS) codes with age limitations. Age designations are assigned based on code descriptions or on publications and guidelines from sources such the American Medical Association (AMA), American Academy of Pediatrics (AAP), the Centers for Disease Control and Prevention (CDC) or the U.S. Food and Drug Administration (FDA).
+
+Reimbursement Guidelines
+
+UnitedHealthcare will consider reimbursement for an age-based CPT or HCPCS code when the patient's age is within the age designation assigned to the code. Procedure codes reported inappropriately will be considered billing errors and will not be considered for reimbursement. Providers may resubmit using the appropriate age-based code.
+
+UnitedHealthcare develops age edits for certain codes based on age designation to align with code descriptions, publications and guidelines from sources, such as those listed above, and from the entities that create the codes (CMS, AMA). These guidelines can be either definitive or interpretive.
+
+Definitions
+
+Definitive Source: Definitive Sources contain the exact codes, modifiers or very specific instructions from the given source.
+
+Interpretive Source: An edit source that includes guidelines; however, no exact or specific code or modifier information is listed. Therefore, an interpretation must be made as to what codes correlate to the guidelines. Additionally, an interpretation may be applied to surrounding or similar codes based on related definitively sourced edits.
+
+Questions and Answers
+
+Q1: CPT code 99385 is for a designated age range from 18 through 39 years of age. How does UnitedHealthcare handle a claim that submitted that code for a patient 17 years and 11 months of age on the date of service?
+A: The procedure code will be denied as the patient's age on the date the service was rendered was outside of the age range for the code submitted. The provider may submit a corrected claim with the appropriate code.
+
+Q2: Can a provider submit a claim with the HCPCS code Q4039 for a 23-year-old patient?
+A: No. Code Q4039 is designated for a patient 10 years of age and younger. The provider may submit a corrected claim with the appropriate code.
+
+Attachments
+Age-Based-Proc-Codes-Policy-List.pdf: CPT and HCPCS code list (is not all-inclusive and is subject to change)
+
+Source: https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Age-Based-Codes-Policy-Professional.pdf

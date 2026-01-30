@@ -1,0 +1,1058 @@
+{
+  "policy": {
+    "policy_id": "2026R0123A",
+    "policy_name": "UnitedHealthcare Ambulance Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Reimbursement",
+    "version": "2026R0123A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "Commercial and Individual Exchange reimbursement policy for ambulance services covering denial rules, fraud detection tactics, and claim adjudication guidelines for HCPCS codes A0021 and A0225-A0999",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Ambulance-Policy.pdf",
+    "created_at": "2026-01-29T18:13:40.571321"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "AMB-001",
+      "rule_name": "Non-Ambulance Supplier Billing Ambulance Codes",
+      "rule_description": "Ambulance service codes (A0021, A0225-A0999) billed by non-Ambulance Supplier. Only certified Ambulance Suppliers are eligible for reimbursement.",
+      "rule_type": "Provider Authorization",
+      "condition": "PROVIDER_TYPE ≠ AMBULANCE_SUPPLIER AND CODE in range A0021, A0225-A0999",
+      "detection_logic": "Check provider specialty/taxonomy code. If provider is not classified as Ambulance Supplier and claim contains ambulance HCPCS codes, deny claim.",
+      "denial_reason_code": "AMB-PROV",
+      "simulated_example": "Emergency Medicine provider bills A0427 - DENIED: AMB-PROV",
+      "active": true,
+      "applicable_codes": [
+        "A0021",
+        "A0225",
+        "A0380",
+        "A0390",
+        "A0420",
+        "A0425",
+        "A0426",
+        "A0427",
+        "A0428",
+        "A0429",
+        "A0430",
+        "A0431",
+        "A0432",
+        "A0433",
+        "A0434",
+        "A0435",
+        "A0436",
+        "A0888",
+        "A0998",
+        "A0999"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AMB-002",
+      "rule_name": "Missing Origin/Destination Modifier",
+      "rule_description": "Ambulance transportation code billed without required two-digit origin/destination modifier. All ambulance transports must include modifier indicating pickup and dropoff locations.",
+      "rule_type": "Coding",
+      "condition": "CODE in Ambulance Transportation list AND MODIFIER is NULL or NOT in valid combination list",
+      "detection_logic": "If claim contains ambulance transportation code AND modifier field is empty or does not contain a valid two-character origin/destination modifier from the approved list, deny claim.",
+      "denial_reason_code": "AMB-MOD-MISS",
+      "simulated_example": "A0427 billed without modifier - DENIED: AMB-MOD-MISS",
+      "active": true,
+      "applicable_codes": [
+        "A0021",
+        "A0225",
+        "A0380",
+        "A0390",
+        "A0420",
+        "A0425",
+        "A0426",
+        "A0427",
+        "A0428",
+        "A0429",
+        "A0430",
+        "A0431",
+        "A0432",
+        "A0433",
+        "A0434",
+        "A0435",
+        "A0436",
+        "A0888",
+        "A0998",
+        "A0999"
+      ],
+      "applicable_modifiers": [
+        "DD",
+        "DE",
+        "DG",
+        "DH",
+        "DI",
+        "DJ",
+        "DN",
+        "DP",
+        "DR",
+        "DS",
+        "DX",
+        "ED",
+        "EE",
+        "EG",
+        "EH",
+        "EI",
+        "EJ",
+        "EN",
+        "EP",
+        "ER",
+        "ES",
+        "EX",
+        "GD",
+        "GE",
+        "GG",
+        "GH",
+        "GI",
+        "GJ",
+        "GN",
+        "GP",
+        "GR",
+        "GS",
+        "GX",
+        "HD",
+        "HE",
+        "HG",
+        "HH",
+        "HI",
+        "HJ",
+        "HN",
+        "HP",
+        "HR",
+        "HS",
+        "HX",
+        "ID",
+        "IE",
+        "IG",
+        "IH",
+        "II",
+        "IJ",
+        "IN",
+        "IP",
+        "IR",
+        "IS",
+        "IX",
+        "JD",
+        "JE",
+        "JG",
+        "JH",
+        "JI",
+        "JJ",
+        "JN",
+        "JP",
+        "JR",
+        "JS",
+        "JX",
+        "ND",
+        "NE",
+        "NG",
+        "NH",
+        "NI",
+        "NJ",
+        "NN",
+        "NP",
+        "NR",
+        "NS",
+        "NX",
+        "PD",
+        "PE",
+        "PG",
+        "PH",
+        "PI",
+        "PJ",
+        "PN",
+        "PP",
+        "PR",
+        "PS",
+        "PX",
+        "QL",
+        "RD",
+        "RE",
+        "RG",
+        "RH",
+        "RI",
+        "RJ",
+        "RN",
+        "RP",
+        "RR",
+        "RS",
+        "RX",
+        "SD",
+        "SE",
+        "SG",
+        "SH",
+        "SI",
+        "SJ",
+        "SN",
+        "SP",
+        "SR",
+        "SS",
+        "SX"
+      ]
+    },
+    {
+      "rule_id": "AMB-003",
+      "rule_name": "Invalid X Modifier Position",
+      "rule_description": "Modifier X (intermediate stop at physician's office) used in first position. X must only appear in second position as destination code.",
+      "rule_type": "Coding",
+      "condition": "MODIFIER first character = 'X'",
+      "detection_logic": "Parse the two-digit modifier. If the first character is X, deny claim. X is only valid as destination (second position) indicating intermediate stop at physician's office en route to hospital.",
+      "denial_reason_code": "AMB-MOD-X",
+      "simulated_example": "A0428 with modifier XH - DENIED: AMB-MOD-X",
+      "active": true,
+      "applicable_codes": [
+        "A0021",
+        "A0225",
+        "A0380",
+        "A0390",
+        "A0420",
+        "A0425",
+        "A0426",
+        "A0427",
+        "A0428",
+        "A0429",
+        "A0430",
+        "A0431",
+        "A0432",
+        "A0433",
+        "A0434",
+        "A0435",
+        "A0436",
+        "A0888",
+        "A0998",
+        "A0999"
+      ],
+      "applicable_modifiers": [
+        "X"
+      ]
+    },
+    {
+      "rule_id": "AMB-004",
+      "rule_name": "Bundled Service Billed Separately",
+      "rule_description": "Service that is included in ambulance base rate billed separately. Oxygen, drugs, supplies, EKG, extra attendants, equipment are bundled into ambulance transport codes.",
+      "rule_type": "Bundling",
+      "condition": "SAME_DOS AND SAME_PROVIDER AND AMBULANCE_CODE + BUNDLED_CODE on same claim",
+      "detection_logic": "If claim from Ambulance Supplier contains ambulance transport code AND separately billed oxygen, drugs, supplies, EKG, or equipment codes on same date of service, deny the bundled codes.",
+      "denial_reason_code": "AMB-BUND",
+      "simulated_example": "A0427 + E0424 (oxygen) same DOS - E0424 DENIED: AMB-BUND",
+      "active": true,
+      "applicable_codes": [
+        "A0426",
+        "A0427",
+        "A0428",
+        "A0429",
+        "A0430",
+        "A0431",
+        "A0432",
+        "A0433",
+        "A0434",
+        "A0435",
+        "A0436"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AMB-005",
+      "rule_name": "Ambulance During Inpatient Stay",
+      "rule_description": "Ambulance transport between facilities during inpatient stay (for diagnostics or specialty treatment) is not separately reimbursable. Excludes admit and discharge dates.",
+      "rule_type": "Medical Necessity",
+      "condition": "MODIFIER in (HH, DH, HD) AND DOS > ADMIT_DATE AND DOS < DISCHARGE_DATE AND PATIENT_STATUS = INPATIENT",
+      "detection_logic": "If ambulance claim has modifier HH, DH, or HD AND date of service falls between inpatient admission date and discharge date (exclusive of admit and discharge dates), deny claim.",
+      "denial_reason_code": "AMB-INPT",
+      "simulated_example": "A0428 with HD modifier during inpatient stay - DENIED: AMB-INPT",
+      "active": true,
+      "applicable_codes": [
+        "A0021",
+        "A0225",
+        "A0380",
+        "A0390",
+        "A0420",
+        "A0425",
+        "A0426",
+        "A0427",
+        "A0428",
+        "A0429",
+        "A0430",
+        "A0431",
+        "A0432",
+        "A0433",
+        "A0434",
+        "A0435",
+        "A0436",
+        "A0888",
+        "A0998",
+        "A0999"
+      ],
+      "applicable_modifiers": [
+        "HH",
+        "DH",
+        "HD"
+      ]
+    },
+    {
+      "rule_id": "AMB-006",
+      "rule_name": "ALS2 Without Required Interventions",
+      "rule_description": "ALS Level 2 (A0433) billed without documentation of required interventions: either 3+ IV medication administrations (excluding crystalloid) OR one ALS2 procedure.",
+      "rule_type": "Medical Necessity",
+      "condition": "CODE = A0433 AND DOCUMENTATION does NOT show 3+ separate IV medications OR ALS2 procedure",
+      "detection_logic": "If A0433 (ALS2) is billed, verify documentation shows either: (1) at least three separate administrations of IV medications (excluding crystalloid fluids), OR (2) at least one ALS2 procedure performed.",
+      "denial_reason_code": "AMB-ALS2",
+      "simulated_example": "A0433 with only 2 IV meds and no procedures - DENIED: AMB-ALS2",
+      "active": true,
+      "applicable_codes": [
+        "A0433"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AMB-007",
+      "rule_name": "ALS1 Without Assessment or Intervention",
+      "rule_description": "ALS Level 1 (A0426/A0427) billed without documentation of ALS assessment or ALS intervention.",
+      "rule_type": "Medical Necessity",
+      "condition": "CODE in (A0426, A0427) AND DOCUMENTATION does NOT show ALS assessment or ALS intervention performed",
+      "detection_logic": "If ALS1 code billed, verify documentation shows either an ALS assessment or at least one ALS intervention. If not documented, downcode to BLS.",
+      "denial_reason_code": "AMB-ALS1",
+      "simulated_example": "A0427 with no interventions documented - DENIED: AMB-ALS1",
+      "active": true,
+      "applicable_codes": [
+        "A0426",
+        "A0427"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AMB-008",
+      "rule_name": "Duplicate Transport Same DOS",
+      "rule_description": "Multiple ambulance transports billed for same patient on same date with same or overlapping origin/destination without documentation of separate trips.",
+      "rule_type": "Duplicate",
+      "condition": "SAME_PATIENT AND SAME_DOS AND SAME_MODIFIER AND SAME_AMBULANCE_SUPPLIER",
+      "detection_logic": "If multiple ambulance transport codes billed for same patient on same date by same Ambulance Supplier with identical or logically impossible modifier combinations, deny duplicate.",
+      "denial_reason_code": "AMB-DUP",
+      "simulated_example": "Two RH transports same day same supplier - second DENIED: AMB-DUP",
+      "active": true,
+      "applicable_codes": [
+        "A0021",
+        "A0225",
+        "A0380",
+        "A0390",
+        "A0420",
+        "A0425",
+        "A0426",
+        "A0427",
+        "A0428",
+        "A0429",
+        "A0430",
+        "A0431",
+        "A0432",
+        "A0433",
+        "A0434",
+        "A0435",
+        "A0436",
+        "A0888",
+        "A0998",
+        "A0999"
+      ],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "AMB-FT001",
+      "tactic_name": "Level of Service Upcoding",
+      "tactic_description": "Provider bills ALS2 (A0433) or ALS1 (A0427) when actual service provided was BLS level.",
+      "tactic_type": "Fraud",
+      "condition": "Bill highest-reimbursement ALS2 code for routine transports. Falsify documentation to show interventions not performed.",
+      "detection_logic": "Compare billed ALS level against documented interventions and patient acuity. Flag ALS2 claims without 3+ IV meds or ALS2 procedures.",
+      "tactic_reason_code": null,
+      "simulated_example": "BLS transport billed as A0433 with false intubation documentation",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A0433",
+        "A0427",
+        "A0426"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AMB-FT002",
+      "tactic_name": "False Origin/Destination Modifiers",
+      "tactic_description": "Provider falsifies origin or destination to bill for longer mileage or to avoid inpatient overlap denial.",
+      "tactic_type": "Fraud",
+      "condition": "Falsify origin as Scene (S) to bill as emergency instead of non-emergency scheduled transport. Change facility pickup to Residence to avoid institutional transport rules.",
+      "detection_logic": "Cross-reference modifier with dispatch records, facility schedules, and patient location history. Flag scene calls from scheduled locations.",
+      "tactic_reason_code": null,
+      "simulated_example": "SNF to Hospital scheduled transport billed as SH (scene to hospital) instead of NH",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A0425",
+        "A0380",
+        "A0390"
+      ],
+      "misused_modifiers": [
+        "S",
+        "R",
+        "H"
+      ]
+    },
+    {
+      "tactic_id": "AMB-FT003",
+      "tactic_name": "Supplies/Equipment Unbundling",
+      "tactic_description": "Provider separately bills oxygen, drugs, supplies, EKG that are included in ambulance base rate.",
+      "tactic_type": "Fraud",
+      "condition": "Bill ambulance transport base code, then separately bill every supply, medication, and equipment used during transport.",
+      "detection_logic": "Identify claims with ambulance transport codes and separately billed bundled services on same DOS from same provider.",
+      "tactic_reason_code": null,
+      "simulated_example": "A0427 + E0424 (oxygen) + J0170 (epinephrine) + A4615 (cannula) + 93010 (EKG) same DOS",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "E0424",
+        "E0480",
+        "J0170",
+        "A4615",
+        "93000",
+        "93010"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE"
+      ]
+    },
+    {
+      "tactic_id": "AMB-FT004",
+      "tactic_name": "Provider Type Misrepresentation",
+      "tactic_description": "Non-ambulance entity bills ambulance codes by falsely registering as Ambulance Supplier or using ambulance supplier NPI.",
+      "tactic_type": "Fraud",
+      "condition": "Hospital, physician group, or other entity bills ambulance codes using affiliated ambulance service NPI/TIN without actually providing ambulance transport.",
+      "detection_logic": "Cross-reference billing provider taxonomy with actual service provider. Flag non-ambulance entities billing ambulance codes.",
+      "tactic_reason_code": null,
+      "simulated_example": "ER Physician group bills A0427 using shell company NPI",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A0021",
+        "A0225",
+        "A0427",
+        "A0429"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AMB-FT005",
+      "tactic_name": "Inpatient Transport Concealment",
+      "tactic_description": "Provider manipulates modifiers to conceal that transport occurred during inpatient stay, avoiding AMB-INPT denial.",
+      "tactic_type": "Fraud",
+      "condition": "When patient is inpatient and transported to another facility for diagnostic test, bill with RH or other modifier instead of HD/DH/HH to avoid inpatient overlap edit.",
+      "detection_logic": "Cross-reference ambulance claims with inpatient admission/discharge dates. Flag non-HH/DH/HD modifiers during inpatient stays.",
+      "tactic_reason_code": null,
+      "simulated_example": "Inpatient Day 3 Hospital to MRI billed as RD (residence to diagnostic) instead of HD",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A0427",
+        "A0428",
+        "A0429"
+      ],
+      "misused_modifiers": [
+        "RH",
+        "RD",
+        "NH",
+        "NJ"
+      ]
+    },
+    {
+      "tactic_id": "AMB-FT006",
+      "tactic_name": "Scene Call Fabrication",
+      "tactic_description": "Provider bills emergency transport with S (scene) origin when transport was scheduled or non-emergency.",
+      "tactic_type": "Fraud",
+      "condition": "Bill scheduled dialysis or nursing home transports as scene calls (emergency) to receive higher emergency rate reimbursement.",
+      "detection_logic": "Cross-reference S modifier claims with dispatch records and facility schedules. Flag routine transports billed as scene calls.",
+      "tactic_reason_code": null,
+      "simulated_example": "Scheduled dialysis transport billed as A0427 + SH instead of A0426 + RJ",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A0427",
+        "A0429"
+      ],
+      "misused_modifiers": [
+        "SH",
+        "SD",
+        "SN",
+        "SP"
+      ]
+    },
+    {
+      "tactic_id": "AMB-FT007",
+      "tactic_name": "Mileage Inflation",
+      "tactic_description": "Provider bills excessive mileage that does not match actual point-to-point distance.",
+      "tactic_type": "Fraud",
+      "condition": "Bill mileage significantly higher than actual distance between origin and destination. Claim detours or traffic routes to justify inflated mileage.",
+      "detection_logic": "Compare billed mileage against GPS distance calculations. Flag claims with mileage 2-3x actual distance.",
+      "tactic_reason_code": null,
+      "simulated_example": "8-mile transport billed as 24 miles",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A0380",
+        "A0390",
+        "A0425"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AMB-FT008",
+      "tactic_name": "Duplicate Transport Billing",
+      "tactic_description": "Provider bills same transport multiple times or bills both transporting company and backup ambulance.",
+      "tactic_type": "Fraud",
+      "condition": "Submit same claim multiple times with slight variations. Bill for ambulance that responded but did not transport.",
+      "detection_logic": "Identify multiple claims for same patient, same DOS, same origin/destination from different providers or same provider.",
+      "tactic_reason_code": null,
+      "simulated_example": "Both responding ambulance and transporting ambulance bill A0427 for same patient same DOS",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A0427",
+        "A0428",
+        "A0429"
+      ],
+      "misused_modifiers": []
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "92950",
+      "description": "Cardiopulmonary resuscitation (CPR)",
+      "relative_value_units": null
+    },
+    {
+      "code": "93000",
+      "description": "Electrocardiogram, routine ECG with at least 12 leads",
+      "relative_value_units": null
+    },
+    {
+      "code": "93010",
+      "description": "Electrocardiogram, routine ECG with at least 12 leads; interpretation and report only",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [
+    {
+      "code": "A0021",
+      "description": "Ambulance service, outside state per mile",
+      "level": null
+    },
+    {
+      "code": "A0225",
+      "description": "Ambulance service, neonatal transport",
+      "level": null
+    },
+    {
+      "code": "A0380",
+      "description": "BLS mileage (per mile)",
+      "level": null
+    },
+    {
+      "code": "A0390",
+      "description": "ALS mileage (per mile)",
+      "level": null
+    },
+    {
+      "code": "A0420",
+      "description": "Ambulance waiting time (ALS/BLS) per half hour",
+      "level": null
+    },
+    {
+      "code": "A0425",
+      "description": "Ground mileage, per statute mile",
+      "level": null
+    },
+    {
+      "code": "A0426",
+      "description": "Ambulance service, ALS nonemergency",
+      "level": null
+    },
+    {
+      "code": "A0427",
+      "description": "Ambulance service, ALS emergency",
+      "level": null
+    },
+    {
+      "code": "A0428",
+      "description": "Ambulance service, BLS nonemergency",
+      "level": null
+    },
+    {
+      "code": "A0429",
+      "description": "Ambulance service, BLS emergency",
+      "level": null
+    },
+    {
+      "code": "A0430",
+      "description": "Ambulance service, paramedic intercept",
+      "level": null
+    },
+    {
+      "code": "A0431",
+      "description": "Ambulance service, rotary wing (helicopter)",
+      "level": null
+    },
+    {
+      "code": "A0432",
+      "description": "Paramedic intercept, rural",
+      "level": null
+    },
+    {
+      "code": "A0433",
+      "description": "ALS Level 2 (ALS2)",
+      "level": null
+    },
+    {
+      "code": "A0434",
+      "description": "Specialty care transport (SCT)",
+      "level": null
+    },
+    {
+      "code": "A0435",
+      "description": "Fixed wing air transport",
+      "level": null
+    },
+    {
+      "code": "A0436",
+      "description": "Rotary wing air transport",
+      "level": null
+    },
+    {
+      "code": "A0888",
+      "description": "Noncovered ambulance mileage",
+      "level": null
+    },
+    {
+      "code": "A0998",
+      "description": "Ambulance response and treatment, no transport",
+      "level": null
+    },
+    {
+      "code": "A0999",
+      "description": "Unlisted ambulance service",
+      "level": null
+    },
+    {
+      "code": "E0424",
+      "description": "Stationary compressed gas system - rent",
+      "level": null
+    },
+    {
+      "code": "E0480",
+      "description": "Oxygen equipment (various)",
+      "level": null
+    },
+    {
+      "code": "J0170",
+      "description": "Adrenalin injection",
+      "level": null
+    },
+    {
+      "code": "A4615",
+      "description": "Cannula, nasal",
+      "level": null
+    }
+  ],
+  "modifiers": [
+    {
+      "code": "D",
+      "description": "Diagnostic or therapeutic site (other than P or H)",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "E",
+      "description": "Residential, domiciliary, custodial facility (non-SNF)",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "G",
+      "description": "Hospital-based ESRD facility",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "H",
+      "description": "Hospital",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "I",
+      "description": "Site of transfer (airport, helipad)",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "J",
+      "description": "Freestanding ESRD facility",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "N",
+      "description": "Skilled Nursing Facility (SNF)",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "P",
+      "description": "Physician's office",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "R",
+      "description": "Residence",
+      "usage_notes": "Used as origin or destination for ambulance transport"
+    },
+    {
+      "code": "S",
+      "description": "Scene of accident or acute event",
+      "usage_notes": "Used as origin for emergency ambulance transport"
+    },
+    {
+      "code": "X",
+      "description": "Intermediate stop at physician's office",
+      "usage_notes": "DESTINATION ONLY - must be in second position of two-digit modifier"
+    },
+    {
+      "code": "59",
+      "description": "Distinct procedural service",
+      "usage_notes": "May be misused to bypass bundling edits"
+    },
+    {
+      "code": "XE",
+      "description": "Separate encounter",
+      "usage_notes": "May be misused to claim services are separate"
+    },
+    {
+      "code": "25",
+      "description": "Significant, separately identifiable evaluation and management service",
+      "usage_notes": "Standard modifier for E&M services"
+    },
+    {
+      "code": "RH",
+      "description": "Residence to Hospital",
+      "usage_notes": "Valid two-digit ambulance modifier"
+    },
+    {
+      "code": "SH",
+      "description": "Scene to Hospital",
+      "usage_notes": "Valid two-digit ambulance modifier"
+    },
+    {
+      "code": "NH",
+      "description": "SNF to Hospital",
+      "usage_notes": "Valid two-digit ambulance modifier"
+    },
+    {
+      "code": "HH",
+      "description": "Hospital to Hospital",
+      "usage_notes": "Valid two-digit ambulance modifier"
+    },
+    {
+      "code": "HD",
+      "description": "Hospital to Diagnostic site",
+      "usage_notes": "Valid two-digit ambulance modifier"
+    },
+    {
+      "code": "DH",
+      "description": "Diagnostic site to Hospital",
+      "usage_notes": "Valid two-digit ambulance modifier"
+    }
+  ],
+  "attachments": [
+    {
+      "attachment_id": "ATT-2026R0123A-001",
+      "policy_id": "2026R0123A",
+      "original_filename": "Ambulance_Bundled_Codes.csv",
+      "attachment_name": "Ambulance Bundled Codes List",
+      "attachment_description": "A comprehensive list of medical equipment and supply codes that are bundled with ambulance transport services and cannot be billed separately. This attachment identifies HCPCS codes for oxygen equipment and other medical supplies that are considered included in ambulance transport reimbursement.",
+      "file_path": "kg\\attachments\\2026R0123A\\ambulance_bundled_codes_list.csv",
+      "data_type": "bundled_codes",
+      "columns": [],
+      "row_count": 50,
+      "headers_sample": [
+        "Code",
+        "Description",
+        "Category",
+        "Notes"
+      ],
+      "first_10_rows": [],
+      "created_at": "2026-01-29T18:13:40.570321"
+    }
+  ],
+  "relationships": [
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AMB-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AMB-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-001",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0021",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-001",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0225",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-001",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-002",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-002",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0429",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-003",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0428",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-004",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-004",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "E0424",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-005",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0428",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-006",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0433",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-007",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0426",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-007",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT001",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0433",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT001",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT002",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0425",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT003",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "E0424",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT003",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "J0170",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT004",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT005",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT006",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT007",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0380",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT007",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0425",
+      "properties": {}
+    },
+    {
+      "from_id": "AMB-FT008",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A0427",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0123A",
+      "relationship_type": "HAS_ATTACHMENT",
+      "to_id": "ATT-2026R0123A-001",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-29T18:13:40.571321",
+    "total_nodes": 65,
+    "denial_rules_count": 8,
+    "tactics_count": 8,
+    "cpt_codes_count": 3,
+    "hcpcs_codes_count": 24,
+    "modifiers_count": 20,
+    "attachments_count": 1,
+    "relationships_count": 40
+  }
+}

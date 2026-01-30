@@ -1,0 +1,81 @@
+UnitedHealthcare Commercial and Individual Exchange
+Reimbursement Policy
+CMS 1500
+Policy Number 2026R0071A
+
+Add-on Codes Policy, Professional
+
+Application
+
+This reimbursement policy applies to services reported using the 1500 Health Insurance Claim Form (CMS-1500) or its electronic equivalent or its successor form. This policy applies to all products and all network and non-network physicians and other qualified health care professionals.
+
+United Healthcare Commercial - This Reimbursement Policy applies to all UnitedHealthcare Commercial benefit plans.
+UnitedHealthcare Individual Exchange - This Reimbursement Policy applies to all Individual Exchange benefit plans.
+
+Policy Overview
+
+Add-on codes are reimbursable services when reported in addition to the appropriate primary service by the Same Individual Physician or Other Qualified Health Care Professional reporting the same Federal Tax Identification Number on the same date of service unless otherwise specified within the policy. Add-on codes reported as Stand-alone Codes are not reimbursable services in accordance with Current Procedural Terminology (CPT) and the Centers for Medicare and Medicaid Services (CMS) guidelines.
+
+For the purpose of this policy, the Same Individual Physician or Other Qualified Health Care Professional is the same individual rendering health care services reporting the same Federal Tax Identification number.
+
+Reimbursement Guidelines
+
+The basis for Add-on codes is to enable physicians or other qualified health care professionals to separately identify a service that is performed in certain situations as an additional service or a commonly performed supplemental service complementary to the primary service/procedure.
+
+UnitedHealthcare follows the American Medical Association (AMA) and the Centers for Medicare and Medicaid Services (CMS) with respect to the reporting of "Add-on" CPT and HCPCS codes. Per CPT Add-on codes describe additional intra-service work associated with a primary procedure/service, are always reported in addition to the primary service/procedure, and must be performed by the Same Individual Physician or Other Qualified Health Care Professional reporting the primary service/procedure.
+
+Many Add-on codes are designated by the AMA with a "+" symbol and are also listed in Appendix D of the CPT book. CMS assigns Add-on codes a Global Days indicator of "ZZZ" on the CMS National Physician Fee Schedule (NPFS).
+
+In some instances, a Definitive Source specifies the primary procedure/service codes that must be reported in conjunction with a given Add-on code.
+
+Key phrases to identify Add-on codes when not specified in the code description include:
+- list separately in addition to
+- each additional
+- done at time of other major procedure
+
+Unless otherwise specified within this policy, Add-on procedures must be reported with the primary procedure for the same date of service.
+
+Mohs Micrographic Surgery
+The Mohs micrographic surgery codes (CPT codes 17311, +17312, 17313, +17314, +17315), describe procedures that involve surgery and pathology services performed together by the same individual physician. In some instances, the Mohs surgical procedure may extend beyond the initial date of service, thus there are 3 Add-on codes (+17312, +17314 and +17315) that might be performed on a different date of service than their primary procedure. The Add-on code should be reported on same claim as the primary Mohs procedure even though the dates of service may differ.
+
+Psychological and Neuropsychological Testing
+The Psychological/Neuropsychological Testing codes (CPT codes 96116, +96121, 96136, +96137, 96138, +96139), describe procedures that involve test administration and scoring services. In some instances, the testing may extend beyond the initial date of service, thus there are Add-on codes (+96121, +96137, and +96139) that might be performed on different dates of service than their primary procedure.
+
+Critical Care Services (CPT Codes 99291, +99292)
+Critical care codes are time based Evaluation and Management (E/M) services. CPT code 99291 is reported for the first 30-74 minutes of care; Add-on code +99292 is reported for each additional 30 minute time increments.
+
+UnitedHealthcare will reimburse for critical care Add-on services (code +99292) in the following situations:
+- The Same Individual Physician or Other Qualified Health Care Professional reporting provides more than 74 minutes
+- The Same Specialty Physician or Other Qualified Health Care Professionals each supplying critical care services for the same patient on the same date of service
+- The Same Group Physician and/or Other Qualified Health Care Professionals each supplying critical care services
+
+Definitions
+
+Add-on code: Add-on codes describe additional intra-service work associated with the primary service/procedure
+
+Same Individual Physician or Other Qualified Health Care Professional: The same individual rendering health care services reporting the same Federal Tax Identification number
+
+Same Specialty Physician or Other Qualified Health Care Professional: Physicians and/or other qualified health care professionals of the same group and same specialty reporting the same Federal Tax Identification number
+
+Same Group Physician and/or Other Qualified Health Care Professional: All physicians and/or other qualified health care professionals of the same group reporting the same Federal Tax Identification number
+
+Stand-alone code: A code reported without another primary service/procedure code by the Same Individual Physician or Other Qualified Health Care Professional
+
+Questions and Answers
+
+Q1: How would the policy handle the billing of codes 13102 (Repair) and 13100 (Repair) on the same date of service, by the same physician?
+A: In accordance with CPT guidelines, Add-on code 13102 is to be used in conjunction with code 13101 only. Therefore, code 13102 reported without the appropriate primary code, 13101 will not be separately reimbursed.
+
+Q2: How has UnitedHealthcare determined which codes are "Add-on" codes that must be reported with a primary service?
+A: The policy follows CPT guidelines for those codes designated with a "+" symbol or when the description of the code has key phrases such as "list separately in addition to", "each additional" and "done at the time of other major procedure".
+
+Q3: Does UnitedHealthcare require the Add-on code be submitted on the same claim as the primary code?
+A: No. The Add-on code may be reported on a separate claim submission from the primary code; however it is recommended the Add-on and primary procedure codes be reported on the same claim form.
+
+Q5: Will UnitedHealthcare allow separate reimbursement for code 99292 with 99291 if less than 104 cumulative total minutes were spent providing critical care?
+A: No. UnitedHealthcare follows CMS guidelines indicating CPT code 99292 is reportable for additional, complete 30-minute time increments furnished to the same patient (74 + 30 = 104 minutes).
+
+Attachments
+Add-on to Primary Code Relationship List: This table includes Add-on codes which will only be reimbursed when reported with the appropriate primary code.
+
+Source: https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Add-On-Codes-Policy.pdf

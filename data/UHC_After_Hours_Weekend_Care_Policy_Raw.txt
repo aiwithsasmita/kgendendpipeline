@@ -1,0 +1,64 @@
+UnitedHealthcare Commercial and Individual Exchange
+Reimbursement Policy
+CMS 1500
+Policy Number 2025R0044A
+
+After Hours and Weekend Care Policy, Professional
+
+Application
+
+This reimbursement policy applies to services reported using the 1500 Health Insurance Claim Form (CMS-1500) or its electronic equivalent or its successor form. This policy applies to all products and all network and non-network physicians and other qualified health care professionals.
+
+United Healthcare Commercial - This Reimbursement Policy applies to all UnitedHealthcare Commercial benefit plans.
+UnitedHealthcare Individual Exchange - This Reimbursement Policy applies to all Individual Exchange benefit plans.
+
+Policy Overview
+
+After hours or weekend care (CPT) codes represent services provided, when an individual physician or other health care professional is required to render the services outside of regular posted office hours to treat a patient's urgent illness or condition. This policy outlines when after hours or weekend care codes are considered for separate reimbursement.
+
+Reimbursement Guidelines
+
+The Centers for Medicare and Medicaid Services (CMS) considers reimbursement for Current Procedural Terminology (CPT) codes 99050, 99051, 99053, 99056, 99058 and 99060 to be bundled into the payment for other services provided on the same day.
+
+CPT Codes 99053, 99056, 99058 or 99060
+Consistent with CMS, UnitedHealthcare will not separately reimburse CPT codes 99053, 99056, 99058 or 99060.
+
+CPT Codes 99050 and 99051
+Although CMS considers CPT codes 99050 and 99051 to be bundled into the payment for other services provided on the same day, UnitedHealthcare will provide additional compensation to participating primary care providers for seeing patients in situations that would otherwise require more costly urgent care or emergency room settings by reimbursing CPT code 99050 in addition to basic services and CPT code 99051 in addition to acute care services (not preventive medicine codes).
+
+UnitedHealthcare will reimburse after hours CPT codes 99050 and 99051 to participating primary care providers when reported in one of the following CMS non-facility place of service (POS) designations only:
+- School (CMS POS 03)
+- Indian Health Service Free-standing Facility (CMS POS 5)
+- Tribal 638 Free-Standing Facility (CMS POS 7)
+- Office (CMS POS 11)
+- Independent Clinic (CMS POS 49)
+- Federally Qualified Health Center (CMS POS 50)
+- State or Local Public Health Clinic (CMS POS 71)
+- Rural Health Clinic (CMS POS 72)
+
+UnitedHealthcare will reimburse the following participating primary care providers for CPT codes 99050 and 99051:
+- Adolescent Medicine, Pediatric-Adolescent, Pediatrics
+- Family Nurse Practitioner, Nurse Practitioner, Pediatric Nurse Practitioner, Advanced Registered Nurse Practitioner
+- Family Practice
+- General Practice
+- Geriatric Medicine
+- Gynecology, Obstetrics & Gynecology, Obstetrics
+- Internal Medicine
+- Certified Nurse Midwife
+- Physician Assistant
+
+Questions and Answers
+
+Q1: Why doesn't UnitedHealthcare provide reimbursement for CPT codes 99053, 99056, 99058 or 99060?
+A: The After Hours and Weekend Care policy is intended to reimburse participating primary care providers for services that are outside their regular posted business hours as an alternative to more costly emergency room or urgent care center services. Reimbursement for CPT codes 99053, 99056, 99058 or 99060 would not accomplish this purpose and are not reimbursed by CMS.
+
+Q2: When will UnitedHealthcare provide reimbursement for CPT code 99050?
+A: UnitedHealthcare will provide reimbursement for CPT code 99050 during times other than regularly scheduled office hours, or days when the office is normally closed (eg, holidays, Saturday or Sunday), in addition to basic service.
+
+Q3: When will UnitedHealthcare provide reimbursement for CPT code 99051?
+A: UnitedHealthcare will provide reimbursement for CPT code 99051 during regularly scheduled evening, weekend, or holiday office hours, in addition to acute care services (not preventive medicine services).
+
+Codes
+99050, 99051, 99053, 99056, 99058, 99060
+
+Source: https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-After-Hours-Weekend-Care-Policy.pdf

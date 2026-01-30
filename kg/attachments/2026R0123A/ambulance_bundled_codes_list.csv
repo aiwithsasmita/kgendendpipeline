@@ -1,0 +1,51 @@
+Code,Description,Category,Notes
+E0424,Stationary compressed gas system - rent,Oxygen,Bundled with ambulance transport
+E0431,Portable gaseous oxygen system - rent,Oxygen,Bundled with ambulance transport
+E0434,Portable liquid oxygen system - rent,Oxygen,Bundled with ambulance transport
+E0439,Stationary liquid oxygen system - rent,Oxygen,Bundled with ambulance transport
+E0440,Stationary oxygen contents - gaseous,Oxygen,Bundled with ambulance transport
+E0441,Stationary oxygen contents - liquid,Oxygen,Bundled with ambulance transport
+E0443,Portable oxygen contents - gaseous,Oxygen,Bundled with ambulance transport
+E0444,Portable oxygen contents - liquid,Oxygen,Bundled with ambulance transport
+E0455,Oxygen tent except pediatric,Oxygen,Bundled with ambulance transport
+E0470,Respiratory assist device BiPAP,Oxygen,Bundled with ambulance transport
+E0480,Percussor electric or pneumatic,Oxygen,Bundled with ambulance transport
+A4611,Battery heavy duty replacement,Supplies,Bundled with ambulance transport
+A4612,Battery lithium replacement,Supplies,Bundled with ambulance transport
+A4615,Cannula nasal,Supplies,Bundled with ambulance transport
+A4616,Tubing connector,Supplies,Bundled with ambulance transport
+A4617,Mouth piece,Supplies,Bundled with ambulance transport
+A4618,Breathing circuits,Supplies,Bundled with ambulance transport
+A4619,Face tent,Supplies,Bundled with ambulance transport
+A4620,Variable concentration mask,Supplies,Bundled with ambulance transport
+A4623,Tracheostomy inner cannula,Supplies,Bundled with ambulance transport
+A4624,Tracheal suction catheter,Supplies,Bundled with ambulance transport
+A4625,Tracheostomy care kit,Supplies,Bundled with ambulance transport
+A4626,Tracheostomy cleaning brush,Supplies,Bundled with ambulance transport
+A4627,Spacer bag or reservoir,Supplies,Bundled with ambulance transport
+J0170,Adrenalin epinephrine injection,Drugs,Bundled with ambulance transport
+J0330,Succinylcholine chloride injection,Drugs,Bundled with ambulance transport
+J0500,Dicyclomine injection,Drugs,Bundled with ambulance transport
+J0595,Butorphanol tartrate injection,Drugs,Bundled with ambulance transport
+J0690,Cefazolin sodium injection,Drugs,Bundled with ambulance transport
+J1030,Methylprednisolone injection,Drugs,Bundled with ambulance transport
+J1200,Diphenhydramine injection,Drugs,Bundled with ambulance transport
+J1325,Epoprostenol injection,Drugs,Bundled with ambulance transport
+J1630,Haloperidol injection,Drugs,Bundled with ambulance transport
+J1940,Furosemide injection,Drugs,Bundled with ambulance transport
+J2001,Lidocaine injection,Drugs,Bundled with ambulance transport
+J2270,Morphine sulfate injection,Drugs,Bundled with ambulance transport
+J2550,Promethazine injection,Drugs,Bundled with ambulance transport
+J2560,Phenobarbital sodium injection,Drugs,Bundled with ambulance transport
+J3010,Fentanyl citrate injection,Drugs,Bundled with ambulance transport
+J3480,Potassium chloride injection,Drugs,Bundled with ambulance transport
+93000,Electrocardiogram complete,EKG,Bundled with ambulance transport
+93005,Electrocardiogram tracing only,EKG,Bundled with ambulance transport
+93010,Electrocardiogram interpretation,EKG,Bundled with ambulance transport
+A4000,Replaced dialysis equipment,Supplies,Bundled with ambulance transport
+A4206,Syringe with needle,Supplies,Bundled with ambulance transport
+A4207,Syringe with needle for external infusion,Supplies,Bundled with ambulance transport
+A4208,Syringe with needle insulin,Supplies,Bundled with ambulance transport
+A4209,Syringe with needle for blood glucose monitor,Supplies,Bundled with ambulance transport
+A4210,Needle free device,Supplies,Bundled with ambulance transport
+A4213,Syringe sterile 20cc or greater,Supplies,Bundled with ambulance transport

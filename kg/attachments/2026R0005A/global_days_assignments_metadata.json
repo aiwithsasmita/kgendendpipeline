@@ -1,0 +1,41 @@
+{
+  "attachment_id": "ATT-2026R0005A-002",
+  "policy_id": "2026R0005A",
+  "original_filename": "global_days_assignments_clean.xlsx",
+  "attachment_name": "Global Days Assignments",
+  "attachment_description": "A comprehensive reference table containing medical procedure codes and their corresponding global period assignments. Global days indicate the number of days following a procedure during which related services are considered bundled into the original procedure payment. A value of 0 indicates no global period, while other values specify the duration in days.",
+  "file_path": "kg\\attachments\\2026R0005A\\global_days_assignments.xlsx",
+  "data_type": "reference_table",
+  "columns": [
+    {
+      "name": "code",
+      "description": "Medical procedure code (CPT/HCPCS)",
+      "sample": "0164T"
+    },
+    {
+      "name": "global_days",
+      "description": "Number of global period days assigned to the procedure code",
+      "sample": "0"
+    }
+  ],
+  "row_count": 6452,
+  "headers_sample": [
+    "code",
+    "global_days"
+  ],
+  "first_3_rows": [
+    {
+      "code": "0164T",
+      "global_days": 0
+    },
+    {
+      "code": "0165T",
+      "global_days": 0
+    },
+    {
+      "code": "0234T",
+      "global_days": 0
+    }
+  ],
+  "created_at": "2026-01-30T14:33:26.583524"
+}

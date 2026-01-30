@@ -1,0 +1,1141 @@
+{
+  "policy": {
+    "policy_id": "2026R0005A",
+    "policy_name": "Global Days Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Medical",
+    "version": "2026R0005A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare Global Days Policy for professional services defining global surgical packages and bundled services with specific time periods (000, 010, 090 days) during which related services are not separately reimbursable",
+    "source_url": "",
+    "created_at": "2026-01-30T14:37:11.361721"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "GD-001",
+      "rule_name": "E/M Services During 000 Global Period Same Day",
+      "rule_description": "Evaluation and Management services on the day of a procedure with 000 global days value are not separately reimbursable unless modifier 25 is appended",
+      "rule_type": "Coding",
+      "condition": "SAME_DAY AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER AND NO_MODIFIER_25",
+      "detection_logic": "IF procedure_global_days = 000 AND same_day_EM_service AND same_specialty_provider AND modifier_25_missing THEN DENY",
+      "denial_reason_code": "GD-000-EM",
+      "simulated_example": "CLM-001: 2025-01-15, 92002 - DENIED: GD-000-EM",
+      "active": true,
+      "applicable_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "applicable_modifiers": [
+        "25"
+      ]
+    },
+    {
+      "rule_id": "GD-002",
+      "rule_name": "E/M Services During 010 Global Period",
+      "rule_description": "E/M services on day of procedure and during 10-day postoperative period are not separately reimbursable for procedures with 010 global days value",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF procedure_global_days = 010 AND EM_service_within_11_days AND same_specialty_provider AND no_appropriate_modifier THEN DENY",
+      "denial_reason_code": "GD-010-EM",
+      "simulated_example": "CLM-003: 2025-01-15, 92004 - DENIED: GD-010-EM",
+      "active": true,
+      "applicable_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "applicable_modifiers": [
+        "25",
+        "24",
+        "57"
+      ]
+    },
+    {
+      "rule_id": "GD-003",
+      "rule_name": "E/M Services During 090 Global Period",
+      "rule_description": "E/M services day before, day of, and during 90-day postoperative period are not separately reimbursable for major procedures with 090 global days value",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF procedure_global_days = 090 AND EM_service_within_92_days AND same_specialty_provider AND no_appropriate_modifier THEN DENY",
+      "denial_reason_code": "GD-090-EM",
+      "simulated_example": "CLM-005: 2025-01-14, 92012 - DENIED: GD-090-EM",
+      "active": true,
+      "applicable_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "applicable_modifiers": [
+        "57",
+        "25",
+        "24"
+      ]
+    },
+    {
+      "rule_id": "GD-004",
+      "rule_name": "Maternity 042 Global Period E/M Services",
+      "rule_description": "E/M services on day of delivery and during 42-day post-delivery period are not separately reimbursable for maternity codes with 042 global days value",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF procedure_global_days = 042 AND EM_service_within_43_days AND same_specialty_provider AND no_appropriate_modifier THEN DENY",
+      "denial_reason_code": "GD-042-EM",
+      "simulated_example": "CLM-007: 2025-01-15, 92002 - DENIED: GD-042-EM",
+      "active": true,
+      "applicable_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "applicable_modifiers": [
+        "25",
+        "24"
+      ]
+    },
+    {
+      "rule_id": "GD-005",
+      "rule_name": "Subsequent Procedures During 010 Global Period",
+      "rule_description": "Procedures with global days 000, 010, or 090 performed during 10-day postoperative period of 010 procedure are bundled unless appropriate modifier used",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF initial_procedure_global_days = 010 AND subsequent_procedure_within_11_days AND same_specialty_provider AND no_global_modifier THEN DENY",
+      "denial_reason_code": "GD-010-PROC",
+      "simulated_example": "CLM-009: 2025-01-20, 0164T - DENIED: GD-010-PROC",
+      "active": true,
+      "applicable_codes": [
+        "0164T",
+        "0165T",
+        "0234T"
+      ],
+      "applicable_modifiers": [
+        "58",
+        "78",
+        "79"
+      ]
+    },
+    {
+      "rule_id": "GD-006",
+      "rule_name": "Subsequent Procedures During 090 Global Period",
+      "rule_description": "Procedures with global days 000, 010, or 090 performed during 90-day postoperative period of 090 procedure are bundled unless appropriate modifier used",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF initial_procedure_global_days = 090 AND subsequent_procedure_within_92_days AND same_specialty_provider AND no_global_modifier THEN DENY",
+      "denial_reason_code": "GD-090-PROC",
+      "simulated_example": "CLM-011: 2025-02-15, 0165T - DENIED: GD-090-PROC",
+      "active": true,
+      "applicable_codes": [
+        "0164T",
+        "0165T",
+        "0234T"
+      ],
+      "applicable_modifiers": [
+        "58",
+        "78",
+        "79"
+      ]
+    },
+    {
+      "rule_id": "GD-007",
+      "rule_name": "Preoperative Visits 090 Global Period",
+      "rule_description": "Preoperative visits day before surgery for major procedures (090 global days) are not separately reimbursable unless modifier 57 used for initial consultation",
+      "rule_type": "Coding",
+      "condition": "DAY_BEFORE_SURGERY AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF procedure_global_days = 090 AND EM_service_day_before AND same_specialty_provider AND modifier_57_missing THEN DENY",
+      "denial_reason_code": "GD-090-PREOP",
+      "simulated_example": "CLM-013: 2025-01-14, 92002 - DENIED: GD-090-PREOP",
+      "active": true,
+      "applicable_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "applicable_modifiers": [
+        "57"
+      ]
+    },
+    {
+      "rule_id": "GD-008",
+      "rule_name": "Complications Not Requiring OR Return",
+      "rule_description": "All additional medical/surgical services for complications during global period that do not require return to operating room are bundled",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER AND NO_OR_RETURN",
+      "detection_logic": "IF within_global_period AND complication_service AND same_specialty_provider AND no_OR_return THEN DENY",
+      "denial_reason_code": "GD-COMP-NOTOR",
+      "simulated_example": "CLM-015: 2025-01-20, 92004 - DENIED: GD-COMP-NOTOR",
+      "active": true,
+      "applicable_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "applicable_modifiers": [
+        "78"
+      ]
+    },
+    {
+      "rule_id": "GD-009",
+      "rule_name": "Post-procedure Pain Management",
+      "rule_description": "Post-procedure pain management by same specialty physician during global period is bundled and not separately reimbursable",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF within_global_period AND pain_management_service AND same_specialty_provider THEN DENY",
+      "denial_reason_code": "GD-PAIN-MGMT",
+      "simulated_example": "CLM-016: 2025-01-20, 64400 - DENIED: GD-PAIN-MGMT",
+      "active": true,
+      "applicable_codes": [
+        "64400",
+        "64405",
+        "64450"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "GD-010",
+      "rule_name": "Miscellaneous Bundled Services",
+      "rule_description": "Dressing changes, suture removal, catheter insertion/removal, and other miscellaneous services during global period are bundled",
+      "rule_type": "Coding",
+      "condition": "WITHIN_GLOBAL_PERIOD AND SAME_PATIENT AND SAME_SPECIALTY_PROVIDER",
+      "detection_logic": "IF within_global_period AND miscellaneous_service AND same_specialty_provider THEN DENY",
+      "denial_reason_code": "GD-MISC-BUNDLE",
+      "simulated_example": "CLM-017: 2025-01-20, 12001 - DENIED: GD-MISC-BUNDLE",
+      "active": true,
+      "applicable_codes": [
+        "12001",
+        "97597",
+        "97598"
+      ],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "GD-FT001",
+      "tactic_name": "Split Date E/M Services",
+      "tactic_description": "Provider bills E/M services on day before or after global period to avoid bundling restrictions",
+      "tactic_type": "Fraud",
+      "condition": "Schedule follow-up visits just outside global period window to bill separately",
+      "detection_logic": "Schedule follow-up visits just outside global period window to bill separately",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F1: 92004 - Post-op visit outside global period to avoid 010 global bundling",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "GD-FT002",
+      "tactic_name": "Different Specialty Provider Billing",
+      "tactic_description": "Provider bills services under different specialty or TIN to circumvent same specialty restrictions",
+      "tactic_type": "Fraud",
+      "condition": "Use different provider specialty codes or separate TINs within same practice",
+      "detection_logic": "Use different provider specialty codes or separate TINs within same practice",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F2: 92004 - Different specialty provider to circumvent global period restrictions",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "GD-FT003",
+      "tactic_name": "Inappropriate Modifier 25 Usage",
+      "tactic_description": "Provider adds modifier 25 to E/M services that are not significant and separately identifiable",
+      "tactic_type": "Fraud",
+      "condition": "Append modifier 25 to routine post-op visits claiming they are separate services",
+      "detection_logic": "Append modifier 25 to routine post-op visits claiming they are separate services",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F3: 92002 - Separate identifiable service to bill bundled service separately",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "misused_modifiers": [
+        "25"
+      ]
+    },
+    {
+      "tactic_id": "GD-FT004",
+      "tactic_name": "False Modifier 24 Claims",
+      "tactic_description": "Provider uses modifier 24 claiming E/M services are unrelated when they are actually related to original procedure",
+      "tactic_type": "Fraud",
+      "condition": "Claim post-operative visits are for unrelated conditions using different diagnosis codes",
+      "detection_logic": "Claim post-operative visits are for unrelated conditions using different diagnosis codes",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F4: 92004 - Unrelated condition to bill related post-op care separately",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "92002",
+        "92004",
+        "92012"
+      ],
+      "misused_modifiers": [
+        "24"
+      ]
+    },
+    {
+      "tactic_id": "GD-FT006",
+      "tactic_name": "False Modifier 58 Staged Procedures",
+      "tactic_description": "Provider uses modifier 58 claiming procedures are staged when they are actually complications or unrelated",
+      "tactic_type": "Fraud",
+      "condition": "Bill revision surgeries as 'staged procedures' to avoid global bundling",
+      "detection_logic": "Bill revision surgeries as 'staged procedures' to avoid global bundling",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F6: 0164T - Staged procedure to bill complication repair separately",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "0164T",
+        "0165T",
+        "0234T"
+      ],
+      "misused_modifiers": [
+        "58"
+      ]
+    },
+    {
+      "tactic_id": "GD-FT007",
+      "tactic_name": "False Modifier 79 Unrelated Procedures",
+      "tactic_description": "Provider uses modifier 79 claiming procedures are unrelated when they are actually related to original surgery",
+      "tactic_type": "Fraud",
+      "condition": "Bill related procedures as 'unrelated' using different diagnosis codes",
+      "detection_logic": "Bill related procedures as 'unrelated' using different diagnosis codes",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F7: 0165T - Unrelated procedure to bill related procedure separately",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "0164T",
+        "0165T",
+        "0234T"
+      ],
+      "misused_modifiers": [
+        "79"
+      ]
+    },
+    {
+      "tactic_id": "GD-FT008",
+      "tactic_name": "Inappropriate Modifier 78 Usage",
+      "tactic_description": "Provider uses modifier 78 for procedures not requiring return to OR or inflates complications",
+      "tactic_type": "Fraud",
+      "condition": "Claim minor complications required OR return when performed in office/bedside",
+      "detection_logic": "Claim minor complications required OR return when performed in office/bedside",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F8: 0164T - Return to OR for complication to bill office procedure as OR procedure",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "0164T",
+        "0165T",
+        "0234T"
+      ],
+      "misused_modifiers": [
+        "78"
+      ]
+    },
+    {
+      "tactic_id": "GD-FT009",
+      "tactic_name": "False Critical Care FT Claims",
+      "tactic_description": "Provider uses modifier FT claiming critical care is unrelated when it's actually related to surgical procedure",
+      "tactic_type": "Fraud",
+      "condition": "Bill post-operative critical care as unrelated using different diagnosis codes",
+      "detection_logic": "Bill post-operative critical care as unrelated using different diagnosis codes",
+      "tactic_reason_code": null,
+      "simulated_example": "CLM-F9: 99291 - Unrelated critical illness to bill post-op critical care separately",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99291",
+        "99292"
+      ],
+      "misused_modifiers": [
+        "FT"
+      ]
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "12001",
+      "description": "Simple repair of superficial wounds",
+      "relative_value_units": null
+    },
+    {
+      "code": "64400",
+      "description": "Injection, anesthetic agent; trigeminal nerve",
+      "relative_value_units": null
+    },
+    {
+      "code": "64405",
+      "description": "Injection, anesthetic agent; greater occipital nerve",
+      "relative_value_units": null
+    },
+    {
+      "code": "64450",
+      "description": "Injection, anesthetic agent; other peripheral nerve or branch",
+      "relative_value_units": null
+    },
+    {
+      "code": "77750",
+      "description": "Infusion or instillation of radioelement solution",
+      "relative_value_units": null
+    },
+    {
+      "code": "92002",
+      "description": "Ophthalmological services: medical examination and evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "92004",
+      "description": "Ophthalmological services: medical examination and evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "92012",
+      "description": "Ophthalmological services: medical examination and evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "96372",
+      "description": "Therapeutic, prophylactic, or diagnostic injection",
+      "relative_value_units": null
+    },
+    {
+      "code": "96373",
+      "description": "Therapeutic, prophylactic, or diagnostic injection",
+      "relative_value_units": null
+    },
+    {
+      "code": "96374",
+      "description": "Therapeutic, prophylactic, or diagnostic injection",
+      "relative_value_units": null
+    },
+    {
+      "code": "97597",
+      "description": "Debridement, open wound",
+      "relative_value_units": null
+    },
+    {
+      "code": "97598",
+      "description": "Debridement, open wound",
+      "relative_value_units": null
+    },
+    {
+      "code": "99241",
+      "description": "Office consultation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99242",
+      "description": "Office consultation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99243",
+      "description": "Office consultation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99244",
+      "description": "Office consultation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99245",
+      "description": "Office consultation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99281",
+      "description": "Emergency department visit",
+      "relative_value_units": null
+    },
+    {
+      "code": "99282",
+      "description": "Emergency department visit",
+      "relative_value_units": null
+    },
+    {
+      "code": "99283",
+      "description": "Emergency department visit",
+      "relative_value_units": null
+    },
+    {
+      "code": "99284",
+      "description": "Emergency department visit",
+      "relative_value_units": null
+    },
+    {
+      "code": "99285",
+      "description": "Emergency department visit",
+      "relative_value_units": null
+    },
+    {
+      "code": "99291",
+      "description": "Critical care, evaluation and management",
+      "relative_value_units": null
+    },
+    {
+      "code": "99292",
+      "description": "Critical care, evaluation and management",
+      "relative_value_units": null
+    },
+    {
+      "code": "99354",
+      "description": "Prolonged evaluation and management service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99355",
+      "description": "Prolonged evaluation and management service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99356",
+      "description": "Prolonged evaluation and management service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99357",
+      "description": "Prolonged evaluation and management service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99381",
+      "description": "Initial comprehensive preventive medicine evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99382",
+      "description": "Initial comprehensive preventive medicine evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99383",
+      "description": "Initial comprehensive preventive medicine evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99384",
+      "description": "Initial comprehensive preventive medicine evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "99385",
+      "description": "Initial comprehensive preventive medicine evaluation",
+      "relative_value_units": null
+    },
+    {
+      "code": "0164T",
+      "description": "Category III procedure code",
+      "relative_value_units": null
+    },
+    {
+      "code": "0165T",
+      "description": "Category III procedure code",
+      "relative_value_units": null
+    },
+    {
+      "code": "0234T",
+      "description": "Category III procedure code",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [],
+  "modifiers": [
+    {
+      "code": "24",
+      "description": "Unrelated Evaluation and Management Service by the Same Physician During the Postoperative Period",
+      "usage_notes": "Used during postoperative period for unrelated services"
+    },
+    {
+      "code": "25",
+      "description": "Significant, Separately Identifiable Evaluation and Management Service by the Same Physician on the Same Day",
+      "usage_notes": "Required for separate E/M reimbursement on same day as procedure"
+    },
+    {
+      "code": "57",
+      "description": "Decision for Surgery",
+      "usage_notes": "Used for initial consultation/evaluation to determine need for surgery (090 global days only)"
+    },
+    {
+      "code": "58",
+      "description": "Staged or Related Procedure or Service by the Same Physician During the Postoperative Period",
+      "usage_notes": "For staged procedures during global period"
+    },
+    {
+      "code": "78",
+      "description": "Unplanned Return to the Operating/Procedure Room by the Same Physician Following Initial Procedure for a Related Procedure During the Postoperative Period",
+      "usage_notes": "For complications requiring return to OR"
+    },
+    {
+      "code": "79",
+      "description": "Unrelated Procedure or Service by the Same Physician During the Postoperative Period",
+      "usage_notes": "For unrelated procedures during global period"
+    },
+    {
+      "code": "FT",
+      "description": "Unrelated Critical Care Service",
+      "usage_notes": "Required for unrelated critical care during global period"
+    },
+    {
+      "code": "LT",
+      "description": "Left side",
+      "usage_notes": "Anatomical modifier"
+    },
+    {
+      "code": "RT",
+      "description": "Right side",
+      "usage_notes": "Anatomical modifier"
+    },
+    {
+      "code": "59",
+      "description": "Distinct Procedural Service",
+      "usage_notes": "Unbundling modifier"
+    },
+    {
+      "code": "XE",
+      "description": "Separate Encounter",
+      "usage_notes": "Unbundling modifier"
+    },
+    {
+      "code": "XP",
+      "description": "Separate Practitioner",
+      "usage_notes": "Unbundling modifier"
+    },
+    {
+      "code": "XS",
+      "description": "Separate Structure",
+      "usage_notes": "Unbundling modifier"
+    },
+    {
+      "code": "XU",
+      "description": "Unusual Non-Overlapping Service",
+      "usage_notes": "Unbundling modifier"
+    },
+    {
+      "code": "95",
+      "description": "Synchronous Telemedicine Service",
+      "usage_notes": "Telehealth modifier"
+    },
+    {
+      "code": "GT",
+      "description": "Via Synchronous Telecommunications System",
+      "usage_notes": "Telehealth modifier"
+    }
+  ],
+  "attachments": [
+    {
+      "attachment_id": "ATT-2026R0005A-001",
+      "policy_id": "2026R0005A",
+      "original_filename": "em_services_clean.xlsx",
+      "attachment_name": "Evaluation and Management Services Code List",
+      "attachment_description": "A comprehensive list of CPT codes for evaluation and management (E/M) services. This attachment contains 245 medical procedure codes that are covered under policy 2026R0005A, including codes for office visits, consultations, and other E/M services.",
+      "file_path": "kg\\attachments\\2026R0005A\\evaluation_and_management_services_code_list.xlsx",
+      "data_type": "code_list",
+      "columns": [],
+      "row_count": 245,
+      "headers_sample": [
+        "code"
+      ],
+      "first_3_rows": [],
+      "created_at": "2026-01-30T14:37:11.361721"
+    },
+    {
+      "attachment_id": "ATT-2026R0005A-002",
+      "policy_id": "2026R0005A",
+      "original_filename": "global_days_assignments_clean.xlsx",
+      "attachment_name": "Global Days Assignments",
+      "attachment_description": "A comprehensive reference table containing medical procedure codes and their corresponding global period assignments. Global days indicate the number of days following a procedure during which related services are considered bundled into the original procedure payment. A value of 0 indicates no global period, while other values specify the duration in days.",
+      "file_path": "kg\\attachments\\2026R0005A\\global_days_assignments.xlsx",
+      "data_type": "reference_table",
+      "columns": [],
+      "row_count": 6452,
+      "headers_sample": [
+        "code",
+        "global_days"
+      ],
+      "first_3_rows": [],
+      "created_at": "2026-01-30T14:37:11.361721"
+    }
+  ],
+  "relationships": [
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "GD-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "GD-FT009",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0164T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0165T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0234T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0164T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0165T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0234T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "64400",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "64405",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "64450",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "12001",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97597",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97598",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92002",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92004",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "92012",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0164T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0165T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0234T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0164T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0165T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0234T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0164T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0165T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "0234T",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99291",
+      "properties": {}
+    },
+    {
+      "from_id": "GD-FT009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99292",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "HAS_ATTACHMENT",
+      "to_id": "ATT-2026R0005A-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0005A",
+      "relationship_type": "HAS_ATTACHMENT",
+      "to_id": "ATT-2026R0005A-002",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T14:37:11.362723",
+    "total_nodes": 74,
+    "denial_rules_count": 10,
+    "tactics_count": 8,
+    "cpt_codes_count": 37,
+    "hcpcs_codes_count": 0,
+    "modifiers_count": 16,
+    "attachments_count": 2,
+    "relationships_count": 73
+  }
+}

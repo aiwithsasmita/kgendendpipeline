@@ -1,0 +1,998 @@
+{
+  "policy": {
+    "policy_id": "2025R5009A",
+    "policy_name": "Advanced Practice Health Care Provider Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Reimbursement",
+    "version": "2025R5009A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare policy governing reimbursement for Advanced Practice Health Care Providers (PA, NP, CNS) including eligibility requirements, NPI billing rules, scope of practice limitations, and 85% fee schedule reimbursement rates.",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Advanced-Practice-Providers-EM-Procedures-Policy.pdf",
+    "created_at": "2026-01-30T13:34:26.517962"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "APHCP-001",
+      "rule_name": "Non-Physician Provider Direct Billing Prohibition",
+      "rule_description": "Claims submitted directly by nonphysician providers (nurses, medical assistants) under their own NPI are denied. Nonphysician providers cannot bill directly and must bill incident-to a supervising provider.",
+      "rule_type": "Authorization",
+      "condition": "NONPHYSICIAN_PROVIDER_NPI AND DIRECT_BILLING",
+      "detection_logic": "IF provider_type = 'Nonphysician Provider' AND billing_npi = provider_own_npi THEN DENY",
+      "denial_reason_code": "APHCP-NPP-DIRECT",
+      "simulated_example": "Medical assistant billing directly under own NPI for office visit",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-002",
+      "rule_name": "Advanced Practice Provider Without NPI",
+      "rule_description": "Claims from Advanced Practice Health Care Providers who do not have their own NPI number are denied when attempting to bill directly.",
+      "rule_type": "Authorization",
+      "condition": "APHCP_PROVIDER AND NO_NPI AND DIRECT_BILLING",
+      "detection_logic": "IF provider_type IN ('PA', 'NP', 'CNS') AND has_npi = FALSE AND billing_method = 'DIRECT' THEN DENY",
+      "denial_reason_code": "APHCP-NO-NPI",
+      "simulated_example": "Nurse Practitioner without NPI attempting direct billing",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-003",
+      "rule_name": "Out of Scope Practice",
+      "rule_description": "Services performed by Advanced Practice Health Care Providers outside their scope of licensure or certification are denied.",
+      "rule_type": "Medical Necessity",
+      "condition": "APHCP_PROVIDER AND OUT_OF_SCOPE",
+      "detection_logic": "IF provider_type IN ('PA', 'NP', 'CNS') AND service_code NOT IN provider_scope_codes THEN DENY",
+      "denial_reason_code": "APHCP-SCOPE",
+      "simulated_example": "Nurse Practitioner billing for cardiac surgery",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-004",
+      "rule_name": "Non-Physician Service Requirement",
+      "rule_description": "Services that are not traditionally considered physician services when performed by Advanced Practice Health Care Providers are denied.",
+      "rule_type": "Medical Necessity",
+      "condition": "APHCP_PROVIDER AND NON_PHYSICIAN_SERVICE",
+      "detection_logic": "IF provider_type IN ('PA', 'NP', 'CNS') AND service_code NOT IN traditional_physician_services THEN DENY",
+      "denial_reason_code": "APHCP-NON-PHYS-SVC",
+      "simulated_example": "PA billing for physical therapy services",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-005",
+      "rule_name": "Unlicensed State Practice",
+      "rule_description": "Services performed by Advanced Practice Health Care Providers in states where they are not licensed are denied.",
+      "rule_type": "Authorization",
+      "condition": "APHCP_PROVIDER AND UNLICENSED_STATE",
+      "detection_logic": "IF provider_type IN ('PA', 'NP', 'CNS') AND service_state NOT IN provider_licensed_states THEN DENY",
+      "denial_reason_code": "APHCP-UNLICENSED",
+      "simulated_example": "NP providing services in unlicensed state",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-006",
+      "rule_name": "Non-Covered Service",
+      "rule_description": "Services that are not covered under the member's benefit plan are denied regardless of provider type.",
+      "rule_type": "Coverage",
+      "condition": "NOT_COVERED_SERVICE",
+      "detection_logic": "IF service_code NOT IN member_covered_services THEN DENY",
+      "denial_reason_code": "APHCP-NOT-COVERED",
+      "simulated_example": "Cosmetic surgery not covered by plan",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-007",
+      "rule_name": "Incident-To Violation",
+      "rule_description": "Claims that should be billed incident-to a supervising provider but are billed directly under APHCP NPI are subject to denial or reduced reimbursement.",
+      "rule_type": "Authorization",
+      "condition": "INCIDENT_TO_REQUIRED AND DIRECT_BILLING",
+      "detection_logic": "IF service_requires_incident_to = TRUE AND billing_npi = aphcp_npi THEN DENY",
+      "denial_reason_code": "APHCP-INCIDENT-TO",
+      "simulated_example": "Service requiring supervision billed directly",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-008",
+      "rule_name": "Invalid Supervising Provider",
+      "rule_description": "Claims billed incident-to a supervising provider who is not a physician or qualified Advanced Practice Health Care Provider are denied.",
+      "rule_type": "Authorization",
+      "condition": "INCIDENT_TO_BILLING AND INVALID_SUPERVISOR",
+      "detection_logic": "IF billing_method = 'INCIDENT_TO' AND supervising_provider_type NOT IN ('MD', 'DO', 'NP', 'PA', 'CNS') THEN DENY",
+      "denial_reason_code": "APHCP-INVALID-SUPER",
+      "simulated_example": "Billing incident-to unqualified supervisor",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-009",
+      "rule_name": "Missing Supervising Provider NPI",
+      "rule_description": "Claims billed incident-to a supervising provider who does not have their own NPI number are denied.",
+      "rule_type": "Authorization",
+      "condition": "INCIDENT_TO_BILLING AND SUPERVISOR_NO_NPI",
+      "detection_logic": "IF billing_method = 'INCIDENT_TO' AND supervising_provider_has_npi = FALSE THEN DENY",
+      "denial_reason_code": "APHCP-NO-SUPER-NPI",
+      "simulated_example": "Incident-to billing with supervisor lacking NPI",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-010",
+      "rule_name": "Non-Network Provider Fee Schedule Violation",
+      "rule_description": "Non-network Advanced Practice Health Care Providers billing above 85% of CMS-based rate or usual and customary rate have claims denied or reduced.",
+      "rule_type": "Reimbursement",
+      "condition": "NON_NETWORK AND APHCP_PROVIDER AND EXCEEDS_85_PERCENT",
+      "detection_logic": "IF network_status = 'NON_NETWORK' AND provider_type IN ('PA', 'NP', 'CNS') AND billed_amount > (cms_rate * 0.85) THEN DENY_OR_REDUCE",
+      "denial_reason_code": "APHCP-FEE-SCHEDULE",
+      "simulated_example": "Non-network NP billing above 85% rate",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-011",
+      "rule_name": "Network Provider Non-Physician Fee Schedule Violation",
+      "rule_description": "Network Advanced Practice Health Care Providers with contracted non-physician fee schedules who bill outside their contracted rates have claims denied or adjusted.",
+      "rule_type": "Reimbursement",
+      "condition": "NETWORK AND APHCP_PROVIDER AND NON_PHYSICIAN_FEE_SCHEDULE AND EXCEEDS_CONTRACT",
+      "detection_logic": "IF network_status = 'NETWORK' AND provider_type IN ('PA', 'NP', 'CNS') AND has_non_physician_fee_schedule = TRUE AND billed_amount > contracted_rate THEN DENY_OR_ADJUST",
+      "denial_reason_code": "APHCP-NET-FEE",
+      "simulated_example": "Network PA billing above contracted rate",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "APHCP-012",
+      "rule_name": "Auxiliary Personnel Direct Billing",
+      "rule_description": "Claims submitted directly by auxiliary personnel (nurses, medical assistants) regardless of employment status are denied.",
+      "rule_type": "Authorization",
+      "condition": "AUXILIARY_PERSONNEL AND DIRECT_BILLING",
+      "detection_logic": "IF provider_type IN ('RN', 'LPN', 'Medical Assistant', 'Auxiliary Personnel') AND billing_method = 'DIRECT' THEN DENY",
+      "denial_reason_code": "APHCP-AUX-DIRECT",
+      "simulated_example": "Medical assistant billing directly for services",
+      "active": true,
+      "applicable_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "APHCP-FT001",
+      "tactic_name": "False Provider Type Declaration",
+      "tactic_description": "Provider falsely declares themselves as an Advanced Practice Health Care Provider when they are actually auxiliary personnel to bypass direct billing restrictions.",
+      "tactic_type": "Fraud",
+      "condition": "FALSE_PROVIDER_TYPE",
+      "detection_logic": "IF declared_provider_type != actual_provider_type AND declared_provider_type IN ('PA', 'NP', 'CNS') THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Medical assistant registering as NP to bill directly",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT002",
+      "tactic_name": "Scope of Practice Expansion Fraud",
+      "tactic_description": "Advanced Practice Provider bills for services outside their scope of practice by falsifying credentials or specialty certifications.",
+      "tactic_type": "Fraud",
+      "condition": "OUT_OF_SCOPE_BILLING",
+      "detection_logic": "IF provider_type IN ('PA', 'NP', 'CNS') AND service_code NOT IN verified_scope_codes THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "NP billing for cardiac surgery with false certification",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT003",
+      "tactic_name": "Phantom Supervising Provider",
+      "tactic_description": "Provider creates fake supervising physician or uses inactive/deceased physician NPI for incident-to billing.",
+      "tactic_type": "Fraud",
+      "condition": "PHANTOM_SUPERVISOR",
+      "detection_logic": "IF billing_method = 'INCIDENT_TO' AND supervising_npi NOT IN active_provider_list THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Using deceased physician NPI for supervision",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT004",
+      "tactic_name": "Cross-State Licensing Fraud",
+      "tactic_description": "Provider bills for services in states where they are not licensed by using false addresses or claiming temporary licenses.",
+      "tactic_type": "Fraud",
+      "condition": "UNLICENSED_STATE_BILLING",
+      "detection_logic": "IF service_state NOT IN provider_licensed_states AND no_temp_license = TRUE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "NP providing services in unlicensed state with false address",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT005",
+      "tactic_name": "Fee Schedule Manipulation",
+      "tactic_description": "Non-network APHCP bills at full physician rates instead of required 85% rate by manipulating billing systems or using physician NPIs.",
+      "tactic_type": "Fraud",
+      "condition": "FEE_SCHEDULE_MANIPULATION",
+      "detection_logic": "IF network_status = 'NON_NETWORK' AND provider_type IN ('PA', 'NP', 'CNS') AND billed_rate > (standard_rate * 0.85) THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Non-network PA using physician NPI to avoid 85% rate",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT006",
+      "tactic_name": "Incident-To Avoidance Scheme",
+      "tactic_description": "Provider bills directly under APHCP NPI for services that should be billed incident-to, avoiding supervision requirements and documentation.",
+      "tactic_type": "Abuse",
+      "condition": "INCIDENT_TO_AVOIDANCE",
+      "detection_logic": "IF service_requires_supervision = TRUE AND billing_method = 'DIRECT' AND provider_type IN ('PA', 'NP', 'CNS') THEN FLAG_ABUSE",
+      "tactic_reason_code": null,
+      "simulated_example": "PA billing directly for services requiring supervision",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT007",
+      "tactic_name": "Auxiliary Personnel Impersonation",
+      "tactic_description": "Auxiliary personnel use APHCP credentials or NPI to bill for services they performed, impersonating the licensed provider.",
+      "tactic_type": "Fraud",
+      "condition": "PROVIDER_IMPERSONATION",
+      "detection_logic": "IF actual_provider_type = 'Auxiliary' AND billing_npi = aphcp_npi AND aphcp_not_present = TRUE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Medical assistant billing under NP NPI without NP involvement",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT008",
+      "tactic_name": "Retroactive Supervision Claims",
+      "tactic_description": "Provider retroactively claims physician supervision for services performed independently to justify incident-to billing.",
+      "tactic_type": "Fraud",
+      "condition": "RETROACTIVE_SUPERVISION",
+      "detection_logic": "IF supervision_documented_after_service = TRUE AND time_gap > 24_hours THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "APHCP creating backdated supervision documentation",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT009",
+      "tactic_name": "Network Status Misrepresentation",
+      "tactic_description": "Non-network APHCP falsely claims network status to receive higher reimbursement rates and avoid fee schedule limitations.",
+      "tactic_type": "Fraud",
+      "condition": "FALSE_NETWORK_STATUS",
+      "detection_logic": "IF claimed_network_status = 'NETWORK' AND actual_network_status = 'NON_NETWORK' THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Non-network provider using expired contract credentials",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT010",
+      "tactic_name": "Credential Fabrication",
+      "tactic_description": "Provider fabricates or alters licensing, certification, or educational credentials to qualify as Advanced Practice Health Care Provider.",
+      "tactic_type": "Fraud",
+      "condition": "FABRICATED_CREDENTIALS",
+      "detection_logic": "IF credentials_verified = FALSE AND provider_type IN ('PA', 'NP', 'CNS') THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Individual creating false nursing credentials to obtain NP status",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT011",
+      "tactic_name": "Service Bundling Manipulation",
+      "tactic_description": "Provider unbundles services that should be reported together or bills multiple APHCPs for same patient encounter to maximize reimbursement.",
+      "tactic_type": "Abuse",
+      "condition": "BUNDLING_MANIPULATION",
+      "detection_logic": "IF same_encounter_multiple_providers = TRUE OR unbundled_services = TRUE THEN FLAG_ABUSE",
+      "tactic_reason_code": null,
+      "simulated_example": "Multiple APHCPs billing for same patient encounter",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": [
+        "25",
+        "59"
+      ]
+    },
+    {
+      "tactic_id": "APHCP-FT012",
+      "tactic_name": "Upcoding by Provider Type",
+      "tactic_description": "APHCP bills for higher level services than actually provided, claiming complexity that justifies physician-level care.",
+      "tactic_type": "Fraud",
+      "condition": "UPCODING_BY_PROVIDER",
+      "detection_logic": "IF documented_complexity < billed_complexity AND provider_type IN ('PA', 'NP', 'CNS') THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "NP billing 99215 for routine follow-up visit",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT013",
+      "tactic_name": "Split Billing Across Dates",
+      "tactic_description": "Provider splits single encounter across multiple dates to avoid detection of duplicate services or supervision requirements.",
+      "tactic_type": "Fraud",
+      "condition": "DATE_SPLITTING",
+      "detection_logic": "IF single_encounter_multiple_dates = TRUE AND same_services = TRUE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Single patient encounter billed across multiple dates",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT014",
+      "tactic_name": "False Emergency Claims",
+      "tactic_description": "APHCP claims emergency or urgent circumstances to justify services outside normal scope of practice or supervision requirements.",
+      "tactic_type": "Fraud",
+      "condition": "FALSE_EMERGENCY",
+      "detection_logic": "IF emergency_claimed = TRUE AND actual_emergency = FALSE AND out_of_scope = TRUE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "NP claiming emergency to justify cardiac procedure",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT015",
+      "tactic_name": "Supervision Documentation Fraud",
+      "tactic_description": "Provider creates false documentation of physician supervision to support incident-to billing when no supervision occurred.",
+      "tactic_type": "Fraud",
+      "condition": "FALSE_SUPERVISION_DOCS",
+      "detection_logic": "IF supervision_documented = TRUE AND physician_present = FALSE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "APHCP creating backdated supervision notes",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT016",
+      "tactic_name": "Patient Encounter Multiplication",
+      "tactic_description": "Provider bills multiple APHCPs for single patient encounter, claiming each provided distinct services.",
+      "tactic_type": "Fraud",
+      "condition": "ENCOUNTER_MULTIPLICATION",
+      "detection_logic": "IF same_encounter_date = TRUE AND multiple_aphcp_billing = TRUE AND services_overlap = TRUE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Multiple APHCPs billing for same patient visit",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": [
+        "25"
+      ]
+    },
+    {
+      "tactic_id": "APHCP-FT017",
+      "tactic_name": "Telehealth Supervision Fraud",
+      "tactic_description": "Provider claims remote physician supervision for telehealth services when no actual supervision or communication occurred.",
+      "tactic_type": "Fraud",
+      "condition": "FALSE_TELEHEALTH_SUPERVISION",
+      "detection_logic": "IF telehealth_service = TRUE AND supervision_claimed = TRUE AND physician_communication = FALSE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "APHCP claiming physician supervision for telehealth without physician involvement",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": [
+        "95",
+        "GT"
+      ]
+    },
+    {
+      "tactic_id": "APHCP-FT018",
+      "tactic_name": "Expired License Continuation",
+      "tactic_description": "APHCP continues billing after license expiration, using outdated credentials or delayed renewal documentation.",
+      "tactic_type": "Fraud",
+      "condition": "EXPIRED_LICENSE_BILLING",
+      "detection_logic": "IF license_expiration_date < service_date AND renewal_completed = FALSE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "NP continuing to bill after license expires",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "APHCP-FT019",
+      "tactic_name": "Facility vs Professional Billing Fraud",
+      "tactic_description": "APHCP bills professional services when employed by facility that should bill facility fees, or vice versa.",
+      "tactic_type": "Fraud",
+      "condition": "FACILITY_PROFESSIONAL_FRAUD",
+      "detection_logic": "IF employment_status = 'FACILITY_EMPLOYED' AND billing_type = 'PROFESSIONAL' AND facility_billing_required = TRUE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "Facility-employed APHCP billing professional component",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": [
+        "26",
+        "TC"
+      ]
+    },
+    {
+      "tactic_id": "APHCP-FT020",
+      "tactic_name": "Specialty Misrepresentation",
+      "tactic_description": "APHCP falsely claims specialty certification or training to justify billing for specialized services outside their actual competency.",
+      "tactic_type": "Fraud",
+      "condition": "FALSE_SPECIALTY_CLAIMS",
+      "detection_logic": "IF claimed_specialty != verified_specialty AND specialty_service_billed = TRUE THEN FLAG_FRAUD",
+      "tactic_reason_code": null,
+      "simulated_example": "NP claiming cardiology certification for specialized procedures",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": []
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "99213",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99214",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99215",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [],
+  "modifiers": [
+    {
+      "code": "25",
+      "description": "Significant, separately identifiable evaluation and management service",
+      "usage_notes": "Used to indicate separate E&M service"
+    },
+    {
+      "code": "59",
+      "description": "Distinct procedural service",
+      "usage_notes": "Used to identify procedures/services that are not normally reported together"
+    },
+    {
+      "code": "95",
+      "description": "Synchronous telemedicine service",
+      "usage_notes": "Used for real-time telehealth services"
+    },
+    {
+      "code": "GT",
+      "description": "Via synchronous telecommunications system",
+      "usage_notes": "Used for telehealth services"
+    },
+    {
+      "code": "26",
+      "description": "Professional component",
+      "usage_notes": "Used when billing only the professional component"
+    },
+    {
+      "code": "TC",
+      "description": "Technical component",
+      "usage_notes": "Used when billing only the technical component"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-011",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "APHCP-012",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT009",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT010",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT011",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT012",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT013",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT014",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT015",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT016",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT017",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT018",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT019",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5009A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "APHCP-FT020",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99213",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99214",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99215",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99213",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99214",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99215",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99213",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99214",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99215",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99213",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99214",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99215",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT011",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "25",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT011",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT017",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "95",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT017",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "GT",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT019",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "26",
+      "properties": {}
+    },
+    {
+      "from_id": "APHCP-FT019",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "TC",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T13:34:26.517962",
+    "total_nodes": 42,
+    "denial_rules_count": 12,
+    "tactics_count": 20,
+    "cpt_codes_count": 3,
+    "hcpcs_codes_count": 0,
+    "modifiers_count": 6,
+    "attachments_count": 0,
+    "relationships_count": 50
+  }
+}

@@ -1,0 +1,54 @@
+UnitedHealthcare Commercial and Individual Exchange
+Reimbursement Policy
+CMS 1500
+Policy Number 2025R6006A
+
+Acupuncture Policy, Professional
+
+Application
+
+This reimbursement policy applies to services reported using the 1500 Health Insurance Claim Form (CMS-1500) or its electronic equivalent or its successor form. This policy applies to all products, all network and non-network physicians and other qualified health care professionals.
+
+UnitedHealthcare Commercial - This Reimbursement Policy applies to all UnitedHealthcare Commercial benefit plans.
+UnitedHealthcare Individual Exchange - This Reimbursement Policy applies to all Individual Exchange benefit plans.
+
+Policy Overview
+
+Acupuncture is the selection and manipulation of specific acupuncture points through the insertion of needles or "needling," or other "non-needling" techniques focused on these points.
+
+This policy defines the maximum time unit of service (UOS) for Acupuncture services for face-to-face contact with the patient, addresses supplies that are included in the Acupuncture services and describes the submission of evaluation and management services in conjunction with Acupuncture services.
+
+Reimbursement Guidelines
+
+This policy enforces the code description for Acupuncture services which are to be reported based on 15 minute time increments of personal face-to-face contact with the patient and not the duration of the needle(s) placement. In addition, CPT code guidelines state only one initial CPT code, 97810 or 97813, should be reported per day.
+
+Maximum units of Acupuncture services allowed per date of service:
+CPT Code 97810: MFD Value 1
+CPT Code 97811: MFD Value 2
+CPT Code 97813: MFD Value 1
+CPT Code 97814: MFD Value 2
+CPT Code S8930: MFD Value 3
+
+The cost of needles (A4212 and A4215) is included in the Acupuncture service and will be denied if submitted in addition to the Acupuncture service. The CMS National Physician Fee Schedule (NPFS) indicates these supplies are part of the Practice Expense (PE) and should not be reported separately.
+
+Electrical stimulation services (97014 and 97032) should not be reported in addition to specific Acupuncture services that include electrical stimulation (97813, 97814, and S8930) as these are mutually exclusive procedures. Acupuncture codes 97813, 97814 and S8930 are considered inclusive to G0283.
+
+A modifier may be appropriate when an electrical stimulation service is performed distinctly and separate from the Acupuncture service and the documentation supports the service was not related to the Acupuncture.
+
+Per CPT guidelines an evaluation and management (E/M) service may only be reported in addition to Acupuncture services if the patient's condition requires a significant, separately identifiable E/M service above and beyond the usual pre-service and post-service work associated with the Acupuncture service.
+
+Questions and Answers
+
+Q1: When selecting the appropriate code based on the services performed, is it appropriate to use the duration of time the patient is in the exam room even if the provider is not present after the needle insertion to determine the units of service?
+A: No, Acupuncture code selection is based on the service provided in 15 minute increments. The time calculation is determined using face-to-face patient contact only. It would not be appropriate to count time spent away from the patient as part of the code selection and units submitted.
+
+Q2: Will UnitedHealthcare allow reimbursement for electrical stimulation when performed on a separate body part from where Acupuncture services are performed?
+A: Yes, UnitedHealthcare will allow separate reimbursement if modifiers are appropriately used based on the services performed and the modifier description criteria are met.
+
+Q3: May both CPT codes 97810 and 97813 be reported when an Acupuncture treatment was initially started without electrical stimulation and then a new needle was inserted so the treatment could be completed with electrical stimulation?
+A: No, only one initial code may be reported per day. In this scenario, CPT code 97810 may be used for the initial 15 minutes without electrical stimulation and CPT code 97814 with electrical stimulation may be reported for the additional face-to-face time.
+
+Q4: What services would be included in the initial Acupuncture service that would not be separately billable using an E/M code?
+A: The initial Acupuncture service codes include E/M components such as the assessment provided prior to and after the needle insertion, treatment discussion and recommendations, preparation, documentation and home instruction.
+
+Source: https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Acupuncture-Policy.pdf

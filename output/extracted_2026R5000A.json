@@ -1,0 +1,687 @@
+{
+  "policy": {
+    "policy_id": "2026R5000A",
+    "policy_name": "Assistant-at-Surgery Services Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Medical",
+    "version": "2026R5000A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare Individual Exchange policy for Assistant-at-Surgery services, covering reimbursement guidelines, eligible procedures, modifier requirements, and payment rates for physicians (16%) vs healthcare professionals (13.6%).",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/exchange-reimbursement/VB-Exchange-Assistant-at-Surgery-Services-Policy-Professional.pdf",
+    "created_at": "2026-01-30T15:10:35.244833"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "AAS-001",
+      "rule_name": "Assistant-at-Surgery Eligible List Requirement",
+      "rule_description": "Assistant-at-Surgery services are only reimbursable for procedures on the Assistant-at-Surgery Eligible List (CMS NPFS indicator '2'). Procedures not on this list will be denied.",
+      "rule_type": "Medical Necessity",
+      "condition": "CODE_NOT_ON_ELIGIBLE_LIST",
+      "detection_logic": "IF procedure_code NOT IN assistant_eligible_list THEN DENY",
+      "denial_reason_code": "AAS-NOT-ELIGIBLE",
+      "simulated_example": "Claim for procedure code 12345 with assistant modifier denied because code not on eligible list",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-002",
+      "rule_name": "Missing Assistant Surgeon Modifier",
+      "rule_description": "Assistant-at-Surgery claims must include appropriate modifier (80, 81, 82 for physicians; AS for healthcare professionals). Claims without these modifiers will be denied.",
+      "rule_type": "Coding",
+      "condition": "MISSING_ASSISTANT_MODIFIER",
+      "detection_logic": "IF modifier NOT IN ('80', '81', '82', 'AS') AND code IN assistant_eligible_list THEN DENY",
+      "denial_reason_code": "AAS-NO-MODIFIER",
+      "simulated_example": "Eligible procedure code submitted without required assistant modifier",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-003",
+      "rule_name": "Multiple Assistant Surgeons Same Procedure",
+      "rule_description": "Only one Assistant-at-Surgery is reimbursable for each procedure. Multiple assistants for the same procedure will result in denial of subsequent claims.",
+      "rule_type": "Authorization",
+      "condition": "SAME_PROCEDURE AND SAME_PATIENT AND SAME_DOS AND MULTIPLE_ASSISTANTS",
+      "detection_logic": "COUNT assistant_claims WHERE same_procedure AND same_patient AND same_dos > 1 THEN DENY subsequent",
+      "denial_reason_code": "AAS-MULTIPLE-ASSIST",
+      "simulated_example": "Second assistant claim for same procedure, patient, and date of service denied",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-004",
+      "rule_name": "Global Cesarean Section Codes",
+      "rule_description": "Global cesarean section CPT codes 59510, 59515, 59618, and 59622 submitted by Assistant-at-Surgery will not be reimbursed. Only non-global delivery codes are eligible.",
+      "rule_type": "Medical Necessity",
+      "condition": "GLOBAL_CESAREAN_CODE AND ASSISTANT_MODIFIER",
+      "detection_logic": "IF code IN ('59510', '59515', '59618', '59622') AND modifier IN ('80', '81', '82', 'AS') THEN DENY",
+      "denial_reason_code": "AAS-GLOBAL-CESARIAN",
+      "simulated_example": "Assistant claim for global cesarean code 59510 denied",
+      "active": true,
+      "applicable_codes": [
+        "59510",
+        "59515",
+        "59618",
+        "59622"
+      ],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-005",
+      "rule_name": "Surgical Technician Services",
+      "rule_description": "Surgical technicians cannot report modifier AS and their services are not separately reimbursable as they are included in facility reimbursement.",
+      "rule_type": "Authorization",
+      "condition": "SURGICAL_TECHNICIAN_PROVIDER AND MODIFIER_AS",
+      "detection_logic": "IF provider_type = 'SURGICAL_TECHNICIAN' AND modifier = 'AS' THEN DENY",
+      "denial_reason_code": "AAS-SURG-TECH",
+      "simulated_example": "Surgical technician billing with modifier AS denied",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-006",
+      "rule_name": "Same Provider Primary and Assistant",
+      "rule_description": "The same individual physician or healthcare professional cannot bill as both primary surgeon and assistant surgeon for the same procedure using the same Tax ID.",
+      "rule_type": "Authorization",
+      "condition": "SAME_PROVIDER_NPI AND SAME_TAX_ID AND SAME_PROCEDURE AND SAME_DOS",
+      "detection_logic": "IF same_npi AND same_tax_id AND same_procedure AND same_dos AND (primary_claim AND assistant_claim) THEN DENY assistant",
+      "denial_reason_code": "AAS-SAME-PROVIDER",
+      "simulated_example": "Same provider billing both primary and assistant for same procedure denied",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-007",
+      "rule_name": "Incorrect Modifier for Provider Type",
+      "rule_description": "Physicians (MD/DO) must use modifiers 80, 81, or 82. Healthcare professionals (PA, RN, NP) must use modifier AS. Incorrect modifier for provider type will be denied.",
+      "rule_type": "Coding",
+      "condition": "PROVIDER_TYPE_MODIFIER_MISMATCH",
+      "detection_logic": "IF (provider_type = 'MD/DO' AND modifier = 'AS') OR (provider_type = 'PA/RN/NP' AND modifier IN ('80','81','82')) THEN DENY",
+      "denial_reason_code": "AAS-WRONG-MODIFIER",
+      "simulated_example": "Healthcare professional using physician modifier 80 denied",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-008",
+      "rule_name": "Nevada State Exclusion",
+      "rule_description": "This reimbursement policy does not apply to Individual Exchange benefit plans in Nevada. Claims from Nevada will be processed under different guidelines.",
+      "rule_type": "Authorization",
+      "condition": "NEVADA_STATE",
+      "detection_logic": "IF service_state = 'NV' THEN process_under_different_policy",
+      "denial_reason_code": "AAS-NEVADA-EXCL",
+      "simulated_example": "Nevada claim processed under different policy guidelines",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-009",
+      "rule_name": "Non-CMS 1500 Form Submission",
+      "rule_description": "Assistant-at-Surgery services must be reported using CMS-1500 form or electronic equivalent. Other claim forms will be denied.",
+      "rule_type": "Coding",
+      "condition": "NON_CMS1500_FORM",
+      "detection_logic": "IF claim_form_type != 'CMS1500' AND claim_form_type != 'ELECTRONIC_EQUIVALENT' THEN DENY",
+      "denial_reason_code": "AAS-WRONG-FORM",
+      "simulated_example": "Assistant claim submitted on UB-04 form denied",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-010",
+      "rule_name": "Multiple Procedure Reduction Application",
+      "rule_description": "When Assistant Surgeon submits multiple procedure codes, multiple procedure reductions will apply to subsequent procedures, reducing reimbursement.",
+      "rule_type": "Reimbursement",
+      "condition": "MULTIPLE_PROCEDURES AND SAME_DOS AND ASSISTANT_MODIFIER",
+      "detection_logic": "IF COUNT(procedures) > 1 AND same_dos AND assistant_modifier THEN APPLY_REDUCTION_TO_SUBSEQUENT",
+      "denial_reason_code": "AAS-MULTI-PROC-RED",
+      "simulated_example": "Second procedure on same date receives reduced payment",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-011",
+      "rule_name": "Teaching Hospital Exception Denial",
+      "rule_description": "No exceptions are made for teaching hospitals or hospital bylaws requiring assistant attendance. Claims will be denied if not meeting standard eligibility criteria.",
+      "rule_type": "Authorization",
+      "condition": "TEACHING_HOSPITAL_EXCEPTION_REQUEST",
+      "detection_logic": "IF teaching_hospital_exception_requested AND code NOT IN eligible_list THEN DENY",
+      "denial_reason_code": "AAS-NO-TEACHING-EXCEP",
+      "simulated_example": "Teaching hospital bylaw exception request for ineligible code denied",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "rule_id": "AAS-012",
+      "rule_name": "Identical Procedure Code Requirement",
+      "rule_description": "Assistant-at-Surgery must submit identical procedure code(s) as the primary surgeon. Different codes will be denied.",
+      "rule_type": "Coding",
+      "condition": "NON_IDENTICAL_PROCEDURE_CODE AND SAME_PATIENT AND SAME_DOS",
+      "detection_logic": "IF assistant_code != primary_surgeon_code AND same_patient AND same_dos THEN DENY",
+      "denial_reason_code": "AAS-NON-IDENTICAL-CODE",
+      "simulated_example": "Assistant billing different code than primary surgeon denied",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "AAS-FT001",
+      "tactic_name": "Billing Ineligible Procedures as Eligible",
+      "tactic_description": "Provider bills assistant services for procedures not on the eligible list by using codes from the eligible list instead of the actual procedure performed.",
+      "tactic_type": "Fraud",
+      "condition": "Provider performs ineligible procedure but bills using similar eligible procedure code",
+      "detection_logic": "Provider performs ineligible procedure but bills using similar eligible procedure code to obtain reimbursement for assistant services",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider performs simple procedure but bills complex eligible code with assistant modifier",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT002",
+      "tactic_name": "Multiple Assistant Billing Across Providers",
+      "tactic_description": "Provider circumvents single assistant rule by billing multiple assistants using different NPIs or TINs for the same procedure.",
+      "tactic_type": "Fraud",
+      "condition": "Use different provider identifiers to make multiple assistant claims appear as separate services",
+      "detection_logic": "Use different provider identifiers to make multiple assistant claims appear as separate, legitimate services",
+      "tactic_reason_code": null,
+      "simulated_example": "Same procedure billed with two different assistant NPIs on same date",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT003",
+      "tactic_name": "Global Cesarean Code Substitution",
+      "tactic_description": "Provider bills global cesarean codes (59510, 59515, 59618, 59622) without assistant modifier, then separately bills delivery-only code with assistant modifier.",
+      "tactic_type": "Fraud",
+      "condition": "Double-bill cesarean services by using both global and delivery-only codes",
+      "detection_logic": "Double-bill cesarean services by using both global and delivery-only codes to maximize reimbursement",
+      "tactic_reason_code": null,
+      "simulated_example": "Primary surgeon bills 59510, assistant bills 59409 for same delivery",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "59510",
+        "59515",
+        "59618",
+        "59622"
+      ],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT004",
+      "tactic_name": "Surgical Technician Credential Misrepresentation",
+      "tactic_description": "Surgical technicians bill using modifier AS by misrepresenting credentials as PA, RN, or NP to obtain separate reimbursement.",
+      "tactic_type": "Fraud",
+      "condition": "Falsify provider credentials or use borrowed credentials",
+      "detection_logic": "Falsify provider credentials or use borrowed credentials to bill for services that should be included in facility payment",
+      "tactic_reason_code": null,
+      "simulated_example": "Surgical technician bills with PA credentials using modifier AS",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT005",
+      "tactic_name": "Same Provider Primary/Assistant Split Billing",
+      "tactic_description": "Same provider bills primary procedure under one NPI and assistant services under different NPI within same practice to circumvent same-provider restriction.",
+      "tactic_type": "Fraud",
+      "condition": "Use multiple NPIs within same practice or manipulate Tax ID reporting",
+      "detection_logic": "Use multiple NPIs within same practice or manipulate Tax ID reporting to make same provider appear as different providers",
+      "tactic_reason_code": null,
+      "simulated_example": "Same physician bills primary under NPI1 and assistant under NPI2",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT006",
+      "tactic_name": "Modifier Manipulation for Higher Reimbursement",
+      "tactic_description": "Healthcare professionals use physician modifiers (80, 81, 82) instead of AS to obtain higher reimbursement rate (16% vs 13.6%).",
+      "tactic_type": "Fraud",
+      "condition": "Misrepresent provider type or use incorrect modifiers",
+      "detection_logic": "Misrepresent provider type or use incorrect modifiers to obtain physician-level reimbursement rates",
+      "tactic_reason_code": null,
+      "simulated_example": "Nurse practitioner uses modifier 80 instead of AS for higher payment",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT007",
+      "tactic_name": "Date Manipulation for Multiple Assistants",
+      "tactic_description": "Provider splits same surgical procedure across multiple dates to bill multiple assistant services that actually occurred on same day.",
+      "tactic_type": "Fraud",
+      "condition": "Manipulate dates of service to make single procedure appear as multiple procedures",
+      "detection_logic": "Manipulate dates of service to make single procedure appear as multiple procedures requiring multiple assistants",
+      "tactic_reason_code": null,
+      "simulated_example": "Single procedure split across two dates with different assistant claims",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT008",
+      "tactic_name": "Teaching Hospital Exception Fraud",
+      "tactic_description": "Provider falsely claims teaching hospital bylaws require assistant for ineligible procedures to justify billing assistant services.",
+      "tactic_type": "Fraud",
+      "condition": "Create false documentation of hospital bylaws or teaching requirements",
+      "detection_logic": "Create false documentation of hospital bylaws or teaching requirements to justify billing ineligible assistant services",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider claims hospital bylaw requires assistant for routine procedure",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT009",
+      "tactic_name": "Phantom Assistant Services",
+      "tactic_description": "Provider bills for assistant services when no assistant was actually present during the procedure.",
+      "tactic_type": "Fraud",
+      "condition": "Create false documentation of assistant presence and services",
+      "detection_logic": "Create false documentation of assistant presence and services to obtain additional reimbursement",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider bills assistant modifier when surgery performed alone",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    },
+    {
+      "tactic_id": "AAS-FT010",
+      "tactic_name": "Procedure Code Upcoding",
+      "tactic_description": "Provider bills higher complexity procedure codes that are on eligible list instead of actual simpler procedures performed.",
+      "tactic_type": "Fraud",
+      "condition": "Upcode to more complex procedures that justify assistant services",
+      "detection_logic": "Upcode to more complex procedures that justify assistant services and higher reimbursement rates",
+      "tactic_reason_code": null,
+      "simulated_example": "Simple procedure upcoded to complex procedure requiring assistant",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "80",
+        "81",
+        "82",
+        "AS"
+      ]
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "59510",
+      "description": "Global cesarean section code",
+      "relative_value_units": null
+    },
+    {
+      "code": "59515",
+      "description": "Global cesarean section code",
+      "relative_value_units": null
+    },
+    {
+      "code": "59618",
+      "description": "Global cesarean section code",
+      "relative_value_units": null
+    },
+    {
+      "code": "59622",
+      "description": "Global cesarean section code",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [],
+  "modifiers": [
+    {
+      "code": "80",
+      "description": "Assistant surgeon modifier for physicians",
+      "usage_notes": "Used by physicians (MD/DO) for assistant services"
+    },
+    {
+      "code": "81",
+      "description": "Assistant surgeon modifier for physicians",
+      "usage_notes": "Used by physicians (MD/DO) for assistant services"
+    },
+    {
+      "code": "82",
+      "description": "Assistant surgeon modifier for physicians",
+      "usage_notes": "Used by physicians (MD/DO) for assistant services"
+    },
+    {
+      "code": "AS",
+      "description": "Assistant surgeon modifier for healthcare professionals",
+      "usage_notes": "Used by healthcare professionals (PA, RN, NP) for assistant services"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-011",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AAS-012",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R5000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AAS-FT010",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59510",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59515",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59618",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59622",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59510",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59515",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59618",
+      "properties": {}
+    },
+    {
+      "from_id": "AAS-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "59622",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T15:10:35.244833",
+    "total_nodes": 31,
+    "denial_rules_count": 12,
+    "tactics_count": 10,
+    "cpt_codes_count": 4,
+    "hcpcs_codes_count": 0,
+    "modifiers_count": 4,
+    "attachments_count": 0,
+    "relationships_count": 30
+  }
+}

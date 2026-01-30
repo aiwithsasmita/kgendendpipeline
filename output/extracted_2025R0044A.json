@@ -1,0 +1,1273 @@
+{
+  "policy": {
+    "policy_id": "2025R0044A",
+    "policy_name": "After Hours and Weekend Care Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Medical",
+    "version": "2025R0044A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare policy for after hours and weekend care codes (99050-99060). Only codes 99050 and 99051 are reimbursed for participating primary care providers in specific places of service. Codes 99053, 99056, 99058, and 99060 are never reimbursed as they are bundled into other services.",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-After-Hours-Weekend-Care-Policy.pdf",
+    "created_at": "2026-01-30T13:38:07.056418"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "AHW-001",
+      "rule_name": "Non-Reimbursable After Hours Codes",
+      "rule_description": "CPT codes 99053, 99056, 99058, and 99060 are never separately reimbursed as they are bundled into payment for other services provided on the same day",
+      "rule_type": "Coding",
+      "condition": "ALWAYS_DENIED",
+      "detection_logic": "IF code IN (99053, 99056, 99058, 99060) THEN DENY",
+      "denial_reason_code": "AHW-BUNDLE",
+      "simulated_example": "Claim with code 99053 on 2025-01-15 - DENIED: AHW-BUNDLE",
+      "active": true,
+      "applicable_codes": [
+        "99053",
+        "99056",
+        "99058",
+        "99060"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-002",
+      "rule_name": "Non-Primary Care Provider Restriction",
+      "rule_description": "CPT codes 99050 and 99051 are only reimbursed to participating primary care providers with specific specialties",
+      "rule_type": "Authorization",
+      "condition": "NON_PRIMARY_CARE_PROVIDER",
+      "detection_logic": "IF code IN (99050, 99051) AND provider_specialty NOT IN (Adolescent Medicine, Pediatric-Adolescent, Pediatrics, Family Nurse Practitioner, Nurse Practitioner, Pediatric Nurse Practitioner, Advanced Registered Nurse Practitioner, Family Practice, General Practice, Geriatric Medicine, Gynecology, Obstetrics & Gynecology, Obstetrics, Internal Medicine, Certified Nurse Midwife, Physician Assistant) THEN DENY",
+      "denial_reason_code": "AHW-PROV-TYPE",
+      "simulated_example": "Non-primary care provider billing 99050 - DENIED: AHW-PROV-TYPE",
+      "active": true,
+      "applicable_codes": [
+        "99050",
+        "99051"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-003",
+      "rule_name": "Non-Participating Provider Restriction",
+      "rule_description": "CPT codes 99050 and 99051 are only reimbursed to participating (in-network) primary care providers",
+      "rule_type": "Authorization",
+      "condition": "NON_PARTICIPATING_PROVIDER",
+      "detection_logic": "IF code IN (99050, 99051) AND provider_status != 'PARTICIPATING' THEN DENY",
+      "denial_reason_code": "AHW-NON-PAR",
+      "simulated_example": "Non-participating provider billing 99050 - DENIED: AHW-NON-PAR",
+      "active": true,
+      "applicable_codes": [
+        "99050",
+        "99051"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-004",
+      "rule_name": "Invalid Place of Service Restriction",
+      "rule_description": "CPT codes 99050 and 99051 are only reimbursed when reported with approved CMS non-facility place of service designations",
+      "rule_type": "Coding",
+      "condition": "INVALID_PLACE_OF_SERVICE",
+      "detection_logic": "IF code IN (99050, 99051) AND place_of_service NOT IN (03, 05, 07, 11, 49, 50, 71, 72) THEN DENY",
+      "denial_reason_code": "AHW-POS-INVALID",
+      "simulated_example": "Code 99050 with invalid POS - DENIED: AHW-POS-INVALID",
+      "active": true,
+      "applicable_codes": [
+        "99050",
+        "99051"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-005",
+      "rule_name": "99050 Without Basic Service",
+      "rule_description": "CPT code 99050 must be billed in addition to basic services on the same date of service",
+      "rule_type": "Medical Necessity",
+      "condition": "SAME_DAY AND SAME_PATIENT AND NO_BASIC_SERVICE",
+      "detection_logic": "IF code = 99050 AND NOT EXISTS (basic_service_code on same DOS for same patient) THEN DENY",
+      "denial_reason_code": "AHW-NO-BASIC",
+      "simulated_example": "Code 99050 without basic service - DENIED: AHW-NO-BASIC",
+      "active": true,
+      "applicable_codes": [
+        "99050"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-006",
+      "rule_name": "99051 Without Acute Care Service",
+      "rule_description": "CPT code 99051 must be billed in addition to acute care services (not preventive medicine codes) on the same date of service",
+      "rule_type": "Medical Necessity",
+      "condition": "SAME_DAY AND SAME_PATIENT AND NO_ACUTE_SERVICE",
+      "detection_logic": "IF code = 99051 AND NOT EXISTS (acute_care_code on same DOS for same patient) THEN DENY",
+      "denial_reason_code": "AHW-NO-ACUTE",
+      "simulated_example": "Code 99051 without acute care service - DENIED: AHW-NO-ACUTE",
+      "active": true,
+      "applicable_codes": [
+        "99051"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-007",
+      "rule_name": "99051 With Preventive Medicine Code",
+      "rule_description": "CPT code 99051 cannot be billed with preventive medicine codes as it requires acute care services",
+      "rule_type": "Medical Necessity",
+      "condition": "SAME_DAY AND SAME_PATIENT AND WITH_PREVENTIVE_CODE",
+      "detection_logic": "IF code = 99051 AND EXISTS (preventive_medicine_code on same DOS for same patient) THEN DENY",
+      "denial_reason_code": "AHW-PREV-MED",
+      "simulated_example": "Code 99051 with preventive medicine code - DENIED: AHW-PREV-MED",
+      "active": true,
+      "applicable_codes": [
+        "99051"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-008",
+      "rule_name": "Facility Place of Service Restriction",
+      "rule_description": "CPT codes 99050 and 99051 are only reimbursed in CMS non-facility place of service designations, not facility settings",
+      "rule_type": "Coding",
+      "condition": "FACILITY_PLACE_OF_SERVICE",
+      "detection_logic": "IF code IN (99050, 99051) AND place_of_service IN (facility_pos_codes) THEN DENY",
+      "denial_reason_code": "AHW-FACILITY-POS",
+      "simulated_example": "Code 99050 in facility setting - DENIED: AHW-FACILITY-POS",
+      "active": true,
+      "applicable_codes": [
+        "99050",
+        "99051"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-009",
+      "rule_name": "Multiple After Hours Codes Same Day",
+      "rule_description": "Only one after hours code (99050 or 99051) should be billed per patient per day",
+      "rule_type": "Coding",
+      "condition": "SAME_DAY AND SAME_PATIENT AND MULTIPLE_AH_CODES",
+      "detection_logic": "IF COUNT(codes IN (99050, 99051) for same patient same DOS) > 1 THEN DENY subsequent",
+      "denial_reason_code": "AHW-MULT-SAME-DAY",
+      "simulated_example": "Multiple after hours codes same day - DENIED: AHW-MULT-SAME-DAY",
+      "active": true,
+      "applicable_codes": [
+        "99050",
+        "99051"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AHW-010",
+      "rule_name": "Non-CMS Compliant POS Code",
+      "rule_description": "After hours codes must use valid CMS place of service codes, not proprietary or invalid POS codes",
+      "rule_type": "Coding",
+      "condition": "INVALID_POS_FORMAT",
+      "detection_logic": "IF code IN (99050, 99051) AND place_of_service NOT IN (valid_cms_pos_codes) THEN DENY",
+      "denial_reason_code": "AHW-NON-CMS-POS",
+      "simulated_example": "Code 99050 with invalid POS format - DENIED: AHW-NON-CMS-POS",
+      "active": true,
+      "applicable_codes": [
+        "99050",
+        "99051"
+      ],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "AHW-FT001",
+      "tactic_name": "Specialty Code Manipulation",
+      "tactic_description": "Non-primary care providers falsely register or bill under primary care specialty codes to qualify for 99050/99051 reimbursement",
+      "tactic_type": "Fraud",
+      "condition": "Specialists change their registered specialty or use different NPIs with primary care specialties to bypass provider type restrictions",
+      "detection_logic": "Specialists change their registered specialty or use different NPIs with primary care specialties to bypass provider type restrictions",
+      "tactic_reason_code": null,
+      "simulated_example": "Specialist billing 99050 claiming primary care specialty to bypass restriction",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT002",
+      "tactic_name": "Place of Service Code Swapping",
+      "tactic_description": "Providers bill with approved POS codes when services were actually performed in non-qualifying locations",
+      "tactic_type": "Fraud",
+      "condition": "Provider performs service in hospital (POS 21) but bills with office POS (11) to qualify for after hours payment",
+      "detection_logic": "Provider performs service in hospital (POS 21) but bills with office POS (11) to qualify for after hours payment",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider billing office POS for hospital service to qualify for after hours payment",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT003",
+      "tactic_name": "Phantom Basic Service Billing",
+      "tactic_description": "Provider bills 99050 with fabricated or minimal basic service codes to meet the 'in addition to' requirement",
+      "tactic_type": "Fraud",
+      "condition": "Provider adds minimal E&M codes or fabricates basic services to justify billing 99050",
+      "detection_logic": "Provider adds minimal E&M codes or fabricates basic services to justify billing 99050",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider billing 99050 with fabricated basic service to meet requirement",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT004",
+      "tactic_name": "Acute Care Service Fabrication",
+      "tactic_description": "Provider bills 99051 with fabricated acute care services or inappropriately converts preventive visits to acute care",
+      "tactic_type": "Fraud",
+      "condition": "Provider documents false acute symptoms or converts routine preventive visits to acute care visits to justify 99051",
+      "detection_logic": "Provider documents false acute symptoms or converts routine preventive visits to acute care visits to justify 99051",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider converting preventive visit to acute care to justify 99051 billing",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT005",
+      "tactic_name": "Non-Participating Provider Shell Game",
+      "tactic_description": "Non-participating providers use participating provider NPIs or create shell participating entities to bill after hours codes",
+      "tactic_type": "Fraud",
+      "condition": "Non-par providers obtain participating NPIs through shell companies or use other providers' NPIs to bypass participation requirement",
+      "detection_logic": "Non-par providers obtain participating NPIs through shell companies or use other providers' NPIs to bypass participation requirement",
+      "tactic_reason_code": null,
+      "simulated_example": "Non-participating provider using participating NPI to bill after hours codes",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT006",
+      "tactic_name": "Bundled Code Unbundling with Modifiers",
+      "tactic_description": "Providers attempt to bill denied codes 99053, 99056, 99058, 99060 with unbundling modifiers claiming separate services",
+      "tactic_type": "Fraud",
+      "condition": "Provider adds modifier 59 or X-modifiers to bundled codes claiming they represent distinct services",
+      "detection_logic": "Provider adds modifier 59 or X-modifiers to bundled codes claiming they represent distinct services",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider billing 99053 with modifier 59 claiming distinct service",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99053",
+        "99056",
+        "99058",
+        "99060"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS",
+        "XU"
+      ]
+    },
+    {
+      "tactic_id": "AHW-FT007",
+      "tactic_name": "Date Splitting for Multiple After Hours",
+      "tactic_description": "Provider splits single encounter across multiple dates to bill multiple after hours codes",
+      "tactic_type": "Fraud",
+      "condition": "Provider documents single after hours encounter as occurring on consecutive days to bill both 99050 and 99051",
+      "detection_logic": "Provider documents single after hours encounter as occurring on consecutive days to bill both 99050 and 99051",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider splitting single encounter across two dates to bill both 99050 and 99051",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT008",
+      "tactic_name": "Regular Hours Misrepresentation",
+      "tactic_description": "Provider bills after hours codes for services provided during regular business hours by falsifying time documentation",
+      "tactic_type": "Fraud",
+      "condition": "Provider documents services as occurring outside regular hours when they actually occurred during normal business hours",
+      "detection_logic": "Provider documents services as occurring outside regular hours when they actually occurred during normal business hours",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider billing after hours codes for regular business hours service",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT009",
+      "tactic_name": "Multiple Provider Same Encounter",
+      "tactic_description": "Multiple providers from same practice bill after hours codes for same patient encounter",
+      "tactic_type": "Fraud",
+      "condition": "Different NPIs within same TIN bill after hours codes for same patient visit claiming different aspects of care",
+      "detection_logic": "Different NPIs within same TIN bill after hours codes for same patient visit claiming different aspects of care",
+      "tactic_reason_code": null,
+      "simulated_example": "Multiple providers billing after hours codes for same patient encounter",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT010",
+      "tactic_name": "Telemedicine POS Manipulation",
+      "tactic_description": "Provider bills telemedicine services with office POS codes to qualify for after hours reimbursement",
+      "tactic_type": "Fraud",
+      "condition": "Provider performs telemedicine but bills with office POS 11 instead of appropriate telemedicine POS to qualify for after hours codes",
+      "detection_logic": "Provider performs telemedicine but bills with office POS 11 instead of appropriate telemedicine POS to qualify for after hours codes",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider billing telemedicine with office POS to qualify for after hours codes",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": [
+        "95",
+        "GT"
+      ]
+    },
+    {
+      "tactic_id": "AHW-FT011",
+      "tactic_name": "Credential Misrepresentation",
+      "tactic_description": "Non-qualified providers bill under qualified provider credentials to meet specialty requirements",
+      "tactic_type": "Fraud",
+      "condition": "Medical assistants, residents, or other non-qualified staff bill under attending physician or qualified provider NPIs",
+      "detection_logic": "Medical assistants, residents, or other non-qualified staff bill under attending physician or qualified provider NPIs",
+      "tactic_reason_code": null,
+      "simulated_example": "Medical assistant billing under physician NPI for after hours codes",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT012",
+      "tactic_name": "Service Level Upcoding",
+      "tactic_description": "Provider bills higher level E&M codes with after hours codes to maximize reimbursement without meeting documentation requirements",
+      "tactic_type": "Fraud",
+      "condition": "Provider bills 99215 + 99050 for simple visits that should be 99212 + 99050 to maximize payment",
+      "detection_logic": "Provider bills 99215 + 99050 for simple visits that should be 99212 + 99050 to maximize payment",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider billing high-level E&M with after hours code for simple visit",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT013",
+      "tactic_name": "Holiday/Weekend Fabrication",
+      "tactic_description": "Provider falsely documents services as occurring on holidays or weekends to justify after hours billing",
+      "tactic_type": "Fraud",
+      "condition": "Provider changes date of service to weekend or holiday dates when service actually occurred on regular weekday",
+      "detection_logic": "Provider changes date of service to weekend or holiday dates when service actually occurred on regular weekday",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider changing DOS to weekend to justify after hours billing",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT014",
+      "tactic_name": "Urgent Care Center Misrepresentation",
+      "tactic_description": "Urgent care centers bill with office POS codes and primary care specialties to qualify for after hours reimbursement",
+      "tactic_type": "Fraud",
+      "condition": "Urgent care facilities register as family practice offices and use office POS codes to bypass facility restrictions",
+      "detection_logic": "Urgent care facilities register as family practice offices and use office POS codes to bypass facility restrictions",
+      "tactic_reason_code": null,
+      "simulated_example": "Urgent care center billing as office to qualify for after hours codes",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT015",
+      "tactic_name": "Preventive to Acute Conversion",
+      "tactic_description": "Provider converts scheduled preventive visits to acute care visits during after hours to bill 99051",
+      "tactic_type": "Fraud",
+      "condition": "Provider schedules routine physical but documents acute symptoms during after hours visit to justify 99051 billing",
+      "detection_logic": "Provider schedules routine physical but documents acute symptoms during after hours visit to justify 99051 billing",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider converting preventive visit to acute care for after hours billing",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT016",
+      "tactic_name": "Cross-State Licensing Fraud",
+      "tactic_description": "Providers use out-of-state licenses or NPIs to bill in states where they're not properly credentialed as participating providers",
+      "tactic_type": "Fraud",
+      "condition": "Provider uses NPI from different state where they have participating status to bill in non-participating state",
+      "detection_logic": "Provider uses NPI from different state where they have participating status to bill in non-participating state",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider using out-of-state participating NPI in non-participating state",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT017",
+      "tactic_name": "Modifier Stacking for Bundled Codes",
+      "tactic_description": "Providers stack multiple modifiers on bundled codes 99053, 99056, 99058, 99060 attempting to force payment",
+      "tactic_type": "Fraud",
+      "condition": "Provider adds multiple modifiers like 59-XE or 25-57 to bundled codes hoping system will process payment",
+      "detection_logic": "Provider adds multiple modifiers like 59-XE or 25-57 to bundled codes hoping system will process payment",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider stacking modifiers on bundled code to force payment",
+      "risk_level": "LOW",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99053",
+        "99056",
+        "99058",
+        "99060"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "25",
+        "57"
+      ]
+    },
+    {
+      "tactic_id": "AHW-FT018",
+      "tactic_name": "Emergency Department Billing Fraud",
+      "tactic_description": "Emergency department physicians bill after hours codes claiming they're primary care providers in office settings",
+      "tactic_type": "Fraud",
+      "condition": "ED physicians register secondary specialties as family practice and bill ED visits with office POS codes plus after hours codes",
+      "detection_logic": "ED physicians register secondary specialties as family practice and bill ED visits with office POS codes plus after hours codes",
+      "tactic_reason_code": null,
+      "simulated_example": "ED physician billing as primary care provider with after hours codes",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT019",
+      "tactic_name": "Retroactive After Hours Documentation",
+      "tactic_description": "Provider retroactively changes documentation to show services were provided after hours when they were not",
+      "tactic_type": "Fraud",
+      "condition": "Provider goes back and modifies medical records to show different times or dates to justify after hours billing",
+      "detection_logic": "Provider goes back and modifies medical records to show different times or dates to justify after hours billing",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider retroactively changing documentation to justify after hours billing",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AHW-FT020",
+      "tactic_name": "Satellite Office POS Manipulation",
+      "tactic_description": "Providers create phantom satellite offices or use closed office locations to justify office POS codes for after hours billing",
+      "tactic_type": "Fraud",
+      "condition": "Provider registers multiple office locations or uses closed offices to bill with office POS when services performed elsewhere",
+      "detection_logic": "Provider registers multiple office locations or uses closed offices to bill with office POS when services performed elsewhere",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider using phantom office location to justify office POS for after hours billing",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99050",
+        "99051"
+      ],
+      "misused_modifiers": []
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "99050",
+      "description": "Services provided in the office at times other than regularly scheduled office hours, or days when the office is normally closed (eg, holidays, Saturday or Sunday), in addition to basic service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99051",
+      "description": "Service(s) provided in the office during regularly scheduled evening, weekend, or holiday office hours, in addition to basic service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99053",
+      "description": "Service(s) provided between 10:00 PM and 8:00 AM at 24-hour interval, in addition to basic service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99056",
+      "description": "Service(s) typically provided in the office, provided out of the office at request of patient, in addition to basic service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99058",
+      "description": "Service(s) provided on an emergency basis in the office, which disrupts other scheduled office services, in addition to basic service",
+      "relative_value_units": null
+    },
+    {
+      "code": "99060",
+      "description": "Service(s) provided on an emergency basis, out of the office, which disrupts other scheduled office services, in addition to basic service",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [],
+  "modifiers": [
+    {
+      "code": "59",
+      "description": "Distinct Procedural Service",
+      "usage_notes": "Misused to unbundle bundled codes"
+    },
+    {
+      "code": "XE",
+      "description": "Separate Encounter",
+      "usage_notes": "Misused to unbundle bundled codes"
+    },
+    {
+      "code": "XP",
+      "description": "Separate Practitioner",
+      "usage_notes": "Misused to unbundle bundled codes"
+    },
+    {
+      "code": "XS",
+      "description": "Separate Structure",
+      "usage_notes": "Misused to unbundle bundled codes"
+    },
+    {
+      "code": "XU",
+      "description": "Unusual Non-Overlapping Service",
+      "usage_notes": "Misused to unbundle bundled codes"
+    },
+    {
+      "code": "25",
+      "description": "Significant, Separately Identifiable Evaluation and Management Service",
+      "usage_notes": "Misused in modifier stacking"
+    },
+    {
+      "code": "57",
+      "description": "Decision for Surgery",
+      "usage_notes": "Misused in modifier stacking"
+    },
+    {
+      "code": "95",
+      "description": "Synchronous Telemedicine Service",
+      "usage_notes": "Misused in telemedicine POS manipulation"
+    },
+    {
+      "code": "GT",
+      "description": "Via Synchronous Telecommunications System",
+      "usage_notes": "Misused in telemedicine POS manipulation"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AHW-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT009",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT010",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT011",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT012",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT013",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT014",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT015",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT016",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT017",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT018",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT019",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R0044A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AHW-FT020",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99053",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99056",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99058",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99060",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99053",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99056",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99058",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99060",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XP",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XS",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT006",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XU",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT010",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "95",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT010",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "GT",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT012",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT012",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT013",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT013",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT014",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT014",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT015",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT016",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT016",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99053",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99056",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99058",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99060",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "25",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT017",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "57",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT018",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT018",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT019",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT019",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT020",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99050",
+      "properties": {}
+    },
+    {
+      "from_id": "AHW-FT020",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99051",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T13:38:07.057418",
+    "total_nodes": 46,
+    "denial_rules_count": 10,
+    "tactics_count": 20,
+    "cpt_codes_count": 6,
+    "hcpcs_codes_count": 0,
+    "modifiers_count": 9,
+    "attachments_count": 0,
+    "relationships_count": 101
+  }
+}

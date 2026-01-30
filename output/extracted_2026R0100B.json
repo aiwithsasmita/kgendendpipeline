@@ -1,0 +1,1555 @@
+{
+  "policy": {
+    "policy_id": "2026R0100B",
+    "policy_name": "B Bundle Codes Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Reimbursement",
+    "version": "2026R0100B",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare Commercial and Individual Exchange policy for B Bundle Codes - services that are never separately reimbursable as they are bundled into payment for other services, regardless of modifiers or billing circumstances.",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-B-Bundle-Codes-Policy.pdf",
+    "created_at": "2026-01-30T13:49:34.883315"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "BBL-001",
+      "rule_name": "B Bundle Code Never Reimbursable",
+      "rule_description": "B Bundle codes are not reimbursable services regardless of whether they are billed alone or in conjunction with other services. Payment is always bundled into other services.",
+      "rule_type": "Bundling",
+      "condition": "code IN (B_Bundle_List)",
+      "detection_logic": "IF code IN (B_Bundle_List) THEN DENY with BBL-BUNDLE regardless of modifiers, date, provider, or other services billed",
+      "denial_reason_code": "BBL-BUNDLE",
+      "simulated_example": "Claim with code 99002 on 2025-01-15 - DENIED: BBL-BUNDLE",
+      "active": true,
+      "applicable_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-002",
+      "rule_name": "B Bundle Code with Modifier Still Denied",
+      "rule_description": "B Bundle codes are not reimbursable with or without a modifier. Any modifier appended to a B Bundle code will not override the bundling status.",
+      "rule_type": "Bundling",
+      "condition": "code IN (B_Bundle_List) AND modifier IS NOT NULL",
+      "detection_logic": "IF code IN (B_Bundle_List) AND modifier IS NOT NULL THEN DENY with BBL-MOD-DENY",
+      "denial_reason_code": "BBL-MOD-DENY",
+      "simulated_example": "Claim with code 99002-59 on 2025-01-15 - DENIED: BBL-MOD-DENY",
+      "active": true,
+      "applicable_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "applicable_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS",
+        "XU",
+        "25",
+        "26",
+        "TC"
+      ]
+    },
+    {
+      "rule_id": "BBL-003",
+      "rule_name": "B Bundle Code Billed with Other Services",
+      "rule_description": "B Bundle codes are not separately reimbursable even when billed in conjunction with other covered services on the same claim or date of service.",
+      "rule_type": "Bundling",
+      "condition": "claim contains B_Bundle_Code AND other_non_bundle_codes",
+      "detection_logic": "IF claim contains B_Bundle_Code AND other_non_bundle_codes THEN DENY B_Bundle_Code with BBL-COMBO-DENY, PAY other eligible codes",
+      "denial_reason_code": "BBL-COMBO-DENY",
+      "simulated_example": "Claim with codes 99213 and 99002 on 2025-01-15 - 99213 PAID, 99002 DENIED: BBL-COMBO-DENY",
+      "active": true,
+      "applicable_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-004",
+      "rule_name": "CMS Status Code B Alignment",
+      "rule_description": "All codes assigned status code 'B' on the CMS National Physician Fee Schedule Relative Value File are not separately payable, consistent with CMS bundling policy.",
+      "rule_type": "Bundling",
+      "condition": "code.cms_status = 'B' AND service_covered = TRUE",
+      "detection_logic": "IF code.cms_status = 'B' AND service_covered = TRUE THEN DENY with BBL-CMS-ALIGN (payment subsumed by other services)",
+      "denial_reason_code": "BBL-CMS-ALIGN",
+      "simulated_example": "Claim with code 99288 on 2025-01-15 - DENIED: BBL-CMS-ALIGN",
+      "active": true,
+      "applicable_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-005",
+      "rule_name": "Commercial and Individual Exchange Application",
+      "rule_description": "B Bundle code denial applies to all UnitedHealthcare Commercial benefit plans and Individual Exchange plans (except Mississippi) regardless of network status.",
+      "rule_type": "Plan Scope",
+      "condition": "plan_type IN ('Commercial', 'Individual_Exchange') AND state != 'MS' AND code IN (B_Bundle_List)",
+      "detection_logic": "IF plan_type IN ('Commercial', 'Individual_Exchange') AND state != 'MS' AND code IN (B_Bundle_List) THEN DENY with BBL-PLAN-SCOPE",
+      "denial_reason_code": "BBL-PLAN-SCOPE",
+      "simulated_example": "Commercial plan claim with code 99070 on 2025-01-15 - DENIED: BBL-PLAN-SCOPE",
+      "active": true,
+      "applicable_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-006",
+      "rule_name": "Professional Services Form Requirement",
+      "rule_description": "B Bundle code policy applies only to services reported using CMS-1500 form or electronic equivalent. Services on other claim forms may have different bundling rules.",
+      "rule_type": "Form Requirement",
+      "condition": "claim_form = 'CMS-1500' OR claim_form = 'Electronic_837P' AND code IN (B_Bundle_List)",
+      "detection_logic": "IF claim_form = 'CMS-1500' OR claim_form = 'Electronic_837P' AND code IN (B_Bundle_List) THEN DENY with BBL-FORM-REQ",
+      "denial_reason_code": "BBL-FORM-REQ",
+      "simulated_example": "CMS-1500 claim with code 99080 on 2025-01-15 - DENIED: BBL-FORM-REQ",
+      "active": true,
+      "applicable_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-007",
+      "rule_name": "Incident-to Service Bundling",
+      "rule_description": "Services that are incident to other services (like telephone calls from hospital nurses) are bundled and not separately reimbursable as their payment is subsumed by the primary service.",
+      "rule_type": "Incident-to",
+      "condition": "code IN (incident_to_codes)",
+      "detection_logic": "IF code IN (incident_to_codes) THEN DENY with BBL-INCIDENT (payment included in primary service)",
+      "denial_reason_code": "BBL-INCIDENT",
+      "simulated_example": "Claim with code 99366 on 2025-01-15 - DENIED: BBL-INCIDENT",
+      "active": true,
+      "applicable_codes": [
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "99288"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-008",
+      "rule_name": "Supply and Material Bundling",
+      "rule_description": "Certain supplies and materials (A codes) are bundled into the primary procedure and not separately reimbursable.",
+      "rule_type": "Supply Bundling",
+      "condition": "code IN ('A4270', 'A4550')",
+      "detection_logic": "IF code IN ('A4270', 'A4550') THEN DENY with BBL-SUPPLY (included in procedure payment)",
+      "denial_reason_code": "BBL-SUPPLY",
+      "simulated_example": "Claim with code A4270 on 2025-01-15 - DENIED: BBL-SUPPLY",
+      "active": true,
+      "applicable_codes": [
+        "A4270",
+        "A4550"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-009",
+      "rule_name": "Diagnostic Service Bundling",
+      "rule_description": "Certain diagnostic services and components are bundled into comprehensive diagnostic procedures and not separately billable.",
+      "rule_type": "Diagnostic Bundling",
+      "condition": "code IN (diagnostic_bundle_codes)",
+      "detection_logic": "IF code IN (diagnostic_bundle_codes) THEN DENY with BBL-DIAG (included in comprehensive test)",
+      "denial_reason_code": "BBL-DIAG",
+      "simulated_example": "Claim with code 92531 on 2025-01-15 - DENIED: BBL-DIAG",
+      "active": true,
+      "applicable_codes": [
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "BBL-010",
+      "rule_name": "Administrative Service Bundling",
+      "rule_description": "Administrative services, special reports, and handling fees are bundled into the primary service and not separately reimbursable.",
+      "rule_type": "Administrative Bundling",
+      "condition": "code IN (admin_bundle_codes)",
+      "detection_logic": "IF code IN (admin_bundle_codes) THEN DENY with BBL-ADMIN (administrative cost included in primary service)",
+      "denial_reason_code": "BBL-ADMIN",
+      "simulated_example": "Claim with code 99070 on 2025-01-15 - DENIED: BBL-ADMIN",
+      "active": true,
+      "applicable_codes": [
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080"
+      ],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "BBL-FT001",
+      "tactic_name": "Modifier Bypass Attempt",
+      "tactic_description": "Provider attempts to bill B Bundle codes with various modifiers (59, XE, XP, XS, XU, 25, etc.) hoping the system will override the bundling edit and pay separately.",
+      "tactic_type": "Fraud",
+      "condition": "B_Bundle_Code AND modifier IN (unbundling_modifiers)",
+      "detection_logic": "Provider adds unbundling modifiers to B Bundle codes claiming they are distinct services, hoping automated systems will pay without manual review.",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim with code 99002-59 claiming distinct procedural service to bypass bundling edit",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS",
+        "XU",
+        "25",
+        "26",
+        "TC"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT002",
+      "tactic_name": "Date Splitting Scheme",
+      "tactic_description": "Provider splits B Bundle services across multiple dates of service to avoid same-day bundling edits, billing incident-to services on different days than the primary service.",
+      "tactic_type": "Fraud",
+      "condition": "incident_to_codes billed on different dates from primary service",
+      "detection_logic": "Provider bills team conferences, remote monitoring, or physician direction services on dates different from the primary service to make them appear as standalone services.",
+      "tactic_reason_code": null,
+      "simulated_example": "Office visit on day 1, team conference code 99366 billed on day 2 to avoid bundling",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "99288"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT003",
+      "tactic_name": "Provider Splitting Fraud",
+      "tactic_description": "Provider bills B Bundle codes under different NPIs or TINs within the same practice, hoping to avoid bundling edits that may only check same-provider combinations.",
+      "tactic_type": "Fraud",
+      "condition": "same_practice AND different_NPIs AND diagnostic_bundle_codes",
+      "detection_logic": "Provider uses multiple NPIs (physician, nurse, technician) to bill bundled diagnostic components separately, claiming different providers performed each test.",
+      "tactic_reason_code": null,
+      "simulated_example": "Comprehensive hearing test by physician, nystagmus test 92531 by technician under different NPI",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "92352",
+        "92353",
+        "92354",
+        "92355"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT004",
+      "tactic_name": "Upcoding to Non-Bundle Codes",
+      "tactic_description": "Provider bills higher-level, non-bundled codes instead of the appropriate B Bundle codes to generate payment for services that should be bundled.",
+      "tactic_type": "Fraud",
+      "condition": "higher_level_code substituted for B_Bundle_code",
+      "detection_logic": "Provider substitutes B Bundle supply codes with higher-level procedure codes or uses evaluation codes instead of administrative codes.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills 99213 office visit for supply discussion instead of 99070 special supplies",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99070",
+        "99071",
+        "99072",
+        "A4270",
+        "A4550"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT005",
+      "tactic_name": "Facility vs Professional Split",
+      "tactic_description": "Provider attempts to bill B Bundle codes under different facility types or claim forms (professional vs institutional) to circumvent the CMS-1500 specific bundling policy.",
+      "tactic_type": "Fraud",
+      "condition": "B_Bundle_codes on non-CMS-1500 forms",
+      "detection_logic": "Provider bills B Bundle codes on UB-04 institutional claims or splits professional/technical components hoping different claim forms have different bundling rules.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills 77417 radiation therapy guidance on UB-04 to avoid CMS-1500 B Bundle rule",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99002",
+        "99024",
+        "36000",
+        "77417",
+        "94150"
+      ],
+      "misused_modifiers": [
+        "26",
+        "TC"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT006",
+      "tactic_name": "Documentation Fabrication",
+      "tactic_description": "Provider creates false documentation to justify billing B Bundle codes as standalone services, claiming they were not incident-to or bundled with other services.",
+      "tactic_type": "Fraud",
+      "condition": "false_documentation AND incident_to_codes",
+      "detection_logic": "Provider fabricates medical records showing team conferences or remote monitoring as independent services unrelated to any primary care, when they were actually incident-to services.",
+      "tactic_reason_code": null,
+      "simulated_example": "Fabricates documentation showing 99366 team conference as independent service when it was incident-to office visit",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "99288"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT007",
+      "tactic_name": "State Exception Exploitation",
+      "tactic_description": "Provider falsely claims services were provided in Mississippi (excluded from Individual Exchange policy) or misrepresents plan type to avoid B Bundle code denials.",
+      "tactic_type": "Fraud",
+      "condition": "false_state_location OR misrepresented_plan_type",
+      "detection_logic": "Provider submits claims with incorrect service location (Mississippi) or wrong plan identification to circumvent policy scope restrictions.",
+      "tactic_reason_code": null,
+      "simulated_example": "Claims service in Mississippi to avoid policy application when actually provided elsewhere",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT008",
+      "tactic_name": "Phantom Service Creation",
+      "tactic_description": "Provider creates entirely fictitious services or procedures to justify billing B Bundle codes, claiming they performed additional work beyond the bundled service.",
+      "tactic_type": "Fraud",
+      "condition": "fictitious_services AND B_Bundle_codes",
+      "detection_logic": "Provider documents non-existent psychiatric services, physical therapy, or wound care to justify billing bundled codes as separate procedures.",
+      "tactic_reason_code": null,
+      "simulated_example": "Documents non-existent psychiatric evaluation to justify billing 90885 as separate service",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "90885",
+        "90887",
+        "90889",
+        "96902",
+        "97010",
+        "97602"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT009",
+      "tactic_name": "Surgical Bundling Bypass",
+      "tactic_description": "Provider bills bundled surgical components (vascular access, bone grafting) as separate procedures using modifiers or different dates to avoid surgical package bundling.",
+      "tactic_type": "Fraud",
+      "condition": "surgical_bundle_components AND unbundling_attempt",
+      "detection_logic": "Provider claims vascular access or bone grafting were unrelated to the primary surgery or performed during a different operative session to justify separate billing.",
+      "tactic_reason_code": null,
+      "simulated_example": "Claims 36000 vascular access was separate procedure when it was part of primary surgery",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "36000",
+        "20930",
+        "20936",
+        "22841",
+        "34839"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XS",
+        "78",
+        "79"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT010",
+      "tactic_name": "Pathology Component Unbundling",
+      "tactic_description": "Provider attempts to bill pathology consultation codes (38204, 38225, 38226, 38227) separately when they are bundled components of comprehensive pathology services.",
+      "tactic_type": "Fraud",
+      "condition": "pathology_consultation_codes AND comprehensive_pathology_service",
+      "detection_logic": "Provider splits pathology services into consultation and technical components or bills multiple consultation codes for the same specimen analysis.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills 38204 professional pathology consultation separately from comprehensive pathology service",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "38204",
+        "38225",
+        "38226",
+        "38227"
+      ],
+      "misused_modifiers": [
+        "26",
+        "TC",
+        "59"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT011",
+      "tactic_name": "Cardiology Monitoring Fraud",
+      "tactic_description": "Provider bills cardiac monitoring and electrophysiology bundled codes (93740, 93770) as separate services using various justifications and modifiers.",
+      "tactic_type": "Fraud",
+      "condition": "cardiac_monitoring_codes AND separate_billing_attempt",
+      "detection_logic": "Provider claims temperature monitoring or ventricular assist device interrogation were separate from the primary cardiac procedure or performed independently.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills 93740 temperature monitoring as separate from cardiac procedure when it was bundled component",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "93740",
+        "93770"
+      ],
+      "misused_modifiers": [
+        "26",
+        "TC",
+        "59",
+        "XE"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT012",
+      "tactic_name": "G-Code Manipulation",
+      "tactic_description": "Provider misuses temporary G-codes (G0269, G0501) or Q-codes (Q3031) that are bundled, attempting to bill them with modifiers or as standalone services.",
+      "tactic_type": "Fraud",
+      "condition": "temporary_codes AND bundled_status",
+      "detection_logic": "Provider bills temporary or transitional codes that are bundled into other services, claiming they represent separate billable activities.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills G0269 as separate placement service when it is bundled with primary procedure",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "G0269",
+        "G0501",
+        "Q3031"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT013",
+      "tactic_name": "Radiology Component Splitting",
+      "tactic_description": "Provider attempts to unbundle radiation therapy guidance (77417) by billing professional and technical components separately or with other radiology codes.",
+      "tactic_type": "Fraud",
+      "condition": "radiation_therapy_guidance AND component_splitting",
+      "detection_logic": "Provider splits bundled radiation therapy guidance into multiple billable components or bills it separately from the primary radiation treatment.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills 77417 professional and technical components separately when it is bundled with radiation treatment",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "77417"
+      ],
+      "misused_modifiers": [
+        "26",
+        "TC",
+        "59"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT014",
+      "tactic_name": "Pulmonary Function Unbundling",
+      "tactic_description": "Provider bills spirometry calibration check (94150) separately from pulmonary function tests, claiming it was an independent service requiring separate reimbursement.",
+      "tactic_type": "Fraud",
+      "condition": "spirometry_calibration AND separate_billing",
+      "detection_logic": "Provider claims calibration check was performed independently of pulmonary function testing or on a different date to justify separate billing.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills 94150 calibration as separate procedure when it is bundled with PFT testing",
+      "risk_level": "LOW",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "94150"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "25"
+      ]
+    },
+    {
+      "tactic_id": "BBL-FT015",
+      "tactic_name": "Cross-Plan Billing Scheme",
+      "tactic_description": "Provider submits the same B Bundle code claims to multiple insurance plans or coordination of benefits scenarios, hoping one payer will process without applying bundling rules.",
+      "tactic_type": "Fraud",
+      "condition": "multiple_plan_submission AND B_Bundle_codes",
+      "detection_logic": "Provider bills primary and secondary insurance separately for B Bundle codes, or submits to different UnitedHealthcare plan types hoping for inconsistent policy application.",
+      "tactic_reason_code": null,
+      "simulated_example": "Submits 99002 to primary and secondary insurance separately hoping one will pay",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT016",
+      "tactic_name": "Retroactive Claim Manipulation",
+      "tactic_description": "Provider submits corrected claims or adjustments to previously denied B Bundle codes, hoping to bypass automated edits during the adjustment process.",
+      "tactic_type": "Fraud",
+      "condition": "claim_adjustment AND B_Bundle_codes",
+      "detection_logic": "Provider resubmits denied B Bundle claims as corrections or adjustments with minimal changes, hoping manual processing will overlook the bundling restriction.",
+      "tactic_reason_code": null,
+      "simulated_example": "Resubmits denied 99070 claim as correction hoping to bypass automated edit",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "R0076",
+        "20930",
+        "20936",
+        "22841",
+        "34839",
+        "36000",
+        "38204",
+        "38225",
+        "38226",
+        "38227",
+        "90885",
+        "90887",
+        "90889",
+        "92352",
+        "92353",
+        "92354",
+        "92355",
+        "92358",
+        "92371",
+        "92531",
+        "92532",
+        "92533",
+        "92534",
+        "93740",
+        "93770",
+        "94150",
+        "96902",
+        "97010",
+        "97602",
+        "99002",
+        "99024",
+        "99070",
+        "99071",
+        "99072",
+        "99080",
+        "99288",
+        "99366",
+        "99367",
+        "99368",
+        "99485",
+        "99486",
+        "A4270",
+        "A4550",
+        "G0269",
+        "G0501",
+        "Q3031",
+        "77417"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT017",
+      "tactic_name": "Volume-Based Bundling Bypass",
+      "tactic_description": "Provider bills multiple units of B Bundle codes or combines them with high-volume primary services, hoping the bundling edit won't apply to quantity-based billing.",
+      "tactic_type": "Fraud",
+      "condition": "multiple_units AND B_Bundle_codes",
+      "detection_logic": "Provider bills multiple units of bundled supplies or administrative services, claiming each unit represents a separate billable event.",
+      "tactic_reason_code": null,
+      "simulated_example": "Bills multiple units of 99002 claiming multiple specimen handling events",
+      "risk_level": "LOW",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99002",
+        "99070",
+        "A4270",
+        "A4550"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "BBL-FT018",
+      "tactic_name": "Emergency Exception Fraud",
+      "tactic_description": "Provider falsely claims B Bundle services were provided in emergency situations where normal bundling rules shouldn't apply, using emergency-related modifiers or documentation.",
+      "tactic_type": "Fraud",
+      "condition": "false_emergency_claim AND B_Bundle_codes",
+      "detection_logic": "Provider claims physician direction, vascular access, or specimen handling were emergency services requiring separate reimbursement outside normal bundling rules.",
+      "tactic_reason_code": null,
+      "simulated_example": "Claims 99288 physician direction as emergency service when it was bundled service",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99288",
+        "36000",
+        "99002"
+      ],
+      "misused_modifiers": [
+        "ET",
+        "EM",
+        "25"
+      ]
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "20930",
+      "description": "Allograft, morselized, or placement of osteopromotive material, for spine surgery only",
+      "relative_value_units": null
+    },
+    {
+      "code": "20936",
+      "description": "Autograft for spine surgery only",
+      "relative_value_units": null
+    },
+    {
+      "code": "22841",
+      "description": "Internal spinal fixation by wiring of spinous processes",
+      "relative_value_units": null
+    },
+    {
+      "code": "34839",
+      "description": "Physician planning of a patient-specific fenestrated visceral aortic endograft",
+      "relative_value_units": null
+    },
+    {
+      "code": "36000",
+      "description": "Introduction of needle or intracatheter, vein",
+      "relative_value_units": null
+    },
+    {
+      "code": "38204",
+      "description": "Management of recipient hematopoietic progenitor cell donor search and cell acquisition",
+      "relative_value_units": null
+    },
+    {
+      "code": "38225",
+      "description": "Hematopoietic progenitor cell harvesting",
+      "relative_value_units": null
+    },
+    {
+      "code": "38226",
+      "description": "Hematopoietic progenitor cell harvesting",
+      "relative_value_units": null
+    },
+    {
+      "code": "38227",
+      "description": "Hematopoietic progenitor cell harvesting",
+      "relative_value_units": null
+    },
+    {
+      "code": "77417",
+      "description": "Therapeutic radiology port film(s)",
+      "relative_value_units": null
+    },
+    {
+      "code": "90885",
+      "description": "Psychiatric evaluation of hospital records, other psychiatric reports, psychometric and/or projective tests, and other accumulated data for medical diagnostic purposes",
+      "relative_value_units": null
+    },
+    {
+      "code": "90887",
+      "description": "Interpretation or explanation of results of psychiatric, other medical examinations and procedures, or other accumulated data to family or other responsible persons, or advising them how to assist patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "90889",
+      "description": "Preparation of report of patient's psychiatric status, history, treatment, or progress",
+      "relative_value_units": null
+    },
+    {
+      "code": "92352",
+      "description": "Hearing aid check; monaural",
+      "relative_value_units": null
+    },
+    {
+      "code": "92353",
+      "description": "Hearing aid check; binaural",
+      "relative_value_units": null
+    },
+    {
+      "code": "92354",
+      "description": "Hearing aid fitting/orientation/checking, monaural",
+      "relative_value_units": null
+    },
+    {
+      "code": "92355",
+      "description": "Hearing aid fitting/orientation/checking, binaural",
+      "relative_value_units": null
+    },
+    {
+      "code": "92358",
+      "description": "Loudness balance test, alternate binaural or monaural",
+      "relative_value_units": null
+    },
+    {
+      "code": "92371",
+      "description": "Hearing aid evaluation and selection; binaural",
+      "relative_value_units": null
+    },
+    {
+      "code": "92531",
+      "description": "Spontaneous nystagmus, including gaze",
+      "relative_value_units": null
+    },
+    {
+      "code": "92532",
+      "description": "Positional nystagmus test",
+      "relative_value_units": null
+    },
+    {
+      "code": "92533",
+      "description": "Caloric vestibular test, each irrigation",
+      "relative_value_units": null
+    },
+    {
+      "code": "92534",
+      "description": "Optokinetic nystagmus test",
+      "relative_value_units": null
+    },
+    {
+      "code": "93740",
+      "description": "Temperature gradient studies",
+      "relative_value_units": null
+    },
+    {
+      "code": "93770",
+      "description": "Ventricular assist device (VAD), device interrogation",
+      "relative_value_units": null
+    },
+    {
+      "code": "94150",
+      "description": "Vital capacity, total",
+      "relative_value_units": null
+    },
+    {
+      "code": "96902",
+      "description": "Biofeedback training, any modality",
+      "relative_value_units": null
+    },
+    {
+      "code": "97010",
+      "description": "Application of a modality to 1 or more areas; hot or cold packs",
+      "relative_value_units": null
+    },
+    {
+      "code": "97602",
+      "description": "Removal of devitalized tissue from wound(s), non-selective debridement, without anesthesia",
+      "relative_value_units": null
+    },
+    {
+      "code": "99002",
+      "description": "Handling and/or conveyance of specimen for transfer from the office to a laboratory",
+      "relative_value_units": null
+    },
+    {
+      "code": "99024",
+      "description": "Postoperative follow-up visit, normally included in the surgical package",
+      "relative_value_units": null
+    },
+    {
+      "code": "99070",
+      "description": "Supplies and materials (except spectacles), provided by the physician or other qualified health care professional over and above those usually included with the office visit or other services rendered",
+      "relative_value_units": null
+    },
+    {
+      "code": "99071",
+      "description": "Educational supplies, such as books, tapes, and pamphlets, for the patient's education at cost to physician or other qualified health care professional",
+      "relative_value_units": null
+    },
+    {
+      "code": "99072",
+      "description": "Additional supplies, materials, and clinical staff time over and above those usually included in an office visit or other non-facility service(s), when performed during a Public Health Emergency",
+      "relative_value_units": null
+    },
+    {
+      "code": "99080",
+      "description": "Special reports such as insurance forms, more than the information conveyed in the usual medical communications or standard reporting form",
+      "relative_value_units": null
+    },
+    {
+      "code": "99288",
+      "description": "Physician or other qualified health care professional direction of emergency medical systems (EMS) emergency care, advanced life support",
+      "relative_value_units": null
+    },
+    {
+      "code": "99366",
+      "description": "Medical team conference with interdisciplinary team of health care professionals, face-to-face with patient and/or family, 30 minutes or more",
+      "relative_value_units": null
+    },
+    {
+      "code": "99367",
+      "description": "Medical team conference with interdisciplinary team of health care professionals, patient and/or family not present, 30 minutes or more",
+      "relative_value_units": null
+    },
+    {
+      "code": "99368",
+      "description": "Medical team conference with interdisciplinary team of health care professionals, patient and/or family not present, 30 minutes or more",
+      "relative_value_units": null
+    },
+    {
+      "code": "99485",
+      "description": "Remote physiologic monitoring treatment management services, 20 minutes or more of clinical staff/physician/other qualified health care professional time in a calendar month",
+      "relative_value_units": null
+    },
+    {
+      "code": "99486",
+      "description": "Remote physiologic monitoring treatment management services, 20 minutes or more of clinical staff/physician/other qualified health care professional time in a calendar month",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [
+    {
+      "code": "A4270",
+      "description": "Disposable endoscope sheath, each",
+      "level": null
+    },
+    {
+      "code": "A4550",
+      "description": "Surgical trays",
+      "level": null
+    },
+    {
+      "code": "G0269",
+      "description": "Placement of occlusive device into either a venous or arterial access site, post surgical or interventional procedure",
+      "level": null
+    },
+    {
+      "code": "G0501",
+      "description": "Resource-intensive services for patients for whom the use of specialized mobility-assistive technology is medically necessary and used during the provision of an office/outpatient, evaluation and management visit",
+      "level": null
+    },
+    {
+      "code": "Q3031",
+      "description": "Collagen nerve cuff (NeuroMatrix), per 0.5 centimeter length",
+      "level": null
+    },
+    {
+      "code": "R0076",
+      "description": "Transportation of portable x-ray equipment and personnel to home or nursing home, per trip to facility or location, more than one patient seen",
+      "level": null
+    }
+  ],
+  "modifiers": [
+    {
+      "code": "25",
+      "description": "Significant, separately identifiable evaluation and management service by the same physician or other qualified health care professional on the same day of the procedure or other service",
+      "usage_notes": "Often misused to bypass bundling edits"
+    },
+    {
+      "code": "26",
+      "description": "Professional component",
+      "usage_notes": "Used to split professional/technical components"
+    },
+    {
+      "code": "59",
+      "description": "Distinct procedural service",
+      "usage_notes": "Commonly misused to unbundle services"
+    },
+    {
+      "code": "TC",
+      "description": "Technical component",
+      "usage_notes": "Used to split professional/technical components"
+    },
+    {
+      "code": "XE",
+      "description": "Separate encounter, a service that is distinct because it occurred during a separate encounter",
+      "usage_notes": "NCCI-associated modifier often misused"
+    },
+    {
+      "code": "XP",
+      "description": "Separate practitioner, a service that is distinct because it was performed by a different practitioner",
+      "usage_notes": "NCCI-associated modifier often misused"
+    },
+    {
+      "code": "XS",
+      "description": "Separate structure, a service that is distinct because it was performed on a separate organ/structure",
+      "usage_notes": "NCCI-associated modifier often misused"
+    },
+    {
+      "code": "XU",
+      "description": "Unusual non-overlapping service, the use of a service that is distinct because it does not overlap usual components of the main service",
+      "usage_notes": "NCCI-associated modifier often misused"
+    },
+    {
+      "code": "78",
+      "description": "Unplanned return to the operating/procedure room by the same physician or other qualified health care professional following initial procedure for a related procedure during the postoperative period",
+      "usage_notes": "Misused to justify separate surgical components"
+    },
+    {
+      "code": "79",
+      "description": "Unrelated procedure or service by the same physician or other qualified health care professional during the postoperative period",
+      "usage_notes": "Misused to justify separate surgical components"
+    },
+    {
+      "code": "ET",
+      "description": "Emergency services",
+      "usage_notes": "Misused to claim emergency exception"
+    },
+    {
+      "code": "EM",
+      "description": "Emergency reserve supply",
+      "usage_notes": "Misused to claim emergency exception"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "BBL-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT010",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT011",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT012",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT013",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT014",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT015",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT016",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT017",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0100B",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "BBL-FT018",
+      "properties": {}
+    },
+    {
+      "from_id": "BBL-008",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A4270",
+      "properties": {}
+    },
+    {
+      "from_id": "BBL-008",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A4550",
+      "properties": {}
+    },
+    {
+      "from_id": "BBL-004",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "G0269",
+      "properties": {}
+    },
+    {
+      "from_id": "BBL-004",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "G0501",
+      "properties": {}
+    },
+    {
+      "from_id": "BBL-004",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "Q3031",
+      "properties": {}
+    },
+    {
+      "from_id": "BBL-004",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "R0076",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T13:49:34.883315",
+    "total_nodes": 88,
+    "denial_rules_count": 10,
+    "tactics_count": 18,
+    "cpt_codes_count": 41,
+    "hcpcs_codes_count": 6,
+    "modifiers_count": 12,
+    "attachments_count": 0,
+    "relationships_count": 34
+  }
+}

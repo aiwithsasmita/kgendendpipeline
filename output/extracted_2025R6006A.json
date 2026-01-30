@@ -1,0 +1,925 @@
+{
+  "policy": {
+    "policy_id": "2025R6006A",
+    "policy_name": "Acupuncture Policy, Professional",
+    "policy_type": "Reimbursement",
+    "version": "2025R6006A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare acupuncture reimbursement policy defining time-based billing requirements, unit limits, bundled supplies, electrical stimulation restrictions, and E/M service criteria for CPT codes 97810-97814 and S8930.",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Acupuncture-Policy.pdf",
+    "created_at": "2026-01-30T13:27:13.502793"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "ACU-001",
+      "rule_name": "Multiple Initial Acupuncture Codes Same Day",
+      "rule_description": "Only one initial CPT code (97810 or 97813) should be reported per day. Cannot bill both initial codes on same date of service.",
+      "rule_type": "Coding",
+      "condition": "SAME_DAY AND SAME_PATIENT AND MULTIPLE_INITIAL_CODES",
+      "detection_logic": "COUNT(codes) WHERE code IN ('97810', '97813') AND patient_id = ? AND date_of_service = ? > 1",
+      "denial_reason_code": "ACU-MULT-INIT",
+      "simulated_example": "Patient receives 97810 and 97813 on same date - deny subsequent initial code",
+      "active": true,
+      "applicable_codes": [
+        "97810",
+        "97813"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-002",
+      "rule_name": "Maximum Units Per Day Exceeded - 97810",
+      "rule_description": "CPT Code 97810 has MFD Value 1 - maximum 1 unit allowed per date of service.",
+      "rule_type": "Unit Limit",
+      "condition": "SAME_DAY AND SAME_PATIENT AND UNITS_EXCEED_MFD",
+      "detection_logic": "SUM(units) WHERE code = '97810' AND patient_id = ? AND date_of_service = ? > 1",
+      "denial_reason_code": "ACU-MAX-UNITS-97810",
+      "simulated_example": "Patient billed 2 units of 97810 on same date - deny excess units",
+      "active": true,
+      "applicable_codes": [
+        "97810"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-003",
+      "rule_name": "Maximum Units Per Day Exceeded - 97811",
+      "rule_description": "CPT Code 97811 has MFD Value 2 - maximum 2 units allowed per date of service.",
+      "rule_type": "Unit Limit",
+      "condition": "SAME_DAY AND SAME_PATIENT AND UNITS_EXCEED_MFD",
+      "detection_logic": "SUM(units) WHERE code = '97811' AND patient_id = ? AND date_of_service = ? > 2",
+      "denial_reason_code": "ACU-MAX-UNITS-97811",
+      "simulated_example": "Patient billed 3 units of 97811 on same date - deny excess units",
+      "active": true,
+      "applicable_codes": [
+        "97811"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-004",
+      "rule_name": "Maximum Units Per Day Exceeded - 97813",
+      "rule_description": "CPT Code 97813 has MFD Value 1 - maximum 1 unit allowed per date of service.",
+      "rule_type": "Unit Limit",
+      "condition": "SAME_DAY AND SAME_PATIENT AND UNITS_EXCEED_MFD",
+      "detection_logic": "SUM(units) WHERE code = '97813' AND patient_id = ? AND date_of_service = ? > 1",
+      "denial_reason_code": "ACU-MAX-UNITS-97813",
+      "simulated_example": "Patient billed 2 units of 97813 on same date - deny excess units",
+      "active": true,
+      "applicable_codes": [
+        "97813"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-005",
+      "rule_name": "Maximum Units Per Day Exceeded - 97814",
+      "rule_description": "CPT Code 97814 has MFD Value 2 - maximum 2 units allowed per date of service.",
+      "rule_type": "Unit Limit",
+      "condition": "SAME_DAY AND SAME_PATIENT AND UNITS_EXCEED_MFD",
+      "detection_logic": "SUM(units) WHERE code = '97814' AND patient_id = ? AND date_of_service = ? > 2",
+      "denial_reason_code": "ACU-MAX-UNITS-97814",
+      "simulated_example": "Patient billed 3 units of 97814 on same date - deny excess units",
+      "active": true,
+      "applicable_codes": [
+        "97814"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-006",
+      "rule_name": "Maximum Units Per Day Exceeded - S8930",
+      "rule_description": "CPT Code S8930 has MFD Value 3 - maximum 3 units allowed per date of service.",
+      "rule_type": "Unit Limit",
+      "condition": "SAME_DAY AND SAME_PATIENT AND UNITS_EXCEED_MFD",
+      "detection_logic": "SUM(units) WHERE code = 'S8930' AND patient_id = ? AND date_of_service = ? > 3",
+      "denial_reason_code": "ACU-MAX-UNITS-S8930",
+      "simulated_example": "Patient billed 4 units of S8930 on same date - deny excess units",
+      "active": true,
+      "applicable_codes": [
+        "S8930"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-007",
+      "rule_name": "Bundled Needle Supplies with Acupuncture",
+      "rule_description": "Needles (A4212 and A4215) are included in acupuncture service and will be denied if submitted in addition to acupuncture service.",
+      "rule_type": "Bundling",
+      "condition": "SAME_DAY AND SAME_PATIENT AND ACUPUNCTURE_WITH_NEEDLES",
+      "detection_logic": "EXISTS(acupuncture_codes) AND EXISTS(needle_codes) WHERE patient_id = ? AND date_of_service = ?",
+      "denial_reason_code": "ACU-NEEDLE-BUNDLED",
+      "simulated_example": "Patient receives 97810 and A4212 on same date - deny needle code",
+      "active": true,
+      "applicable_codes": [
+        "A4212",
+        "A4215",
+        "97810",
+        "97811",
+        "97813",
+        "97814",
+        "S8930"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-008",
+      "rule_name": "Electrical Stimulation with Electrical Acupuncture - 97014",
+      "rule_description": "Electrical stimulation 97014 should not be reported with electrical acupuncture codes 97813, 97814, S8930 as these are mutually exclusive procedures.",
+      "rule_type": "Mutual Exclusion",
+      "condition": "SAME_DAY AND SAME_PATIENT AND MUTUALLY_EXCLUSIVE",
+      "detection_logic": "EXISTS(code = '97014') AND EXISTS(code IN ('97813', '97814', 'S8930')) WHERE patient_id = ? AND date_of_service = ?",
+      "denial_reason_code": "ACU-ELEC-STIM-BUNDLED-97014",
+      "simulated_example": "Patient receives 97813 and 97014 on same date - deny 97014",
+      "active": true,
+      "applicable_codes": [
+        "97014",
+        "97813",
+        "97814",
+        "S8930"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-009",
+      "rule_name": "Electrical Stimulation with Electrical Acupuncture - 97032",
+      "rule_description": "Electrical stimulation 97032 should not be reported with electrical acupuncture codes 97813, 97814, S8930 as these are mutually exclusive procedures.",
+      "rule_type": "Mutual Exclusion",
+      "condition": "SAME_DAY AND SAME_PATIENT AND MUTUALLY_EXCLUSIVE",
+      "detection_logic": "EXISTS(code = '97032') AND EXISTS(code IN ('97813', '97814', 'S8930')) WHERE patient_id = ? AND date_of_service = ?",
+      "denial_reason_code": "ACU-ELEC-STIM-BUNDLED-97032",
+      "simulated_example": "Patient receives 97814 and 97032 on same date - deny 97032",
+      "active": true,
+      "applicable_codes": [
+        "97032",
+        "97813",
+        "97814",
+        "S8930"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-010",
+      "rule_name": "G0283 Bundled with Electrical Acupuncture",
+      "rule_description": "Acupuncture codes 97813, 97814 and S8930 are considered inclusive to G0283.",
+      "rule_type": "Bundling",
+      "condition": "SAME_DAY AND SAME_PATIENT AND INCLUSIVE_CODES",
+      "detection_logic": "EXISTS(code = 'G0283') AND EXISTS(code IN ('97813', '97814', 'S8930')) WHERE patient_id = ? AND date_of_service = ?",
+      "denial_reason_code": "ACU-G0283-BUNDLED",
+      "simulated_example": "Patient receives 97813 and G0283 on same date - deny G0283",
+      "active": true,
+      "applicable_codes": [
+        "G0283",
+        "97813",
+        "97814",
+        "S8930"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-011",
+      "rule_name": "E/M Service Without Significant Separate Service",
+      "rule_description": "E/M service may only be reported with acupuncture if patient's condition requires significant, separately identifiable E/M service above and beyond usual pre/post-service work.",
+      "rule_type": "Medical Necessity",
+      "condition": "SAME_DAY AND SAME_PATIENT AND MISSING_MODIFIER_25",
+      "detection_logic": "EXISTS(em_codes) AND EXISTS(acupuncture_codes) AND NOT EXISTS(modifier = '25') WHERE patient_id = ? AND date_of_service = ?",
+      "denial_reason_code": "ACU-EM-NOT-SEPARATE",
+      "simulated_example": "Patient receives 97810 and 99213 without modifier 25 - deny E/M code",
+      "active": true,
+      "applicable_codes": [
+        "99201",
+        "99202",
+        "99203",
+        "99204",
+        "99205",
+        "99211",
+        "99212",
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "applicable_modifiers": [
+        "25"
+      ]
+    },
+    {
+      "rule_id": "ACU-012",
+      "rule_name": "Time-Based Billing Without Face-to-Face Contact",
+      "rule_description": "Acupuncture services must be based on 15-minute increments of personal face-to-face contact with patient, not duration of needle placement or time in exam room.",
+      "rule_type": "Documentation",
+      "condition": "DOCUMENTATION_REVIEW AND INSUFFICIENT_FACE_TO_FACE_TIME",
+      "detection_logic": "REVIEW documentation WHERE face_to_face_time < (units * 15) AND code IN ('97810', '97811', '97813', '97814', 'S8930')",
+      "denial_reason_code": "ACU-TIME-INVALID",
+      "simulated_example": "Provider bills 2 units but only 15 minutes face-to-face documented - deny excess units",
+      "active": true,
+      "applicable_codes": [
+        "97810",
+        "97811",
+        "97813",
+        "97814",
+        "S8930"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "ACU-013",
+      "rule_name": "Non-Qualified Provider Type",
+      "rule_description": "Acupuncture services must be performed by qualified health care professionals as defined by state licensing and UnitedHealthcare credentialing requirements.",
+      "rule_type": "Authorization",
+      "condition": "PROVIDER_TYPE_RESTRICTION AND LICENSING_REQUIREMENT",
+      "detection_logic": "VERIFY provider_npi IN (qualified_acupuncture_providers) WHERE code IN ('97810', '97811', '97813', '97814', 'S8930')",
+      "denial_reason_code": "ACU-PROVIDER-TYPE",
+      "simulated_example": "Non-credentialed provider bills 97810 - deny for provider qualification",
+      "active": true,
+      "applicable_codes": [
+        "97810",
+        "97811",
+        "97813",
+        "97814",
+        "S8930"
+      ],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "ACU-FT001",
+      "tactic_name": "Multiple Initial Code Billing Across Providers",
+      "tactic_description": "Provider bills both initial codes 97810 and 97813 on same day using different NPIs within same practice to circumvent single initial code rule.",
+      "tactic_type": "Fraud",
+      "condition": "SAME_DAY AND SAME_PATIENT AND DIFFERENT_NPIS",
+      "detection_logic": "COUNT(DISTINCT npi) WHERE code IN ('97810', '97813') AND patient_id = ? AND date_of_service = ? > 1",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider A bills 97810, Provider B bills 97813 same day same patient to bypass restriction",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "97810",
+        "97813"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "ACU-FT002",
+      "tactic_name": "Unit Inflation Through Time Manipulation",
+      "tactic_description": "Provider inflates billable units by counting non-face-to-face time such as needle placement duration or time patient spends alone in room.",
+      "tactic_type": "Fraud",
+      "condition": "DOCUMENTATION_MANIPULATION AND TIME_INFLATION",
+      "detection_logic": "ANALYZE documentation WHERE total_time > face_to_face_time AND units > (face_to_face_time / 15)",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider documents 45 minutes total time but only 15 minutes face-to-face, bills 3 units",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "97811",
+        "97814",
+        "S8930"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "ACU-FT003",
+      "tactic_name": "Needle Supply Unbundling",
+      "tactic_description": "Provider bills needle supplies A4212/A4215 separately from acupuncture service using different dates or modifier manipulation.",
+      "tactic_type": "Fraud",
+      "condition": "UNBUNDLING_ATTEMPT AND MODIFIER_MISUSE",
+      "detection_logic": "EXISTS(needle_codes) AND EXISTS(acupuncture_codes) WHERE date_diff <= 1 OR inappropriate_modifiers",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider bills A4212 day before acupuncture service to avoid bundling edit",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "A4212",
+        "A4215"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS"
+      ]
+    },
+    {
+      "tactic_id": "ACU-FT004",
+      "tactic_name": "Electrical Stimulation Unbundling",
+      "tactic_description": "Provider bills electrical stimulation codes 97014/97032 with electrical acupuncture using inappropriate modifiers claiming separate body parts.",
+      "tactic_type": "Fraud",
+      "condition": "MUTUALLY_EXCLUSIVE_OVERRIDE AND MODIFIER_MISUSE",
+      "detection_logic": "EXISTS(electrical_stim) AND EXISTS(electrical_acupuncture) WITH inappropriate_anatomical_modifiers",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider bills 97813 and 97014 with modifier 59 claiming different body regions",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "97014",
+        "97032",
+        "97813",
+        "97814"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS",
+        "XU"
+      ]
+    },
+    {
+      "tactic_id": "ACU-FT005",
+      "tactic_name": "E/M Service Upcoding Without Separate Service",
+      "tactic_description": "Provider bills E/M codes with acupuncture using modifier 25 without providing significant separate evaluation beyond normal pre/post service work.",
+      "tactic_type": "Fraud",
+      "condition": "MODIFIER_25_MISUSE AND INSUFFICIENT_SEPARATE_SERVICE",
+      "detection_logic": "EXISTS(em_codes) WITH modifier_25 AND EXISTS(acupuncture_codes) WHERE documentation_insufficient",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider bills 99213 with modifier 25 alongside 97810 with only routine assessment documented",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99213",
+        "99214",
+        "99215"
+      ],
+      "misused_modifiers": [
+        "25"
+      ]
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "97014",
+      "description": "Electrical stimulation (unattended)",
+      "relative_value_units": null
+    },
+    {
+      "code": "97032",
+      "description": "Electrical stimulation (manual), each 15 minutes",
+      "relative_value_units": null
+    },
+    {
+      "code": "97810",
+      "description": "Acupuncture, 1 or more needles; without electrical stimulation, initial 15 minutes of personal one-on-one contact with the patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "97811",
+      "description": "Acupuncture, 1 or more needles; without electrical stimulation, each additional 15 minutes of personal one-on-one contact with the patient, with re-insertion of needle(s)",
+      "relative_value_units": null
+    },
+    {
+      "code": "97813",
+      "description": "Acupuncture, 1 or more needles; with electrical stimulation, initial 15 minutes of personal one-on-one contact with the patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "97814",
+      "description": "Acupuncture, 1 or more needles; with electrical stimulation, each additional 15 minutes of personal one-on-one contact with the patient, with re-insertion of needle(s)",
+      "relative_value_units": null
+    },
+    {
+      "code": "99201",
+      "description": "Office or other outpatient visit for the evaluation and management of a new patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99202",
+      "description": "Office or other outpatient visit for the evaluation and management of a new patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99203",
+      "description": "Office or other outpatient visit for the evaluation and management of a new patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99204",
+      "description": "Office or other outpatient visit for the evaluation and management of a new patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99205",
+      "description": "Office or other outpatient visit for the evaluation and management of a new patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99211",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99212",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99213",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99214",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    },
+    {
+      "code": "99215",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [
+    {
+      "code": "A4212",
+      "description": "Non-coring needle or stylet with or without catheter",
+      "level": null
+    },
+    {
+      "code": "A4215",
+      "description": "Needle, sterile, any size, each",
+      "level": null
+    },
+    {
+      "code": "G0283",
+      "description": "Electrical stimulation, unattended, for chronic low back pain",
+      "level": null
+    },
+    {
+      "code": "S8930",
+      "description": "Electrical stimulation of auricular acupuncture points; each 15 minutes of personal one-on-one contact with the patient",
+      "level": null
+    }
+  ],
+  "modifiers": [
+    {
+      "code": "25",
+      "description": "Significant, separately identifiable evaluation and management service by the same physician or other qualified health care professional on the same day of the procedure or other service",
+      "usage_notes": "Required for E/M services with acupuncture when separate service provided"
+    },
+    {
+      "code": "59",
+      "description": "Distinct procedural service",
+      "usage_notes": "May allow electrical stimulation if distinctly separate from acupuncture"
+    },
+    {
+      "code": "XE",
+      "description": "Separate encounter, a service that is distinct because it occurred during a separate encounter",
+      "usage_notes": "Unbundling modifier that may be misused"
+    },
+    {
+      "code": "XP",
+      "description": "Separate practitioner, a service that is distinct because it was performed by a different practitioner",
+      "usage_notes": "Unbundling modifier that may be misused"
+    },
+    {
+      "code": "XS",
+      "description": "Separate structure, a service that is distinct because it was performed on a separate organ/structure",
+      "usage_notes": "Unbundling modifier that may be misused"
+    },
+    {
+      "code": "XU",
+      "description": "Unusual non-overlapping service, the use of a service that is distinct because it does not overlap usual components of the main service",
+      "usage_notes": "Unbundling modifier that may be misused"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-011",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-012",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "ACU-013",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "ACU-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "ACU-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "ACU-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "ACU-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R6006A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "ACU-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97810",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97810",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97811",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97814",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-006",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "S8930",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-007",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A4212",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-007",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A4215",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97810",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97811",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97814",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-007",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "S8930",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97014",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97814",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-008",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "S8930",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97032",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97814",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-009",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "S8930",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-010",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "G0283",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-010",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97814",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-010",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "S8930",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99201",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99202",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99203",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99204",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99205",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99211",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99212",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99213",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99214",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99215",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-011",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "25",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97810",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97811",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97814",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT002",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "S8930",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT003",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A4212",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT003",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "A4215",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97014",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97032",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97813",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "97814",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99213",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99214",
+      "properties": {}
+    },
+    {
+      "from_id": "ACU-FT005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99215",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T13:27:13.503304",
+    "total_nodes": 45,
+    "denial_rules_count": 13,
+    "tactics_count": 5,
+    "cpt_codes_count": 16,
+    "hcpcs_codes_count": 4,
+    "modifiers_count": 6,
+    "attachments_count": 0,
+    "relationships_count": 69
+  }
+}

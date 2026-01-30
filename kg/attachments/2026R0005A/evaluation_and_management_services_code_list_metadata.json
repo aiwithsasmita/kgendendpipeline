@@ -1,0 +1,32 @@
+{
+  "attachment_id": "ATT-2026R0005A-001",
+  "policy_id": "2026R0005A",
+  "original_filename": "em_services_clean.xlsx",
+  "attachment_name": "Evaluation and Management Services Code List",
+  "attachment_description": "A comprehensive list of CPT codes for evaluation and management (E/M) services. This attachment contains 245 medical procedure codes that are covered under policy 2026R0005A, including codes for office visits, consultations, and other E/M services.",
+  "file_path": "kg\\attachments\\2026R0005A\\evaluation_and_management_services_code_list.xlsx",
+  "data_type": "code_list",
+  "columns": [
+    {
+      "name": "code",
+      "description": "CPT procedure codes for evaluation and management services",
+      "sample": "92002"
+    }
+  ],
+  "row_count": 245,
+  "headers_sample": [
+    "code"
+  ],
+  "first_3_rows": [
+    {
+      "code": "92002"
+    },
+    {
+      "code": "92004"
+    },
+    {
+      "code": "92012"
+    }
+  ],
+  "created_at": "2026-01-30T14:33:21.823266"
+}

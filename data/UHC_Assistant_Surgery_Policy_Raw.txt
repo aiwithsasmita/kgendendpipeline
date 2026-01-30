@@ -1,0 +1,76 @@
+UnitedHealthcare Individual Exchange
+Reimbursement Policy
+CMS 1500
+Policy Number 2026R5000A
+
+Assistant-at-Surgery Services Policy, Professional
+
+Application
+
+This reimbursement policy applies to UnitedHealthcare Individual Exchange products.
+This reimbursement policy applies to services reported using the 1500 Health Insurance Claim Form (CMS-1500) or its electronic equivalent or its successor form. This policy applies to all products, all network and non-network physicians and other qualified Health Care Professionals.
+
+Applicable States: This reimbursement policy applies to Individual Exchange benefit plans in all states except for Nevada.
+
+Policy Overview
+
+An Assistant-at-Surgery actively assists the Physician performing a surgical procedure. The Assistant-at-Surgery services which are reimbursable services are set forth on UnitedHealthcare Individual Exchange's Assistant-at-Surgery Eligible List.
+
+Reimbursement for Assistant-at-Surgery services, when reported by the Same Individual Physician or Other Qualified Health Care Professional, is based on whether the Assistant-at-Surgery is a Physician (designated by modifiers 80, 81 or 82) or another Qualified Health Care Professional (designated by modifier AS) acting as the surgical assistant.
+
+The services of only one Assistant-at-Surgery are reimbursable for each procedure on the Assistant-at-Surgery Eligible List. No exceptions to this policy are made for teaching hospitals or hospital bylaws.
+
+Reimbursement Guidelines
+
+Multiple Procedures
+If an Assistant Surgeon submits multiple procedure codes, multiple procedure reductions will apply.
+
+Cesarean Section
+Only a non-global cesarean section delivery code (without antepartum or postpartum components) is a reimbursable service when submitted with an appropriate assistant surgeon modifier.
+
+Global cesarean section Current Procedural Terminology (CPT) codes 59510, 59515, 59618, and 59622 submitted by an Assistant-at-Surgery will not be reimbursed. Surgical assists for cesarean section delivery should be submitted with appropriate "delivery only" procedure code.
+
+Assistant-at-Surgery Eligible List
+The Assistant-at-Surgery Eligible List is developed based on the Centers for Medicare and Medicaid Services (CMS) National Physician Fee Schedule Relative Value File (NPFS) payment policy indicators.
+
+All codes in the NPFS with the payment code indicator "2" for "Assistant-at-Surgery" are considered by UnitedHealthcare Individual Exchange to be reimbursable for Assistant-at-Surgery services, as indicated by an assistant surgeon modifier (80, 81, 82, or AS).
+
+CMS Definition of Assistant-at-Surgery Indicator "2":
+2 = Payment restriction for Assistants-at-Surgery does not apply to this procedure. Assistant-at-Surgery may be paid.
+
+Physicians (MD/DO)
+UnitedHealthcare Individual Exchange's standard reimbursement for Assistant-at-Surgery services on the Assistant-at-Surgery Eligible List which are provided by a Physician is 16% of the Allowable Amount for eligible surgical procedures.
+
+Assistant-at-Surgery who are Physicians should submit the identical procedure code(s) as the primary surgeon with one of the following modifiers: 80, 81, 82
+
+Health Care Professionals
+UnitedHealthcare Individual Exchange's standard reimbursement for Assistant-at-Surgery services on the Assistant-at-Surgery Eligible List which are provided by a Health Care Professional is 13.6% of the Allowable Amount for the surgical procedures.
+
+Assistant-at-Surgery who are Health Care Professionals should submit the identical procedure code(s) as the primary surgeon with modifier: AS
+
+Per CMS claims processing manual guidelines, surgical technicians are not listed as a health care practitioner that can report modifier AS. The services of a surgical technician assisting at surgery are included in the reimbursement to the facility and not separately reimbursable.
+
+Definitions
+
+Allowable Amount: Defined as the dollar amount eligible for reimbursement to the Physician or other qualified Health Care Professional on the claim.
+
+Assistant-at-Surgery/Assistant Surgeon: A Physician or other qualified Health Care Professional who is assisting the physician performing a surgical procedure.
+
+Health Care Professional: A Physician assistant, registered nurse or nurse practitioner who does not have a "Doctor of Medicine" or "Doctor of Osteopathy" degree/designation
+
+Physician: A Doctor of Medicine (MD) or Doctor of Osteopathy (DO)
+
+Same Individual Physician or Other Qualified Health Care Professional: The same individual rendering health care services reporting the same Federal Tax Identification number.
+
+Questions and Answers
+
+Q1: What if hospital bylaws require the attendance of an assistant for all procedures?
+A: No exceptions will be made for teaching hospitals or hospital bylaws. Hospitals must follow their own bylaws. UnitedHealthcare Individual Exchange is not required to comply with hospital bylaws.
+
+Q3: Why does UnitedHealthcare Individual Exchange reimburse the Assistant-at-Surgery for the non-global cesarean OB codes only?
+A: The global Cesarean OB codes include services for antepartum and postpartum as well as the delivery. The Assistant-at-Surgery's services are for the delivery only and are reimbursed using the non-global Cesarean OB code.
+
+Attachments
+VB-Assistant-at-Surgery-Policy-List.pdf: Identifies those codes that UnitedHealthcare will reimburse for Assistant Surgeon Procedures.
+
+Source: https://www.uhcprovider.com/content/dam/provider/docs/public/policies/exchange-reimbursement/VB-Exchange-Assistant-at-Surgery-Services-Policy-Professional.pdf

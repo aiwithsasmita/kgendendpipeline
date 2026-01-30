@@ -1,0 +1,132 @@
+UnitedHealthcare Commercial and Individual Exchange
+Reimbursement Policy 
+CMS 1500
+Policy Number 2026R0123A
+
+Ambulance Policy, Professional
+
+IMPORTANT NOTE ABOUT THIS REIMBURSEMENT POLICY
+
+You are responsible for submission of accurate claims. This reimbursement policy is intended to ensure that you are reimbursed based on the code or codes that correctly describe the health care services provided. UnitedHealthcare reimbursement policies may use Current Procedural Terminology (CPT), Centers for Medicare and Medicaid Services (CMS) or other coding guidelines.
+
+Application
+
+This reimbursement policy applies to services reported using the 1500 Health Insurance Claim Form (CMS-1500) or its electronic equivalent. This policy applies to all products and all network and non-network Ambulance Suppliers.
+
+UnitedHealthcare Commercial - This Reimbursement Policy applies to all UnitedHealthcare Commercial benefit plans.
+UnitedHealthcare Individual Exchange - This Reimbursement Policy applies to all Individual Exchange benefit plans.
+
+Policy Overview
+
+This policy addresses reimbursement related to services included as part of an ambulance transportation service, ambulance modifier usage, provider specialty reporting ambulance services and the requirements for reporting Advanced Life Support, Level 2 (ALS2) ambulance transportation.
+
+For purposes of this policy, Same Ambulance Supplier is defined as Ambulance Suppliers of the same specialty reporting the same Federal Tax Identification number (TIN).
+
+Reimbursement Guidelines
+
+Ambulance Suppliers
+UnitedHealthcare considers only an Ambulance Supplier as eligible for reimbursement of ambulance services reported with Healthcare Common Procedure Coding System (HCPCS) codes A0021 and A0225 - A0999.
+
+Other provider specialties, e.g., emergency room physicians, should report the Current Procedural Terminology (CPT) and/or HCPCS codes that specifically and accurately describe the services and procedures outside of HCPCS code A0021 and A0225-A0999 range.
+
+UnitedHealthcare will not reimburse non-Ambulance Suppliers for rendering ambulance services.
+
+Origin and Destination Modifiers
+
+For ambulance transportation claims, UnitedHealthcare has adopted the Centers for Medicare and Medicaid Services (CMS) guidelines that require an Ambulance Supplier to report an origin and destination modifier for each trip provided.
+
+Each ambulance modifier is comprised of a single digit alpha character identifying the origin of the transport in the first position, and a single digit alpha character identifying the destination of the transport in the second position. Example: RH (residence to hospital).
+
+Single digit alpha characters used to designate an origin and destination:
+D = Diagnostic or therapeutic site other than P or H when these are used as origin codes
+E = Residential, domiciliary, custodial facility (other than 1819 facility)
+G = Hospital based ESRD facility
+H = Hospital
+I = Site of transfer (e.g. airport or helicopter pad) between modes of ambulance transport
+J = Freestanding ESRD facility
+N = Skilled nursing facility
+P = Physician's office
+R = Residence
+S = Scene of accident or acute event
+X = Intermediate stop at physician's office on way to hospital (destination code only)
+
+Ambulance Modifiers (Valid Two-Digit Combinations):
+DD DE DG DH DI DJ DN DP DR DS
+DX ED EE EG EH EI EJ EN EP ER
+ES EX GD GE GG GH GI GJ GN GP
+GR GS GX HD HE HG HH HI HJ HN
+HP HR HS HX ID IE IG IH II IJ
+IN IP IR IS IX JD JE JG JH JI
+JJ JN JP JR JS JX ND NE NG NH
+NI NJ NN NP NR NS NX PD PE PG
+PH PI PJ PN PP PR PS PX QL RD
+RE RG RH RI RJ RN RP RR RS RX
+SD SE SG SH SI SJ SN SP SR SS SX
+
+UnitedHealthcare will reimburse a code on the Ambulance Transportation Codes list only when reported with a two-digit ambulance modifier on the Ambulance Modifiers list. Ambulance transportation services reported without a valid two-digit ambulance modifier will be denied.
+
+When "X" (Intermediate stop at physician's office en route to the hospital) is present within the two-digit modifier combination, "X" must be in the second digit position preceded by a valid origin digit in the first position. If "X" is the first digit of the two-digit modifier combination, the ambulance transportation code will be denied.
+
+Ambulance Transportation Codes:
+A0021 A0225 A0380 A0390 A0420 A0425 A0426 A0427 A0428 A0429 A0430
+A0431 A0432 A0433 A0434 A0435 A0436 A0888 A0998 A0999
+
+Services Included in Ambulance Transportation
+
+Per CMS, services including, but not limited to oxygen, drugs, extra attendants, supplies, EKG, and night differential are not paid separately when reported as part of an ambulance transportation service. In addition, the ambulance must have customary patient care equipment and first aid supplies, including reusable devices and equipment such as backboards, neckboards and inflatable leg and arm splints. These are all considered part of the general ambulance service and payment for them is included in the payment rate for the transport.
+
+UnitedHealthcare will not reimburse codes on the Ambulance Bundled Codes list when provided by the Same Ambulance Supplier for the same patient on the same date of service as a code on the Ambulance Transportation Codes list.
+
+Ambulance Transportation During an Inpatient Stay
+
+In alignment with CMS guidelines, ambulance services to and from an originating facility to another facility for services such as diagnostic tests or specialty treatment, (reported with modifiers HH, DH or HD) will not be reimbursed if the date(s) of service overlap with an inpatient stay. The date span criteria will exclude the date of admission and discharge.
+
+The Ambulance services should be paid by the originating facility and are not separately reimbursable.
+
+Advanced Life Support, Level 2 (ALS2) Ambulance Transportation
+
+There are marked differences in resources necessary to furnish the various levels of ground ambulance services. According to CMS, Basic Life Support (BLS) ambulances must be staffed by at least two people, at least one of whom must be certified as an emergency medical technician (EMT) by the State or local authority where the services are being furnished and be legally authorized to operate all lifesaving and life-sustaining equipment on board the vehicle.
+
+All Advanced Life Support (ALS) vehicles must be staffed by at least two people, at least one of whom must be certified by the State or local authority as an EMT-Intermediate or an EMT-Paramedic. In addition, Advanced Life Support, Level 1 (ALS1) must include the provision of an ALS Assessment or at least one ALS Intervention.
+
+CMS defines Advanced Life Support, Level 2 (ALS2) as transportation by ground ambulance vehicle and the provision of medically necessary supplies and services including:
+(1) at least three separate administrations of one or more medications by intravenous push/bolus or by continuous infusion (excluding crystalloid fluids) OR
+(2) ground ambulance transport, medically necessary supplies and services, and the provision of at least one of the ALS2 procedures listed below:
+   a. Manual defibrillation/cardioversion
+   b. Endotracheal intubation
+   c. Central venous line
+   d. Cardiac pacing
+   e. Chest decompression
+   f. Surgical airway
+   g. Intraosseous line
+
+Reimbursement is based on the level of service provided, not on the vehicle used.
+
+Definitions
+
+Advanced Life Support Assessment: An assessment performed by an ALS crew as part of an emergency response that was necessary because the patient's reported condition at the time of dispatch was such that only an ALS crew was qualified to perform the assessment. An ALS assessment does not necessarily result in a determination that the patient requires an ALS level of service.
+
+Advanced Life Support Intervention: A procedure that is in accordance with State and local laws, required to be done by an emergency medical technician-intermediate (EMT-Intermediate) or EMT-Paramedic.
+
+Advanced Life Support, Level 1 (ALS1): Transportation by ground ambulance vehicle and the provision of medically necessary supplies and services including the provision of an ALS Assessment or at least one ALS Intervention.
+
+Advanced Life Support, Level 2 (ALS2): Transportation by ground ambulance vehicle and the provision of medically necessary supplies and services including (1) at least three separate administrations of one or more medications by intravenous push/bolus or by continuous infusion (excluding crystalloid fluids) or (2) ground ambulance transport, medically necessary supplies and services, and the provision of at least one of the ALS2 procedures.
+
+Ambulance Supplier: An independently owned and/or operated ambulance transportation service.
+
+Basic Life Support (BLS): Transportation by ground ambulance vehicle and the provision of medically necessary supplies and services, including BLS ambulance services as defined by the State. The ambulance must be staffed by an individual who is qualified in accordance with State and local laws as an emergency medical technician-basic (EMT-Basic).
+
+Same Ambulance Supplier: Ambulance Suppliers of the same specialty reporting the same Federal Tax Identification number.
+
+Questions and Answers
+
+Q1: If a physician rides in the ambulance and provides cardiopulmonary resuscitation (CPR) while en route to the destination, is it appropriate for the physician to report an ambulance service code?
+A: No, the physician would report a non-ambulance service code(s) based on the type of service rendered. For example, CPT code 92950 for CPR.
+
+Q2: Will Ambulance Service from one originating site/facility to another facility for diagnostic tests or specialty treatment and back to the originating facility be reimbursed?
+A: No, such services will not be reimbursed if the date(s) of service overlap with an inpatient stay, excluding admit and discharge dates.
+
+Attachments
+Ambulance Bundle Codes: A list of codes that are not separately reimbursed when reported with an ambulance transportation code.
+
+Source: https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Ambulance-Policy.pdf

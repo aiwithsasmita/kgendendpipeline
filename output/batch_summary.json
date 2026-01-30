@@ -1,0 +1,47 @@
+{
+  "total_policies": 1,
+  "successful": 1,
+  "failed": 0,
+  "completed_at": "2026-01-30T15:10:39.523191",
+  "results": {
+    "Assistant_Surgery": {
+      "policy_name": "Assistant_Surgery",
+      "policy_id": "2026R5000A",
+      "started_at": "2026-01-30T15:07:25.604334",
+      "completed_at": "2026-01-30T15:10:37.522319",
+      "duration_seconds": 191.917985,
+      "steps": {
+        "raw_text": {
+          "success": true,
+          "details": "5604 chars"
+        },
+        "attachments": {
+          "success": true,
+          "details": "Downloaded 1 attachments"
+        },
+        "attachment_metadata": {
+          "success": true,
+          "details": "0 processed"
+        },
+        "discovery": {
+          "success": true,
+          "details": "12 rules, 20 tactics"
+        },
+        "extraction": {
+          "success": true,
+          "details": "valid=True"
+        },
+        "neo4j": {
+          "success": true,
+          "details": "stored"
+        }
+      },
+      "errors": [],
+      "files_created": [
+        "D:\\AI_Products_Dev\\Products\\AgenticAIClass_Docs\\RAG_Project1\\patternDiscovery\\patterDicscoveryDev\\code\\output\\2026R5000A_Denial_Rules.md",
+        "D:\\AI_Products_Dev\\Products\\AgenticAIClass_Docs\\RAG_Project1\\patternDiscovery\\patterDicscoveryDev\\code\\output\\extracted_2026R5000A.json"
+      ],
+      "success": true
+    }
+  }
+}

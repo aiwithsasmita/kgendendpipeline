@@ -1,0 +1,78 @@
+UnitedHealthcare Commercial and Individual Exchange
+Reimbursement Policy
+CMS 1500
+Policy Number 2026R0023A
+
+Bilateral Procedures Policy, Professional
+
+Application
+
+This reimbursement policy applies to services reported using the 1500 Health Insurance Claim Form (CMS-1500) or its electronic equivalent or its successor form. This policy applies to all products and all network and non-network physicians and Other Qualified Health Care Professionals.
+
+United Healthcare Commercial - This Reimbursement Policy applies to all UnitedHealthcare Commercial benefit plans.
+UnitedHealthcare Individual Exchange - This Reimbursement Policy applies to all Individual Exchange benefit plans.
+
+Policy Overview
+
+Current Procedural Terminology (CPT) and Healthcare Common Procedure Coding System (HCPCS) codes on the UnitedHealthcare Bilateral Eligible Procedures Policy List describe unilateral procedures that can be performed on both sides of the body during the same session by the Same Individual Physician or Other Qualified Health Care Professional.
+
+CPT or HCPCS codes with bilateral in their intent or with bilateral written in their description should not be reported with the bilateral modifier 50, or modifiers LT and RT, because the code is inclusive of the Bilateral Procedure.
+
+For the purpose of this policy, the Same Individual Physician or Other Qualified Health Care Professional is the same individual rendering health care services reporting the same Federal Tax Identification number.
+
+Reimbursement Guidelines
+
+Bilateral Eligible List
+The UnitedHealthcare Bilateral Eligible Procedures Policy List is developed based on the Centers for Medicare and Medicaid Services (CMS) National Physician Fee Schedule (NPFS) Relative Value File status indicators. All codes in the NPFS with a "bilateral" indicator of "1" or "3" are considered by UnitedHealthcare to be eligible for bilateral services as indicated by the bilateral modifier 50.
+
+UnitedHealthcare will apply CMS's payment adjustment methodology to bilateral eligible procedures with a bilateral indicator of "1" regardless of the Multiple Procedure Indicator when the procedure code is reported bilaterally with a modifier 50 or on separate lines with modifiers LT and RT for the same structure.
+
+The procedure code will be eligible for reimbursement at 150% of the allowable amount for a single procedure code, not to exceed billed charges, with one side reimbursed at 100% and the other side reimbursed at 50% of the allowable amount.
+
+When a bilateral eligible code with a bilateral indicator of "3" is reported with modifier 50 and is not subject to reductions under either the Multiple Procedure or Multiple Procedure Payment Reduction (MPPR) for Diagnostic Imaging Policies, the code will be eligible for reimbursement at 100% of the allowable amount for each side for a sum of 200% of the allowable amount not to exceed billed charges.
+
+Bilateral Modifier (50)
+Bilateral Procedures that are performed at the same session, should be identified by adding modifier 50 to the appropriate CPT or HCPCS code. The procedure should be billed on one line with modifier 50 and one unit with the full charge for both procedures.
+
+A procedure code submitted with modifier 50 is a reimbursable service as set forth in this policy only when it is listed on the UnitedHealthcare Bilateral Eligible Procedures Policy List.
+
+When a CPT or HCPCS code is reported with modifier 50 and the code is not listed on the UnitedHealthcare Bilateral Eligible Procedures Policy List, the code will not be reimbursed.
+
+CPT or HCPCS codes with "bilateral" or "unilateral or bilateral" written in the description are not on UnitedHealthcare's Bilateral Eligible Procedures Policy List and will not be reimbursed with modifier 50.
+
+Procedure Codes with the Term "bilateral" in the Description
+When a CPT or HCPCS procedure code exists for both a unilateral and a Bilateral Procedure, select the code that best represents the procedure.
+
+Consistent with CPT guidelines, if a unilateral procedure has not been defined by CPT or HCPCS and only a bilateral description of a procedure exists, report the code with "bilateral" in the description with modifier 52 when the procedure is performed unilaterally.
+
+For UnitedHealthcare purposes, when both modifiers LT and RT are reported separately for codes with "bilateral" in the description, only one charge will be eligible for reimbursement up to the respective Maximum Frequency Per Day (MFD) value as the procedure is inherently bilateral.
+
+Definitions
+
+Bilateral Procedures: The same procedure performed on both sides of the body during the same session.
+
+Same Individual Physician or Other Qualified Health Care Professional: The same individual rendering health care services reporting the same Federal Tax Identification number.
+
+Questions and Answers
+
+Q1: How should CPT or HCPCS codes such as for an excision of a lesion be billed when they are performed on both sides of the body and are not CMS bilateral eligible?
+A: An excision of a lesion is not truly bilateral. It should be billed with units, rather than the bilateral modifier.
+
+Q2: If a code has the term "bilateral" in its definition, can it be reported with modifier 50?
+A: No. For example, if a CPT code includes the term "bilateral" and is inherently a bilateral procedure, then the code does not appear on UnitedHealthcare's Bilateral Eligible Procedures Policy List and may not be reported with modifier 50.
+
+Q3: If a code has the term "bilateral" in its definition, yet the procedure was only performed on one side, how should this be reported?
+A: If a code exists for the comparable unilateral procedure, report the appropriate unilateral code. If a code does not exist for the comparable unilateral procedure, report the bilateral code with modifier 52 appended.
+
+Q5: What is the most appropriate way for a physician or Other Qualified Health Care Professional to bill UnitedHealthcare for a Bilateral Procedure?
+A: The procedure should be billed on one line with a modifier 50 and one unit with the full charge for both procedures.
+
+Q8: Does UnitedHealthcare accept modifier 50 on all codes where the CPT book indicates coding guidelines to report modifier 50 when performing the procedure bilaterally?
+A: No. UnitedHealthcare follows the CMS NPFS Bilateral Procedures payment indicators "1" or "3" to determine which codes are eligible for bilateral services.
+
+Attachments
+- Codes with "bilateral" in the Description Policy List
+- Codes with "unilateral or bilateral" in the Description Policy List
+- Bilateral Eligible Procedures Policy List
+
+Source: https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Bilateral-Procedures-Policy.pdf

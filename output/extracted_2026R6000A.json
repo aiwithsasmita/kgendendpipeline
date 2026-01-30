@@ -1,0 +1,971 @@
+{
+  "policy": {
+    "policy_id": "2026R6000A",
+    "policy_name": "Clinical Laboratory Improvement Amendments (CLIA) ID Requirement Policy",
+    "policy_type": "Reimbursement",
+    "version": "2026R6000A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "CLIA ID Requirement Policy mandating valid CLIA Certificate Identification numbers for all laboratory services, with specific modifier requirements and certification level validation",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-CLIA-ID-Requirements-Policy.pdf",
+    "created_at": "2026-01-30T13:57:34.768289"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "CLIA-001",
+      "rule_name": "Missing CLIA ID",
+      "rule_description": "Claims for laboratory services submitted without a CLIA Certificate Identification number will be rejected or denied",
+      "rule_type": "Authorization",
+      "condition": "MISSING_CLIA_ID AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND CLIA_ID field is NULL OR empty THEN deny",
+      "denial_reason_code": "CLIA-NO-ID",
+      "simulated_example": "Claim CLM-002 with code 80053 denied for missing CLIA ID",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-002",
+      "rule_name": "Invalid CLIA ID",
+      "rule_description": "Claims with invalid CLIA Certificate Identification numbers will be rejected or denied",
+      "rule_type": "Authorization",
+      "condition": "INVALID_CLIA_ID AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND CLIA_ID does not match valid CLIA database format/registry THEN deny",
+      "denial_reason_code": "CLIA-INVALID-ID",
+      "simulated_example": "Claim CLM-002 with code 85025 denied for invalid CLIA ID",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-003",
+      "rule_name": "Incomplete Servicing Provider Demographics",
+      "rule_description": "Claims without complete servicing provider demographic information will be rejected or denied",
+      "rule_type": "Authorization",
+      "condition": "INCOMPLETE_PROVIDER_INFO AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND (servicing_provider_name IS NULL OR servicing_provider_address IS NULL OR servicing_provider_NPI IS NULL) THEN deny",
+      "denial_reason_code": "CLIA-INCOMPLETE-DEMO",
+      "simulated_example": "Claim CLM-002 with code 80061 denied for incomplete provider demographics",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-004",
+      "rule_name": "CLIA Certification Level Mismatch",
+      "rule_description": "Claims will be denied if the lab certification level does not support the billed service code complexity",
+      "rule_type": "Medical Necessity",
+      "condition": "CERT_LEVEL_INSUFFICIENT AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND CLIA_certification_level < required_level_for_service_code THEN deny",
+      "denial_reason_code": "CLIA-CERT-LEVEL",
+      "simulated_example": "Claim CLM-002 with code 87804 denied for insufficient certification level",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-005",
+      "rule_name": "Missing QW Modifier for Waived Tests",
+      "rule_description": "CLIA waived tests must include modifier QW for proper claim evaluation and benefit coverage determination",
+      "rule_type": "Coding",
+      "condition": "WAIVED_TEST AND MISSING_QW_MODIFIER",
+      "detection_logic": "IF service_code IN waived_test_list AND modifier_QW IS NULL THEN deny",
+      "denial_reason_code": "CLIA-MISSING-QW",
+      "simulated_example": "Claim CLM-002 with code 81002 denied for missing QW modifier",
+      "active": true,
+      "applicable_codes": [
+        "CLIA waived test codes"
+      ],
+      "applicable_modifiers": [
+        "QW"
+      ]
+    },
+    {
+      "rule_id": "CLIA-006",
+      "rule_name": "Incorrect Loop/Segment Submission",
+      "rule_description": "CLIA information must be submitted using correct loops, segments, and line level qualifiers (X4 and F4) per ANSI X12N 837 guidelines",
+      "rule_type": "Coding",
+      "condition": "WRONG_LOOP_SEGMENT AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND CLIA_info NOT in correct_loop_segment (X4/F4) THEN deny",
+      "denial_reason_code": "CLIA-WRONG-LOOP",
+      "simulated_example": "Claim CLM-002 with code 80048 denied for incorrect loop/segment submission",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-007",
+      "rule_name": "Referred Lab Missing Servicing Location Info",
+      "rule_description": "Referred laboratory tests require unique CLIA ID and servicing location information for every location where testing was performed",
+      "rule_type": "Authorization",
+      "condition": "REFERRED_TEST AND MISSING_SERVICING_LOCATION",
+      "detection_logic": "IF billing_location != servicing_location AND (servicing_CLIA_ID IS NULL OR servicing_location_info IS NULL) THEN deny",
+      "denial_reason_code": "CLIA-REF-MISSING-INFO",
+      "simulated_example": "Claim CLM-002 with code 80076 denied for missing servicing location info",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-008",
+      "rule_name": "No CLIA Certificate for Testing",
+      "rule_description": "Providers performing any laboratory testing must obtain appropriate CLIA certificate prior to conducting patient testing",
+      "rule_type": "Authorization",
+      "condition": "NO_CLIA_CERTIFICATE AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND provider_CLIA_certificate_status = 'NONE' THEN deny",
+      "denial_reason_code": "CLIA-NO-CERT",
+      "simulated_example": "Claim CLM-002 with code 85027 denied for no CLIA certificate",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-009",
+      "rule_name": "Expired CLIA Certificate",
+      "rule_description": "Claims will be denied if the CLIA certificate has expired at the time of service",
+      "rule_type": "Authorization",
+      "condition": "EXPIRED_CERTIFICATE AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND CLIA_certificate_expiration_date < date_of_service THEN deny",
+      "denial_reason_code": "CLIA-EXPIRED-CERT",
+      "simulated_example": "Claim CLM-002 with code 80162 denied for expired CLIA certificate",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-010",
+      "rule_name": "Suspended CLIA Certificate",
+      "rule_description": "Claims will be denied if the CLIA certificate is suspended at the time of service",
+      "rule_type": "Authorization",
+      "condition": "SUSPENDED_CERTIFICATE AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND CLIA_certificate_status = 'SUSPENDED' THEN deny",
+      "denial_reason_code": "CLIA-SUSPENDED-CERT",
+      "simulated_example": "Claim CLM-002 with code 80299 denied for suspended CLIA certificate",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-011",
+      "rule_name": "Revoked CLIA Certificate",
+      "rule_description": "Claims will be denied if the CLIA certificate has been revoked",
+      "rule_type": "Authorization",
+      "condition": "REVOKED_CERTIFICATE AND LABORATORY_SERVICE",
+      "detection_logic": "IF claim contains laboratory service codes AND CLIA_certificate_status = 'REVOKED' THEN deny",
+      "denial_reason_code": "CLIA-REVOKED-CERT",
+      "simulated_example": "Claim CLM-002 with code 87086 denied for revoked CLIA certificate",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "CLIA-012",
+      "rule_name": "Same Entity Different Location Missing CLIA",
+      "rule_description": "Even if labs are owned by the same entity, unique CLIA ID and servicing location information is required for every testing location",
+      "rule_type": "Authorization",
+      "condition": "SAME_ENTITY_DIFFERENT_LOCATION AND MISSING_LOCATION_CLIA",
+      "detection_logic": "IF billing_entity = servicing_entity AND billing_location != servicing_location AND servicing_location_CLIA_ID IS NULL THEN deny",
+      "denial_reason_code": "CLIA-SAME-ENTITY-MISSING",
+      "simulated_example": "Claim CLM-002 with code 80307 denied for missing location CLIA ID",
+      "active": true,
+      "applicable_codes": [
+        "All laboratory service codes"
+      ],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "CLIA-FT001",
+      "tactic_name": "Fake CLIA ID Generation",
+      "tactic_description": "Provider creates fictitious CLIA ID numbers that appear valid but are not registered in the official CLIA database",
+      "tactic_type": "Fraud",
+      "condition": "Provider generates CLIA IDs using correct format but uses unregistered numbers",
+      "detection_logic": "Provider generates CLIA IDs using correct format (10D followed by 7 digits) but uses unregistered numbers to bypass initial validation",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F1 with code 80053 using fake unregistered CLIA ID",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT002",
+      "tactic_name": "CLIA ID Borrowing",
+      "tactic_description": "Provider uses another legitimate laboratory's CLIA ID without authorization to perform testing",
+      "tactic_type": "Fraud",
+      "condition": "Provider obtains valid CLIA IDs from other labs and uses them on claims",
+      "detection_logic": "Provider obtains valid CLIA IDs from other labs and uses them on claims for services they are not certified to perform",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F2 with code 87804 using borrowed CLIA ID from another lab",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT003",
+      "tactic_name": "Expired Certificate Backdating",
+      "tactic_description": "Provider backdates claims to before CLIA certificate expiration date to avoid denial",
+      "tactic_type": "Fraud",
+      "condition": "Provider changes date of service to fall within valid certificate period",
+      "detection_logic": "Provider changes date of service to fall within valid certificate period even though testing was performed after expiration",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F3 with code 85025 backdated from 2025-01-15",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT004",
+      "tactic_name": "QW Modifier Abuse",
+      "tactic_description": "Provider adds QW modifier to non-waived tests to avoid higher certification requirements",
+      "tactic_type": "Fraud",
+      "condition": "Provider incorrectly applies QW modifier to complex tests",
+      "detection_logic": "Provider incorrectly applies QW modifier to complex tests, claiming they are waived to bypass certification level requirements",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F4 with code 87804 using QW modifier to avoid high complexity cert requirement",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "High complexity laboratory codes"
+      ],
+      "misused_modifiers": [
+        "QW"
+      ]
+    },
+    {
+      "tactic_id": "CLIA-FT005",
+      "tactic_name": "Shell Lab Referral Scheme",
+      "tactic_description": "Provider creates fake reference laboratory to justify billing for tests not performed at their facility",
+      "tactic_type": "Fraud",
+      "condition": "Provider creates fictitious reference lab with fake CLIA ID",
+      "detection_logic": "Provider creates fictitious reference lab with fake CLIA ID and claims tests were referred there to justify billing without proper certification",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F5 with code 80061 using fake reference lab",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT006",
+      "tactic_name": "Certification Level Misrepresentation",
+      "tactic_description": "Provider claims to have higher CLIA certification level than actually possessed",
+      "tactic_type": "Fraud",
+      "condition": "Provider falsifies certification level in claims system",
+      "detection_logic": "Provider falsifies certification level in claims system to appear qualified for complex testing while only having waived certificate",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F6 with code 87177 claiming complex testing certification with only waived certificate",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "Moderate and high complexity lab codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT007",
+      "tactic_name": "Loop Segment Manipulation",
+      "tactic_description": "Provider intentionally submits CLIA information in wrong segments to confuse automated edits",
+      "tactic_type": "Fraud",
+      "condition": "Provider places CLIA ID in incorrect loop/segment",
+      "detection_logic": "Provider places CLIA ID in incorrect loop/segment hoping automated systems won't detect missing required information",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F7 with code 80048 hiding CLIA info from validation",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT008",
+      "tactic_name": "Provider Demographics Obfuscation",
+      "tactic_description": "Provider provides incomplete or misleading servicing provider information to avoid detection",
+      "tactic_type": "Fraud",
+      "condition": "Provider submits partial or false servicing provider demographics",
+      "detection_logic": "Provider submits partial or false servicing provider demographics to make it difficult to verify actual testing location",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F8 with code 85027 hiding actual testing location",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT009",
+      "tactic_name": "Multiple Location CLIA Evasion",
+      "tactic_description": "Provider bills from one certified location while actually performing tests at uncertified locations",
+      "tactic_type": "Fraud",
+      "condition": "Provider uses CLIA ID from certified main location for tests performed at satellite locations",
+      "detection_logic": "Provider uses CLIA ID from certified main location for tests performed at satellite locations without proper certification",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F9 with code 80162 test done at uncertified satellite",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT010",
+      "tactic_name": "Certificate Status Concealment",
+      "tactic_description": "Provider continues billing after certificate suspension/revocation without updating payer systems",
+      "tactic_type": "Fraud",
+      "condition": "Provider delays notifying payers of certificate suspension/revocation",
+      "detection_logic": "Provider delays notifying payers of certificate suspension/revocation to continue receiving payments for period after loss of certification",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F10 with code 87086 concealing suspension",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT011",
+      "tactic_name": "Phantom Testing Billing",
+      "tactic_description": "Provider bills for laboratory tests never actually performed using valid CLIA credentials",
+      "tactic_type": "Fraud",
+      "condition": "Provider has valid CLIA certification but bills for tests that were never performed",
+      "detection_logic": "Provider has valid CLIA certification but bills for tests that were never performed on patients, using legitimate credentials to avoid detection",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F11 with code 80053 billing for non-existent test",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT012",
+      "tactic_name": "Waived Test Upcoding",
+      "tactic_description": "Provider performs simple waived tests but bills for more complex non-waived procedures",
+      "tactic_type": "Fraud",
+      "condition": "Provider performs simple waived test but bills higher-paying complex test code",
+      "detection_logic": "Provider performs simple waived test but bills higher-paying complex test code, removing QW modifier to make it appear as complex testing",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F12 with code 87804 performed simple urinalysis",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "Complex laboratory codes billed instead of waived codes"
+      ],
+      "misused_modifiers": [
+        "QW"
+      ]
+    },
+    {
+      "tactic_id": "CLIA-FT013",
+      "tactic_name": "Cross-State CLIA Fraud",
+      "tactic_description": "Provider uses CLIA certificate from one state to bill for services in another state without proper authorization",
+      "tactic_type": "Fraud",
+      "condition": "Provider operates in multiple states but only has CLIA certification in one state",
+      "detection_logic": "Provider operates in multiple states but only has CLIA certification in one state, using that ID for all locations",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F13 with code 80076 wrong state certification",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT014",
+      "tactic_name": "Specimen Collection Date Manipulation",
+      "tactic_description": "Provider manipulates specimen collection dates to align with valid certification periods",
+      "tactic_type": "Fraud",
+      "condition": "Provider changes specimen collection dates on claims",
+      "detection_logic": "Provider changes specimen collection dates on claims to fall within periods when CLIA certificate was valid, even though actual collection occurred during invalid periods",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F14 with code 85025 actually collected 2025-01-20",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT015",
+      "tactic_name": "Bundled Service Unbundling",
+      "tactic_description": "Provider separates components of laboratory panels to bill individual tests with different CLIA requirements",
+      "tactic_type": "Fraud",
+      "condition": "Provider breaks down comprehensive panels into individual components",
+      "detection_logic": "Provider breaks down comprehensive panels into individual components, billing some as waived (with QW) and others as complex to maximize reimbursement",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F15 with code 80053 unbundle comprehensive panel",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "Laboratory panel codes and individual component codes"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS",
+        "XU"
+      ]
+    },
+    {
+      "tactic_id": "CLIA-FT016",
+      "tactic_name": "Reference Lab Identity Theft",
+      "tactic_description": "Provider steals identity of legitimate reference laboratory to use their CLIA credentials",
+      "tactic_type": "Fraud",
+      "condition": "Provider obtains complete demographic and CLIA information from legitimate reference lab",
+      "detection_logic": "Provider obtains complete demographic and CLIA information from legitimate reference lab and uses it to bill for services they cannot legally perform",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F16 with code 87177 identity theft",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT017",
+      "tactic_name": "Certification Renewal Gap Exploitation",
+      "tactic_description": "Provider continues billing during gaps between certificate expiration and renewal",
+      "tactic_type": "Fraud",
+      "condition": "Provider allows CLIA certificate to expire and continues billing during renewal process",
+      "detection_logic": "Provider allows CLIA certificate to expire and continues billing during renewal process, claiming continuous coverage",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F17 with code 80162 operating without valid cert",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT018",
+      "tactic_name": "Modifier Stacking Confusion",
+      "tactic_description": "Provider uses multiple inappropriate modifiers with QW to confuse claim processing systems",
+      "tactic_type": "Fraud",
+      "condition": "Provider adds multiple modifiers including QW to make claims appear complex",
+      "detection_logic": "Provider adds multiple modifiers including QW to make claims appear complex and bypass automated edits",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F18 with code 81002 confuse processing system",
+      "risk_level": "LOW",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "CLIA waived test codes"
+      ],
+      "misused_modifiers": [
+        "QW",
+        "59",
+        "XE",
+        "25",
+        "TC"
+      ]
+    },
+    {
+      "tactic_id": "CLIA-FT019",
+      "tactic_name": "Volume Threshold Manipulation",
+      "tactic_description": "Provider artificially inflates test volumes to qualify for different CLIA certification categories",
+      "tactic_type": "Fraud",
+      "condition": "Provider reports false test volumes to CMS",
+      "detection_logic": "Provider reports false test volumes to CMS to obtain higher-level CLIA certification than actually needed, then bills for services beyond their true capability",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F19 with code 87804 false volume reporting",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "CLIA-FT020",
+      "tactic_name": "Electronic Submission Format Exploitation",
+      "tactic_description": "Provider manipulates electronic claim format to hide CLIA requirement violations",
+      "tactic_type": "Fraud",
+      "condition": "Provider uses non-standard electronic formats or corrupts specific fields",
+      "detection_logic": "Provider uses non-standard electronic formats or corrupts specific fields to prevent proper CLIA validation while maintaining claim processability",
+      "tactic_reason_code": null,
+      "simulated_example": "Claim CLM-F20 with code 80048 bypass CLIA validation",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "All laboratory service codes"
+      ],
+      "misused_modifiers": []
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "80048",
+      "description": "Basic metabolic panel",
+      "relative_value_units": null
+    },
+    {
+      "code": "80053",
+      "description": "Comprehensive metabolic panel",
+      "relative_value_units": null
+    },
+    {
+      "code": "80061",
+      "description": "Lipid panel",
+      "relative_value_units": null
+    },
+    {
+      "code": "80076",
+      "description": "Hepatic function panel",
+      "relative_value_units": null
+    },
+    {
+      "code": "80162",
+      "description": "Digoxin",
+      "relative_value_units": null
+    },
+    {
+      "code": "80299",
+      "description": "Quantitative drug assay",
+      "relative_value_units": null
+    },
+    {
+      "code": "80307",
+      "description": "Drug test presumptive",
+      "relative_value_units": null
+    },
+    {
+      "code": "81002",
+      "description": "Urinalysis non-automated",
+      "relative_value_units": null
+    },
+    {
+      "code": "85025",
+      "description": "Complete blood count",
+      "relative_value_units": null
+    },
+    {
+      "code": "85027",
+      "description": "Complete blood count automated",
+      "relative_value_units": null
+    },
+    {
+      "code": "87086",
+      "description": "Urine culture",
+      "relative_value_units": null
+    },
+    {
+      "code": "87177",
+      "description": "Ova and parasites direct",
+      "relative_value_units": null
+    },
+    {
+      "code": "87804",
+      "description": "Influenza immunoassay",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [],
+  "modifiers": [
+    {
+      "code": "QW",
+      "description": "CLIA Waived Test",
+      "usage_notes": "Required for waived tests to evaluate claim for benefit coverage"
+    },
+    {
+      "code": "25",
+      "description": "Significant, separately identifiable evaluation and management service",
+      "usage_notes": "Used inappropriately in modifier stacking"
+    },
+    {
+      "code": "59",
+      "description": "Distinct procedural service",
+      "usage_notes": "Misused in bundled service unbundling and modifier stacking"
+    },
+    {
+      "code": "TC",
+      "description": "Technical component",
+      "usage_notes": "Used inappropriately in modifier stacking"
+    },
+    {
+      "code": "XE",
+      "description": "Separate encounter",
+      "usage_notes": "Misused in bundled service unbundling and modifier stacking"
+    },
+    {
+      "code": "XP",
+      "description": "Separate practitioner",
+      "usage_notes": "Misused in bundled service unbundling"
+    },
+    {
+      "code": "XS",
+      "description": "Separate structure",
+      "usage_notes": "Misused in bundled service unbundling"
+    },
+    {
+      "code": "XU",
+      "description": "Unusual non-overlapping service",
+      "usage_notes": "Misused in bundled service unbundling"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-011",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "CLIA-012",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT010",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT011",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT012",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT013",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT014",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT015",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT016",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT017",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT018",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT019",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R6000A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "CLIA-FT020",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-005",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "QW",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT004",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "QW",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT012",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "QW",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT015",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT015",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT015",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XP",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT015",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XS",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT015",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XU",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT018",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "QW",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT018",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT018",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT018",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "25",
+      "properties": {}
+    },
+    {
+      "from_id": "CLIA-FT018",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "TC",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T13:57:34.769288",
+    "total_nodes": 54,
+    "denial_rules_count": 12,
+    "tactics_count": 20,
+    "cpt_codes_count": 13,
+    "hcpcs_codes_count": 0,
+    "modifiers_count": 8,
+    "attachments_count": 0,
+    "relationships_count": 45
+  }
+}

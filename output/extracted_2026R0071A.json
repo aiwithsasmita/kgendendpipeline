@@ -1,0 +1,641 @@
+{
+  "policy": {
+    "policy_id": "2026R0071A",
+    "policy_name": "Add-on Codes Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Medical",
+    "version": "2026R0071A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare Add-on Codes Policy defining when add-on codes can be reimbursed only when reported with appropriate primary procedures by the same provider on same date of service, with specific exceptions for Mohs surgery, psychological testing, and critical care services.",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Add-On-Codes-Policy.pdf",
+    "created_at": "2026-01-30T13:30:51.006552"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "AOC-001",
+      "rule_name": "Add-on Code Without Primary Procedure",
+      "rule_description": "Add-on codes reported as stand-alone codes without appropriate primary service/procedure are not reimbursable per CPT and CMS guidelines.",
+      "rule_type": "Authorization",
+      "condition": "MISSING_PRIMARY_CODE AND SAME_PROVIDER AND SAME_DATE",
+      "detection_logic": "For each add-on code (+symbol or ZZZ global days), verify corresponding primary code exists from same provider (TIN) on same date of service. If primary code missing, deny add-on code.",
+      "denial_reason_code": "AOC-STANDALONE",
+      "simulated_example": "Claim with 99292 without primary 99291 - DENIED: AOC-STANDALONE - Missing primary code 99291",
+      "active": true,
+      "applicable_codes": [
+        "99292"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-002",
+      "rule_name": "Different Provider Add-on Code",
+      "rule_description": "Add-on codes must be performed by the Same Individual Physician or Other Qualified Health Care Professional reporting the same Federal Tax Identification Number as the primary procedure.",
+      "rule_type": "Authorization",
+      "condition": "DIFFERENT_TIN AND SAME_DATE AND ADD_ON_CODE",
+      "detection_logic": "Compare TIN of add-on code claim with TIN of primary code claim. If TINs differ, deny add-on code.",
+      "denial_reason_code": "AOC-DIFF-PROV",
+      "simulated_example": "99292 with different TIN from primary 99291 - DENIED: AOC-DIFF-PROV - Different TIN from primary",
+      "active": true,
+      "applicable_codes": [
+        "99292"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-003",
+      "rule_name": "Different Date Add-on Code (General)",
+      "rule_description": "Unless otherwise specified, add-on procedures must be reported with the primary procedure for the same date of service.",
+      "rule_type": "Authorization",
+      "condition": "DIFFERENT_DATE AND SAME_PROVIDER AND GENERAL_ADD_ON",
+      "detection_logic": "For general add-on codes (excluding Mohs 17312/17314/17315 and Psych 96121/96137/96139), verify same date of service as primary code. If dates differ, deny add-on code.",
+      "denial_reason_code": "AOC-DIFF-DATE",
+      "simulated_example": "13102 on different date from primary 13101 - DENIED: AOC-DIFF-DATE - Different date from primary 13101",
+      "active": true,
+      "applicable_codes": [
+        "13102"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-004",
+      "rule_name": "Incorrect Primary Code for Add-on",
+      "rule_description": "Add-on codes must be reported with their specific designated primary codes as defined by CPT guidelines and definitive sources.",
+      "rule_type": "Coding",
+      "condition": "WRONG_PRIMARY_CODE AND SAME_PROVIDER AND SAME_DATE",
+      "detection_logic": "Verify add-on code is paired with correct primary code per CPT guidelines. Example: 13102 only valid with 13101, not with 13100.",
+      "denial_reason_code": "AOC-WRONG-PRIMARY",
+      "simulated_example": "13102 with 13100 instead of required 13101 - DENIED: AOC-WRONG-PRIMARY - 13102 requires primary code 13101, not 13100",
+      "active": true,
+      "applicable_codes": [
+        "13102",
+        "13101",
+        "13100"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-005",
+      "rule_name": "Critical Care Insufficient Time",
+      "rule_description": "Critical care add-on code 99292 requires more than 74 minutes total time (104+ minutes for first add-on unit).",
+      "rule_type": "Medical Necessity",
+      "condition": "INSUFFICIENT_TIME AND CRITICAL_CARE AND SAME_PROVIDER",
+      "detection_logic": "For 99292, verify total critical care time exceeds 74 minutes (99291 = 30-74 min, +99292 = each additional 30 min). Deny if less than 104 cumulative minutes documented.",
+      "denial_reason_code": "AOC-CC-TIME",
+      "simulated_example": "99292 with insufficient time documentation - DENIED: AOC-CC-TIME - Insufficient time for add-on (need 104+ min total)",
+      "active": true,
+      "applicable_codes": [
+        "99291",
+        "99292"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-006",
+      "rule_name": "Mohs Surgery Wrong Claim Submission",
+      "rule_description": "Mohs add-on codes (17312, 17314, 17315) should be reported on same claim as primary Mohs procedure even when dates of service differ.",
+      "rule_type": "Authorization",
+      "condition": "SEPARATE_CLAIM AND MOHS_ADD_ON AND DIFFERENT_DATE",
+      "detection_logic": "For Mohs add-on codes on different dates, verify they are linked to primary Mohs procedure. While not required to be same claim, recommend denial if no linkage established.",
+      "denial_reason_code": "AOC-MOHS-CLAIM",
+      "simulated_example": "17312 on different date allows exception - PAID - Mohs exception allows different date",
+      "active": true,
+      "applicable_codes": [
+        "17311",
+        "17312",
+        "17313",
+        "17314",
+        "17315"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-008",
+      "rule_name": "Add-on Code Exceeds Maximum Units",
+      "rule_description": "Add-on codes billed with excessive units without corresponding primary procedure units or clinical justification.",
+      "rule_type": "Medical Necessity",
+      "condition": "EXCESSIVE_UNITS AND ADD_ON_CODE AND INSUFFICIENT_PRIMARY",
+      "detection_logic": "Compare units of add-on code to units of primary code. Deny excessive add-on units that exceed reasonable ratio to primary procedure.",
+      "denial_reason_code": "AOC-MAX-UNITS",
+      "simulated_example": "13102 with excessive units vs primary 13101 - DENIED: AOC-MAX-UNITS - Excessive add-on units vs primary",
+      "active": true,
+      "applicable_codes": [
+        "13101",
+        "13102"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-009",
+      "rule_name": "Critical Care Same Specialty Multiple Providers Invalid",
+      "rule_description": "Critical care add-on codes by same specialty providers must meet specific criteria for separate reimbursement.",
+      "rule_type": "Authorization",
+      "condition": "SAME_SPECIALTY AND MULTIPLE_PROVIDERS AND INSUFFICIENT_JUSTIFICATION",
+      "detection_logic": "For 99292 by same specialty different providers, verify each provider's individual contribution meets minimum time requirements and clinical necessity.",
+      "denial_reason_code": "AOC-CC-SPECIALTY",
+      "simulated_example": "99292 by same specialty provider - REVIEW REQUIRED - Same specialty critical care",
+      "active": true,
+      "applicable_codes": [
+        "99291",
+        "99292"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AOC-010",
+      "rule_name": "Add-on Code Without Qualifying Circumstances",
+      "rule_description": "Add-on codes that require specific qualifying circumstances or conditions not met.",
+      "rule_type": "Medical Necessity",
+      "condition": "MISSING_QUALIFIER AND ADD_ON_CODE AND INSUFFICIENT_DOCUMENTATION",
+      "detection_logic": "Verify add-on codes that require specific circumstances (complexity, additional time, etc.) have supporting documentation or qualifying conditions.",
+      "denial_reason_code": "AOC-NO-QUALIFY",
+      "simulated_example": "Add-on code without qualifying circumstances - DENIED: AOC-NO-QUALIFY - Missing qualifying circumstances",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "AOC-FT001",
+      "tactic_name": "Stand-alone Add-on Code Billing",
+      "tactic_description": "Provider bills add-on codes without corresponding primary procedures to maximize revenue, hoping automated systems won't catch the missing primary code.",
+      "tactic_type": "Fraud",
+      "condition": "Bill high-value add-on codes independently, use unbundling modifiers to suggest separate service, submit on different dates or separate claims to avoid detection.",
+      "detection_logic": "Identify add-on codes billed without corresponding primary codes, check for use of unbundling modifiers 59/XE on standalone add-on codes",
+      "tactic_reason_code": null,
+      "simulated_example": "Bill 99292 with modifier 59 without primary 99291 to maximize revenue",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99292",
+        "13102"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE"
+      ]
+    },
+    {
+      "tactic_id": "AOC-FT002",
+      "tactic_name": "Cross-Provider Add-on Billing",
+      "tactic_description": "Provider has associate or different TIN bill add-on codes while primary procedure billed under different provider to circumvent same-provider requirement.",
+      "tactic_type": "Fraud",
+      "condition": "Split billing between multiple TINs or NPIs within same practice, use assistant surgeon modifiers to justify different provider, coordinate timing to appear legitimate.",
+      "detection_logic": "Identify add-on codes billed by different TIN than primary procedure, check for coordinated billing patterns within same practice group",
+      "tactic_reason_code": null,
+      "simulated_example": "Primary procedure billed by TIN A, add-on code billed by TIN B with assistant modifier to circumvent same-provider rule",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "AS",
+        "80"
+      ]
+    },
+    {
+      "tactic_id": "AOC-FT004",
+      "tactic_name": "Wrong Primary Code Pairing",
+      "tactic_description": "Provider intentionally pairs add-on codes with incorrect but paid primary codes to ensure reimbursement when correct primary would be denied or not performed.",
+      "tactic_type": "Fraud",
+      "condition": "Bill add-on code 13102 with 13100 instead of required 13101, use modifiers to suggest distinct service, hope automated edits don't catch specific pairing requirements.",
+      "detection_logic": "Verify add-on codes are paired with correct primary codes per CPT guidelines, flag incorrect pairings with unbundling modifiers",
+      "tactic_reason_code": null,
+      "simulated_example": "Bill 13102 with 13100 and modifier 59 instead of required primary 13101 to ensure add-on payment",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "13102",
+        "13100",
+        "13101"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE"
+      ]
+    },
+    {
+      "tactic_id": "AOC-FT005",
+      "tactic_name": "Critical Care Time Inflation",
+      "tactic_description": "Provider inflates critical care time documentation to justify add-on code 99292 billing when actual time was insufficient.",
+      "tactic_type": "Fraud",
+      "condition": "Document false time entries showing 104+ minutes when actual time was less, create phantom critical care activities, bill multiple 99292 units with inflated time documentation.",
+      "detection_logic": "Audit critical care time documentation for 99292 claims, compare documented time with clinical notes and nursing records",
+      "tactic_reason_code": null,
+      "simulated_example": "Document 104 minutes total critical care time when actual time was 60 minutes to justify 99292 billing",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99291",
+        "99292"
+      ],
+      "misused_modifiers": []
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "13100",
+      "description": "Repair",
+      "relative_value_units": null
+    },
+    {
+      "code": "13101",
+      "description": "Repair",
+      "relative_value_units": null
+    },
+    {
+      "code": "13102",
+      "description": "Repair (add-on)",
+      "relative_value_units": null
+    },
+    {
+      "code": "17311",
+      "description": "Mohs micrographic technique",
+      "relative_value_units": null
+    },
+    {
+      "code": "17312",
+      "description": "Mohs micrographic technique (add-on)",
+      "relative_value_units": null
+    },
+    {
+      "code": "17313",
+      "description": "Mohs micrographic technique",
+      "relative_value_units": null
+    },
+    {
+      "code": "17314",
+      "description": "Mohs micrographic technique (add-on)",
+      "relative_value_units": null
+    },
+    {
+      "code": "17315",
+      "description": "Mohs micrographic technique (add-on)",
+      "relative_value_units": null
+    },
+    {
+      "code": "96116",
+      "description": "Neurobehavioral status exam",
+      "relative_value_units": null
+    },
+    {
+      "code": "96121",
+      "description": "Neurobehavioral status exam (add-on)",
+      "relative_value_units": null
+    },
+    {
+      "code": "96136",
+      "description": "Psychological or neuropsychological test administration",
+      "relative_value_units": null
+    },
+    {
+      "code": "96137",
+      "description": "Psychological or neuropsychological test administration (add-on)",
+      "relative_value_units": null
+    },
+    {
+      "code": "96138",
+      "description": "Psychological or neuropsychological test administration",
+      "relative_value_units": null
+    },
+    {
+      "code": "96139",
+      "description": "Psychological or neuropsychological test administration (add-on)",
+      "relative_value_units": null
+    },
+    {
+      "code": "99291",
+      "description": "Critical care, evaluation and management",
+      "relative_value_units": null
+    },
+    {
+      "code": "99292",
+      "description": "Critical care, evaluation and management (add-on)",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [],
+  "modifiers": [
+    {
+      "code": "59",
+      "description": "Distinct Procedural Service",
+      "usage_notes": "Often misused to unbundle add-on codes"
+    },
+    {
+      "code": "XE",
+      "description": "Separate Encounter",
+      "usage_notes": "Often misused to unbundle add-on codes"
+    },
+    {
+      "code": "AS",
+      "description": "Physician Assistant Services",
+      "usage_notes": "Misused to justify different provider billing"
+    },
+    {
+      "code": "80",
+      "description": "Assistant Surgeon",
+      "usage_notes": "Misused to justify different provider billing"
+    },
+    {
+      "code": "22",
+      "description": "Increased Procedural Services",
+      "usage_notes": "Misused to justify higher complexity add-on codes"
+    },
+    {
+      "code": "25",
+      "description": "Significant, Separately Identifiable E/M Service",
+      "usage_notes": "Referenced in policy context"
+    },
+    {
+      "code": "RH",
+      "description": "Rural Health Clinic",
+      "usage_notes": "Referenced in policy context"
+    },
+    {
+      "code": "SH",
+      "description": "Second Concurrently Administered Infusion Therapy",
+      "usage_notes": "Referenced in policy context"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AOC-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AOC-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AOC-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AOC-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2026R0071A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AOC-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99292",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99292",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13102",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13102",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13101",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13100",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99291",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99292",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "17311",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "17312",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "17313",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "17314",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-006",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "17315",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13101",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13102",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99291",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99292",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99292",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13102",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT001",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT001",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT002",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "AS",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT002",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "80",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13102",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13100",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "13101",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT004",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT004",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99291",
+      "properties": {}
+    },
+    {
+      "from_id": "AOC-FT005",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99292",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T13:30:51.007545",
+    "total_nodes": 38,
+    "denial_rules_count": 9,
+    "tactics_count": 4,
+    "cpt_codes_count": 16,
+    "hcpcs_codes_count": 0,
+    "modifiers_count": 8,
+    "attachments_count": 0,
+    "relationships_count": 43
+  }
+}

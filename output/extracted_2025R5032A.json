@@ -1,0 +1,834 @@
+{
+  "policy": {
+    "policy_id": "2025R5032A",
+    "policy_name": "Age-Based Codes Policy - Denial Rules & Fraud Tactics",
+    "policy_type": "Medical",
+    "version": "2025R5032A",
+    "issuer": "UnitedHealthcare",
+    "effective_date": null,
+    "expiration_date": null,
+    "extracted_text": null,
+    "summary": "UnitedHealthcare Age-Based Codes Policy that restricts CPT and HCPCS codes based on patient age at date of service. Codes have specific age ranges and claims are denied if patient age falls outside the designated range.",
+    "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-reimbursement/COMM-Age-Based-Codes-Policy-Professional.pdf",
+    "created_at": "2026-01-30T13:41:20.189167"
+  },
+  "denial_rules": [
+    {
+      "rule_id": "AGE-001",
+      "rule_name": "Patient Age Outside Code Designation Range",
+      "rule_description": "Claims denied when patient's age on date of service falls outside the age range designated for the submitted CPT or HCPCS code",
+      "rule_type": "Age Verification",
+      "condition": "PATIENT_AGE_OUTSIDE_RANGE AND DATE_OF_SERVICE",
+      "detection_logic": "IF patient_age_on_DOS NOT BETWEEN code_min_age AND code_max_age THEN DENY",
+      "denial_reason_code": "AGE-RANGE-INVALID",
+      "simulated_example": "17 year old patient billed with adult code 99385 - DENIED",
+      "active": true,
+      "applicable_codes": [
+        "99385",
+        "Q4039"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-002",
+      "rule_name": "Pediatric Code for Adult Patient",
+      "rule_description": "Pediatric-designated codes (age 10 and younger) submitted for patients over the maximum age limit",
+      "rule_type": "Age Verification",
+      "condition": "PATIENT_AGE_EXCEEDS_PEDIATRIC_LIMIT",
+      "detection_logic": "IF code_designation = 'PEDIATRIC' AND patient_age > code_max_age THEN DENY",
+      "denial_reason_code": "AGE-PEDIATRIC-ADULT",
+      "simulated_example": "23 year old patient billed with pediatric code Q4039 - DENIED",
+      "active": true,
+      "applicable_codes": [
+        "Q4039"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-003",
+      "rule_name": "Adult Code for Pediatric Patient",
+      "rule_description": "Adult-designated codes submitted for patients below the minimum age requirement",
+      "rule_type": "Age Verification",
+      "condition": "PATIENT_AGE_BELOW_ADULT_MINIMUM",
+      "detection_logic": "IF code_designation = 'ADULT' AND patient_age < code_min_age THEN DENY",
+      "denial_reason_code": "AGE-ADULT-PEDIATRIC",
+      "simulated_example": "17 year 11 month old patient billed with adult code 99385 - DENIED",
+      "active": true,
+      "applicable_codes": [
+        "99385"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-004",
+      "rule_name": "Age Calculated on Wrong Date",
+      "rule_description": "Patient age must be calculated based on date of service, not claim submission date or other dates",
+      "rule_type": "Age Calculation",
+      "condition": "AGE_CALCULATION_DATE_ERROR",
+      "detection_logic": "IF age_calculation_date != date_of_service THEN DENY",
+      "denial_reason_code": "AGE-CALC-ERROR",
+      "simulated_example": "Age calculated on claim submission date instead of date of service - DENIED",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-005",
+      "rule_name": "Missing Patient Date of Birth",
+      "rule_description": "Claims denied when patient date of birth is missing or invalid, preventing age verification for age-based codes",
+      "rule_type": "Data Validation",
+      "condition": "MISSING_DOB OR INVALID_DOB",
+      "detection_logic": "IF patient_DOB IS NULL OR patient_DOB IS INVALID THEN DENY",
+      "denial_reason_code": "AGE-DOB-MISSING",
+      "simulated_example": "Claim submitted without patient date of birth - DENIED",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-006",
+      "rule_name": "Future Date of Birth",
+      "rule_description": "Claims denied when patient date of birth is in the future relative to date of service",
+      "rule_type": "Data Validation",
+      "condition": "DOB_AFTER_DOS",
+      "detection_logic": "IF patient_DOB > date_of_service THEN DENY",
+      "denial_reason_code": "AGE-DOB-FUTURE",
+      "simulated_example": "Patient DOB listed as future date relative to service date - DENIED",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-007",
+      "rule_name": "Age-Based Code Without Age Verification",
+      "rule_description": "Claims denied when age-based codes are submitted but age verification process fails or is incomplete",
+      "rule_type": "Process Validation",
+      "condition": "AGE_VERIFICATION_FAILED",
+      "detection_logic": "IF code IN age_based_codes AND age_verification_status = 'FAILED' THEN DENY",
+      "denial_reason_code": "AGE-VERIFY-FAIL",
+      "simulated_example": "Age-based code submitted but age verification system failed - DENIED",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-008",
+      "rule_name": "Inappropriate Age-Based Code Resubmission",
+      "rule_description": "Resubmitted claims denied when the same inappropriate age-based code is used instead of correcting to the appropriate age-based code",
+      "rule_type": "Resubmission",
+      "condition": "RESUBMISSION_SAME_INVALID_CODE",
+      "detection_logic": "IF claim_type = 'RESUBMISSION' AND original_denial_reason = 'AGE_INVALID' AND current_code = original_code THEN DENY",
+      "denial_reason_code": "AGE-RESUBMIT-INVALID",
+      "simulated_example": "Resubmitted claim uses same inappropriate age-based code - DENIED",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-009",
+      "rule_name": "Age Range Boundary Violation",
+      "rule_description": "Claims denied when patient age is exactly at the boundary but outside the inclusive range (e.g., 17 years 11 months for 18+ code)",
+      "rule_type": "Age Verification",
+      "condition": "AGE_BOUNDARY_EXCLUSIVE",
+      "detection_logic": "IF patient_age_exact < code_min_age OR patient_age_exact > code_max_age THEN DENY",
+      "denial_reason_code": "AGE-BOUNDARY-VIOLATION",
+      "simulated_example": "17 years 11 months patient billed with 18+ code - DENIED",
+      "active": true,
+      "applicable_codes": [
+        "99385"
+      ],
+      "applicable_modifiers": []
+    },
+    {
+      "rule_id": "AGE-010",
+      "rule_name": "Non-Age-Based Code Submitted as Age-Based",
+      "rule_description": "Claims denied when non-age-based codes are incorrectly processed through age-based edits or submitted with age restrictions",
+      "rule_type": "Code Classification",
+      "condition": "CODE_NOT_AGE_BASED",
+      "detection_logic": "IF code NOT IN age_based_codes_list AND age_edit_applied = TRUE THEN DENY",
+      "denial_reason_code": "AGE-NON-AGE-CODE",
+      "simulated_example": "Non-age-based code 99213 processed with age restrictions - DENIED",
+      "active": true,
+      "applicable_codes": [],
+      "applicable_modifiers": []
+    }
+  ],
+  "tactics": [
+    {
+      "tactic_id": "AGE-FT001",
+      "tactic_name": "Age Manipulation Documentation Fraud",
+      "tactic_description": "Provider falsifies patient date of birth in medical records or claims to make patient appear within age range for higher-paying codes",
+      "tactic_type": "Fraud",
+      "condition": "Provider changes DOB in system to make 17-year-old appear 18+ for adult preventive codes or makes adult appear pediatric for specialized pediatric procedures",
+      "detection_logic": "IF patient_DOB_modified = TRUE AND code_reimbursement_higher = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider changes 17-year-old DOB to make them 18+ for adult preventive code 99385",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99385",
+        "Q4039"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT002",
+      "tactic_name": "Date of Service Manipulation",
+      "tactic_description": "Provider backdates or advances date of service to make patient age fall within required range for specific codes",
+      "tactic_type": "Fraud",
+      "condition": "Provider changes DOS to patient's 18th birthday or later to use adult codes, or backdates to before 18th birthday for pediatric codes",
+      "detection_logic": "IF DOS_modified = TRUE AND age_range_match_after_change = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider changes DOS to patient's 18th birthday to use adult code 99385",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99385"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT003",
+      "tactic_name": "Code Substitution Without Age Verification",
+      "tactic_description": "Provider systematically uses higher-paying age-inappropriate codes hoping automated systems won't catch age mismatches",
+      "tactic_type": "Abuse",
+      "condition": "Provider always bills highest-paying age bracket codes regardless of patient age, counting on system failures or manual review delays",
+      "detection_logic": "IF code_age_inappropriate = TRUE AND reimbursement_higher = TRUE AND pattern_systematic = TRUE THEN FLAG_MEDIUM_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider always bills highest-paying age bracket code 99387 regardless of patient age",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99385",
+        "99386",
+        "99387"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT004",
+      "tactic_name": "Split Billing Across Age Transition",
+      "tactic_description": "Provider splits single service across multiple dates around patient's birthday to bill both pediatric and adult codes",
+      "tactic_type": "Fraud",
+      "condition": "Provider bills pediatric code day before 18th birthday and adult code day after, claiming two separate visits for one service",
+      "detection_logic": "IF DOS_around_birthday = TRUE AND pediatric_adult_codes_both = TRUE AND single_service = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider bills 99384 day before 18th birthday and 99385 day after for same service",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99384",
+        "99385"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT005",
+      "tactic_name": "Family Member Identity Swapping",
+      "tactic_description": "Provider uses family member's information (parent/child) to bill age-appropriate codes for inappropriate patient",
+      "tactic_type": "Fraud",
+      "condition": "Provider uses child's member ID and DOB to bill pediatric codes for adult services, or vice versa",
+      "detection_logic": "IF member_ID_mismatch = TRUE AND family_relationship = TRUE AND age_appropriate_after_swap = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider uses child's eligibility to bill pediatric code Q4039 for adult patient",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "Q4039"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT006",
+      "tactic_name": "Phantom Age-Appropriate Patients",
+      "tactic_description": "Provider creates fictional patients with appropriate ages to bill age-restricted codes",
+      "tactic_type": "Fraud",
+      "condition": "Provider fabricates patient records with DOBs that perfectly match age requirements for high-value age-restricted procedures",
+      "detection_logic": "IF patient_fictional = TRUE AND DOB_perfect_match = TRUE AND high_value_codes = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider creates fake patient with perfect age for adult preventive code 99385",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT007",
+      "tactic_name": "Modifier Abuse to Override Age Edits",
+      "tactic_description": "Provider inappropriately uses modifiers attempting to bypass age restrictions, claiming special circumstances",
+      "tactic_type": "Abuse",
+      "condition": "Provider adds unbundling or distinct service modifiers claiming age restrictions don't apply due to 'special circumstances'",
+      "detection_logic": "IF age_inappropriate = TRUE AND modifier_override_attempt = TRUE AND special_circumstances_false = TRUE THEN FLAG_MEDIUM_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider adds modifier 59 to age-inappropriate code 99385 claiming distinct service",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99385"
+      ],
+      "misused_modifiers": [
+        "59",
+        "XE",
+        "XP",
+        "XS",
+        "XU",
+        "25"
+      ]
+    },
+    {
+      "tactic_id": "AGE-FT008",
+      "tactic_name": "Corrected Claim Fraud",
+      "tactic_description": "Provider submits corrected claims with different inappropriate age-based codes instead of truly appropriate codes",
+      "tactic_type": "Abuse",
+      "condition": "After denial for age mismatch, provider resubmits with different high-paying age-inappropriate code hoping for different outcome",
+      "detection_logic": "IF corrected_claim = TRUE AND original_denial_age = TRUE AND new_code_also_inappropriate = TRUE THEN FLAG_MEDIUM_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "After age denial, provider resubmits with different inappropriate age-based code",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [
+        "99385",
+        "99386",
+        "99387"
+      ],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT009",
+      "tactic_name": "Provider Type Manipulation",
+      "tactic_description": "Provider changes specialty or provider type to access age-restricted codes not available to their actual specialty",
+      "tactic_type": "Fraud",
+      "condition": "Provider enrolls as pediatrician to access pediatric-only codes or changes NPI specialty to match age-restricted procedure requirements",
+      "detection_logic": "IF specialty_changed = TRUE AND age_restricted_access_gained = TRUE AND actual_specialty_different = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider changes specialty to pediatrician to access pediatric-only code Q4039",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT010",
+      "tactic_name": "Bundled Service Age Manipulation",
+      "tactic_description": "Provider unbundles age-appropriate services and rebundles with age-inappropriate codes for higher reimbursement",
+      "tactic_type": "Abuse",
+      "condition": "Provider separates components of age-appropriate bundled service and recombines with higher-paying age-inappropriate codes",
+      "detection_logic": "IF bundled_service_unbundled = TRUE AND rebundled_age_inappropriate = TRUE AND reimbursement_higher = TRUE THEN FLAG_MEDIUM_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider unbundles age-appropriate service and rebundles with adult code 99385",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "59",
+        "XE"
+      ]
+    },
+    {
+      "tactic_id": "AGE-FT011",
+      "tactic_name": "Multiple Provider Age Shopping",
+      "tactic_description": "Provider network coordinates to bill same patient under different provider NPIs with manipulated ages for maximum reimbursement",
+      "tactic_type": "Fraud",
+      "condition": "Different providers in same practice bill same patient with different reported ages to access various age-restricted high-value codes",
+      "detection_logic": "IF multiple_providers = TRUE AND same_patient = TRUE AND different_ages_reported = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Multiple providers bill same patient with different ages for pediatric and adult codes",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT012",
+      "tactic_name": "Diagnosis Code Age Manipulation",
+      "tactic_description": "Provider uses age-specific diagnosis codes that don't match patient's actual age to support inappropriate age-based procedure codes",
+      "tactic_type": "Abuse",
+      "condition": "Provider pairs adult procedure codes with pediatric diagnosis codes or vice versa to create documentation supporting age manipulation",
+      "detection_logic": "IF diagnosis_age_specific = TRUE AND procedure_age_mismatch = TRUE AND documentation_false = TRUE THEN FLAG_MEDIUM_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider uses pediatric diagnosis with adult procedure code to support age manipulation",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT013",
+      "tactic_name": "Retroactive Age Correction Fraud",
+      "tactic_description": "Provider retroactively changes patient demographics in system after services rendered to match age requirements for higher-paying codes",
+      "tactic_type": "Fraud",
+      "condition": "Provider waits until after service delivery to modify patient DOB in EHR system, then bills age-appropriate codes based on falsified age",
+      "detection_logic": "IF demographics_changed_post_service = TRUE AND age_match_after_change = TRUE AND reimbursement_higher = TRUE THEN FLAG_HIGH_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider changes patient DOB in EHR after service to match age requirements",
+      "risk_level": "HIGH",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT014",
+      "tactic_name": "Cross-State Age Verification Avoidance",
+      "tactic_description": "Provider submits claims in states with different age verification systems or less stringent age edit controls",
+      "tactic_type": "Abuse",
+      "condition": "Provider identifies states or payers with weaker age verification systems and submits age-inappropriate claims there",
+      "detection_logic": "IF cross_state_billing = TRUE AND age_verification_weaker = TRUE AND age_inappropriate = TRUE THEN FLAG_MEDIUM_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider submits age-inappropriate claims in states with weaker verification",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": []
+    },
+    {
+      "tactic_id": "AGE-FT015",
+      "tactic_name": "Emergency/Urgent Care Age Override Fraud",
+      "tactic_description": "Provider falsely claims emergency or urgent circumstances to justify using age-inappropriate codes",
+      "tactic_type": "Abuse",
+      "condition": "Provider adds emergency-related modifiers or uses emergency codes claiming age restrictions don't apply in urgent situations",
+      "detection_logic": "IF emergency_claimed = TRUE AND age_inappropriate = TRUE AND emergency_false = TRUE THEN FLAG_MEDIUM_RISK",
+      "tactic_reason_code": null,
+      "simulated_example": "Provider claims emergency to justify age-inappropriate code 99385",
+      "risk_level": "MEDIUM",
+      "cost_impact": null,
+      "action_steps": [],
+      "active": true,
+      "exploited_codes": [],
+      "misused_modifiers": [
+        "25",
+        "57"
+      ]
+    }
+  ],
+  "cpt_codes": [
+    {
+      "code": "99384",
+      "description": "Initial comprehensive preventive medicine evaluation and management of an individual including an age and gender appropriate history, examination, counseling/anticipatory guidance/risk factor reduction interventions, and the ordering of laboratory/diagnostic procedures, new patient; adolescent (age 12 through 17 years)",
+      "relative_value_units": null
+    },
+    {
+      "code": "99385",
+      "description": "Initial comprehensive preventive medicine evaluation and management of an individual including an age and gender appropriate history, examination, counseling/anticipatory guidance/risk factor reduction interventions, and the ordering of laboratory/diagnostic procedures, new patient; 18-39 years",
+      "relative_value_units": null
+    },
+    {
+      "code": "99386",
+      "description": "Initial comprehensive preventive medicine evaluation and management of an individual including an age and gender appropriate history, examination, counseling/anticipatory guidance/risk factor reduction interventions, and the ordering of laboratory/diagnostic procedures, new patient; 40-64 years",
+      "relative_value_units": null
+    },
+    {
+      "code": "99387",
+      "description": "Initial comprehensive preventive medicine evaluation and management of an individual including an age and gender appropriate history, examination, counseling/anticipatory guidance/risk factor reduction interventions, and the ordering of laboratory/diagnostic procedures, new patient; 65 years and older",
+      "relative_value_units": null
+    },
+    {
+      "code": "99213",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "relative_value_units": null
+    }
+  ],
+  "hcpcs_codes": [
+    {
+      "code": "Q4039",
+      "description": "Cast supplies, short arm cast, adult (11 years +), plaster",
+      "level": null
+    }
+  ],
+  "modifiers": [
+    {
+      "code": "25",
+      "description": "Significant, separately identifiable evaluation and management service by the same physician or other qualified health care professional on the same day of the procedure or other service",
+      "usage_notes": "Used to indicate a significant E/M service on same day as procedure"
+    },
+    {
+      "code": "59",
+      "description": "Distinct procedural service",
+      "usage_notes": "Used to identify procedures/services that are not normally reported together"
+    },
+    {
+      "code": "57",
+      "description": "Decision for surgery",
+      "usage_notes": "Used when E/M service resulted in initial decision to perform surgery"
+    },
+    {
+      "code": "XE",
+      "description": "Separate encounter, a service that is distinct because it occurred during a separate encounter",
+      "usage_notes": "NCCI-associated modifier for separate encounters"
+    },
+    {
+      "code": "XP",
+      "description": "Separate practitioner, a service that is distinct because it was performed by a different practitioner",
+      "usage_notes": "NCCI-associated modifier for different practitioners"
+    },
+    {
+      "code": "XS",
+      "description": "Separate structure, a service that is distinct because it was performed on a separate organ/structure",
+      "usage_notes": "NCCI-associated modifier for separate structures"
+    },
+    {
+      "code": "XU",
+      "description": "Unusual non-overlapping service, the use of a service that is distinct because it does not overlap usual components of the main service",
+      "usage_notes": "NCCI-associated modifier for unusual non-overlapping services"
+    }
+  ],
+  "attachments": [],
+  "relationships": [
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-005",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-006",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-007",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-008",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-009",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_RULE",
+      "to_id": "AGE-010",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT001",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT002",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT003",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT004",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT005",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT006",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT007",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT008",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT009",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT010",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT011",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT012",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT013",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT014",
+      "properties": {}
+    },
+    {
+      "from_id": "2025R5032A",
+      "relationship_type": "CONTAINS_TACTIC",
+      "to_id": "AGE-FT015",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-001",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "Q4039",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-002",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "Q4039",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-009",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT001",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT001",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "Q4039",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT002",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99386",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT003",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99387",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99384",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT004",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT005",
+      "relationship_type": "APPLIES_TO_HCPCS",
+      "to_id": "Q4039",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT007",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT007",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT007",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT007",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XP",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT007",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XS",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT007",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XU",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT007",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "25",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99385",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99386",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT008",
+      "relationship_type": "APPLIES_TO_CPT",
+      "to_id": "99387",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT010",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "59",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT010",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "XE",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT015",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "25",
+      "properties": {}
+    },
+    {
+      "from_id": "AGE-FT015",
+      "relationship_type": "REQUIRES_MODIFIER",
+      "to_id": "57",
+      "properties": {}
+    }
+  ],
+  "_metadata": {
+    "extracted_at": "2026-01-30T13:41:20.190167",
+    "total_nodes": 39,
+    "denial_rules_count": 10,
+    "tactics_count": 15,
+    "cpt_codes_count": 5,
+    "hcpcs_codes_count": 1,
+    "modifiers_count": 7,
+    "attachments_count": 0,
+    "relationships_count": 53
+  }
+}
